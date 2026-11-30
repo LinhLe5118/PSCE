@@ -186,7 +186,8 @@ article's.
 |---|---|---|
 | `python -m pytest tests/test_sealed_integrity.py -p no:cacheprovider` | every `protocol.json` matches its `protocol.sha256`; every resolvable SHA-256 entry in a seal or manifest under `artifacts/` matches the tracked file (needs `git`) | nothing |
 | `python -m scripts.analysis.verify_oeh` | hashes listed in `artifacts/provenance/migration.json`, and that every migrated scientific function has exactly its archived syntax tree | nothing |
-| `python release/check_release.py <release tree>` | in a release tree, without `git`: every file against its SHA-256 in `RELEASE_MANIFEST.json`; every `protocol.sha256`; every resolvable seal and manifest entry under `artifacts/` (resolving only files under `artifacts/` and `datasets/`, as the integrity test does); links, dashes, local paths and e-mail addresses in the new and edited documents | nothing |
+| `python release/check_release.py <release tree>` | in a release tree, without `git`: every file against its SHA-256 in `RELEASE_MANIFEST.json`; every `protocol.sha256`; every resolvable seal and manifest entry under `artifacts/` (resolving only files under `artifacts/` and `datasets/`, as the integrity test does); links, dashes, local paths and e-mail addresses in the new and edited documents; every relative link of every released Markdown file, where a missing target must be a declared exception (`link_exceptions` in `release/release_rules.json`) | nothing |
+| `python release/audit_paper_tables.py` | every value of Tables 2 to 7 of the article and the counts of pp. 3, 14 and 15 against the committed evidence | `release/PAPER_TABLES_AUDIT.md` |
 | `python -m scripts.testing.run_full_tests` | the full test suite, with the 82% branch-coverage threshold of [CONTRIBUTING.md](CONTRIBUTING.md) | coverage data; what each test computes was not reviewed for this release, and the suite was not run |
 
 ## 4. Worked example: from protocol to score
@@ -247,18 +248,20 @@ head under the row name "OEH". Sealed files are not edited to change such labels
 
 | Article | File | Check made for this release |
 |---|---|---|
-| Table 3 (p. 17), registered contrasts and lower bounds | `result.json` of each test folder; rendered in [docs/final/FINAL_TESTS.md](docs/final/FINAL_TESTS.md) | the values agree with `docs/final/FINAL_TESTS.md` |
-| Table 4 (p. 18), Test 1 by source | `artifacts/oeh_v2_sealed_test_2026-10-14/summary.csv`; TabPFN row from `artifacts/week8/baseline_tabpfn_t3_2026-10-15/scores_by_panel.csv` | all rows except "Full head" appear in `thesis_tables.json`; the full-head row (method `oeh_final`) was read from `summary.csv` |
-| Table 5 (p. 18), Test 2 | `artifacts/oeh_fifth_panel_2026-10-15/summary.csv` | as above (full head: `oeh_full_head`) |
-| Table 6 (p. 18), Test 3 | `artifacts/oeh_panel6_2026-10-15/summary.csv`; TabPFN rows from `tabpfn_descriptive.csv` | as above |
-| Table 7 (p. 20), decisions with the pilot counted (post hoc) | recomputed by `scripts/reproduce/tables.py` from the scored files | the values appear in `thesis_tables.json` |
+| Table 2 (p. 8), features per block; 46 features of the robust head (p. 11) | `artifacts/week8/m1_matched_ablation_2026-10-13/feature_lineage.csv` | all values agree |
+| Table 3 (p. 17), registered contrasts and lower bounds | `result.json` of each test folder; rendered in [docs/final/FINAL_TESTS.md](docs/final/FINAL_TESTS.md) | all values agree with `result.json` |
+| Table 4 (p. 18), Test 1 by source | `artifacts/oeh_v2_sealed_test_2026-10-14/summary.csv`; TabPFN row from `artifacts/week8/baseline_tabpfn_t3_2026-10-15/scores_by_panel.csv` | all values agree, the full-head row (method `oeh_final`) included |
+| Table 5 (p. 18), Test 2 | `artifacts/oeh_fifth_panel_2026-10-15/summary.csv` | all values agree (full head: `oeh_full_head`) |
+| Table 6 (p. 18), Test 3 | `artifacts/oeh_panel6_2026-10-15/summary.csv`; TabPFN rows from `tabpfn_descriptive.csv` | all values agree |
+| Table 7 (p. 20), decisions with the pilot counted (post hoc) | the scored files of the three tests, with the decision rules of pp. 19 and 20; also `scripts/reproduce/tables.py` | recomputed from `scored.csv.gz`: all values agree |
 | Figs. 6 to 9, ablation, calibration and learner-level numbers (post hoc) | `scripts/reproduce/tables.py`; first produced by `scripts/analysis/posthoc_20261028/` and `posthoc_20261101/` | not checked number by number |
 | 660 MDPs, 8,604 cases | case counts in [docs/final/FINAL_TESTS.md](docs/final/FINAL_TESTS.md) (4,644 + 1,080 + 2,880) | checked |
 | 688,320 learner runs | rows of the eight `outcomes.csv.gz` files of the final tests | counted: 688,320 |
-| 2,088 tabular MDPs in the benchmark (p. 3) | not traced to a single file | not checked |
+| 2,088 tabular MDPs in the benchmark (p. 3) | the `labels.csv` of 21 labelled sets: 720 meta-training, 708 development and 660 final-test MDPs | the sum agrees; double counting checked where identifiers or seeds could coincide, except between the Colosseum sets and between the SPIBB sets |
 
-"Appear in `thesis_tables.json`" means that each printed value of the table was found in that file, which step 4
-of the reproduction compares with the recomputed values. The reproduction itself was not run for this release.
+The checks of this table were made by `python release/audit_paper_tables.py`, which reads the committed files with
+pandas, fits nothing, and writes [release/PAPER_TABLES_AUDIT.md](release/PAPER_TABLES_AUDIT.md) with every printed
+value, the value found and its file. The reproduction of step 9 was not run for this release.
 
 ## 8. What a public clone can and cannot do
 

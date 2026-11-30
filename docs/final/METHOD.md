@@ -65,9 +65,15 @@ names the block after its source, "effective horizon"; the documentation of rele
 budget", and the code calls it OEH-H (`horizon`, `oehh`).
 
 **Block 4.** Without any fitted model: an action-identification risk from the empirical Bernstein inequality in the
-empirical model of the pilot (4 features), and the learner cross-fitted on five folds of the pilot prefixes `x2`,
-`x5`, `x10` and scored on the held-out fold, summarized by a power law of the shortfall (6 features per learner).
-Each case also carries the learning curves of the other learners.
+empirical model of the pilot (4 features, `oeh3_*`), and the learner cross-fitted on five folds of the pilot prefixes
+`x2`, `x5`, `x10` and scored on the held-out fold, summarized by a power law of the shortfall (6 features, `lcoeh4_*`,
+for the learner of the case). Each case also carries the six curve features of each of the three learners, its own
+included (18 features, `other_<learner>_lcoeh4_*`). Block 4 therefore has 4 + 6 + 18 = 28 features (groups G7 and G8
+of the article). The query tables hold two further `lcoeh4_*` columns (`lcoeh4_log1p_requirement`,
+`lcoeh4_requirement_censored`) that the heads do not use, so a table has 30 columns with Block 4 prefixes.
+Field lists: `FEATURES` in `scripts/analysis/develop_oeh_blend.py` (18 generic statistics plus the 10 features of the
+case) and `CONTEXT` in `scripts/analysis/develop_cross_learner_context.py` (the 18); the lineage is
+`artifacts/week8/m1_matched_ablation_2026-10-13/feature_lineage.csv`.
 
 **Block 5.** A head averages three XGBoost models (200 rounds each): an accelerated-failure-time model with normal
 errors and scale 1.2 on interval-censored budgets (depth 2, learning rate 0.05, minimum child weight 5); six binary

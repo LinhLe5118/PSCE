@@ -83,19 +83,21 @@ def main() -> None:
             for token in set(HEX.findall(content)):
                 tokens.setdefault(token.decode(), set()).add(path)
 
+    records = set(rules.get("hash_records_not_used_by_any_check", {}).get("files", []))
     included = {p for p in data if rule_of(p) is None}
     kept: dict[str, list[str]] = {}
     changed = True
     while changed:  # an excluded file whose hash is recorded in an included file stays, and may pin further files
         changed = False
         for path in sorted(set(data) - included):
-            pinned_by = sorted(tokens.get(sha[path], set()) & included)
+            pinned_by = sorted((tokens.get(sha[path], set()) & included) - records)
             if pinned_by:
                 included.add(path)
                 kept[path] = pinned_by[:5]
                 changed = True
 
     excluded = sorted(set(data) - included)
+    recorded_only = {p: sorted(tokens.get(sha[p], set()) & records) for p in excluded if tokens.get(sha[p], set()) & records}
     out.mkdir(parents=True)
     for path in sorted(included):
         target = out / path
@@ -119,6 +121,11 @@ def main() -> None:
         "earlier_manuscript": rules["earlier_manuscript"],
         "release_edits": {p: rules["release_edits"].get(p, "UNDECLARED") for p in edits},
         "excluded": [{"path": p, "reason": rule_of(p)["reason"]} for p in excluded],
+        "excluded_although_hash_recorded": [
+            {"path": p, "sha256_recorded_only_in": by,
+             "why_not_kept": "hash_records_not_used_by_any_check in release/release_rules.json"}
+            for p, by in sorted(recorded_only.items())],
+        "hash_records_not_used_by_any_check": rules.get("hash_records_not_used_by_any_check"),
         "kept_although_matched_by_an_exclusion_rule": [
             {"path": p, "rule": rule_of(p)["pattern"], "sha256_recorded_in": by} for p, by in sorted(kept.items())],
         "counts": {"tracked": len(data), "included": len(included), "excluded": len(excluded), "kept_by_hash_pin": len(kept)},

@@ -30,7 +30,7 @@
     },
     {
       "pattern": "docs/week8/review_2026-10-12/**",
-      "reason": "project summary and assessment written as input for an AI-assisted review; internal"
+      "reason": "internal project summary and assessment prepared for a review; not needed to use or check the release"
     },
     {
       "pattern": "docs/week8/KE_HOACH_VIET_PAPER_THESIS_*.md",
@@ -53,6 +53,58 @@
       "reason": "internal review notes"
     },
     {
+      "pattern": "docs/week7/DAORL_Tuan7_phan_cong_2026-09-28_10-04.md",
+      "reason": "internal task assignment of the team"
+    },
+    {
+      "pattern": "docs/research/THESIS_PAPER_WRITING_STANDARD_2026-09-20.md",
+      "reason": "internal writing standard for the thesis and the earlier draft"
+    },
+    {
+      "pattern": "docs/research/RESEARCH_ADMIN.md",
+      "reason": "internal administration notes, including submission plans that the article does not confirm"
+    },
+    {
+      "pattern": "docs/archive/PROJECT_CONTEXT_READ_ONLY.md",
+      "reason": "internal context note for a new team member or session; contains contact details"
+    },
+    {
+      "pattern": "docs/week5/P1_G1_HANDOVER_2026-09-17.md",
+      "reason": "internal sprint handover"
+    },
+    {
+      "pattern": "docs/research/STOCHASTIC_BENCHMARK_HANDOVER_2026-09-21.md",
+      "reason": "internal handover note"
+    },
+    {
+      "pattern": "docs/week7/PAPER_BUILD_2026-09-29.md",
+      "reason": "build log of an earlier draft"
+    },
+    {
+      "pattern": "docs/week8/PAPER_UPDATE_2026-10-16.md",
+      "reason": "writing log of the earlier draft in paper/"
+    },
+    {
+      "pattern": "docs/week8/NAMING_SYNC_2026-10-16.md",
+      "reason": "internal naming decision for the thesis and the earlier draft; superseded by the names table of README.md"
+    },
+    {
+      "pattern": "docs/week8/MANUSCRIPT_UPDATE_GATE_2026-10-09.md",
+      "reason": "internal writing gate for the earlier draft and the thesis"
+    },
+    {
+      "pattern": "docs/week8/RUNBOOK_LOCAL_EXPERIMENTS_2026-10-07.md",
+      "reason": "operating notes for the original machines, with their local paths"
+    },
+    {
+      "pattern": "docs/week8/LOCAL_EXPERIMENT_ETA_2026-10-07.md",
+      "reason": "run-time estimates on the original machines"
+    },
+    {
+      "pattern": "docs/research/PROJECT_READINESS_AUDIT_2026-09-21.md",
+      "reason": "internal readiness audit with submission plans that the article does not confirm"
+    },
+    {
       "pattern": "release/build/**",
       "reason": "builder output"
     }
@@ -72,7 +124,12 @@
     "release/build_release.py": "new: builder of the release tree and its manifest",
     "release/check_release.py": "new: git-free check of a release tree",
     "release/SOURCE_CROSSWALK.md": "new: cross-reference of the article, the repository, the code and the evidence",
-    "release/KEPT_INTERNAL_CONTENT.md": "new: list of kept files that still mention AI tools, the private development repository, local paths, e-mail addresses or theses, with the reason each is kept"
+    "docs/README.md": "the thesis entry no longer links to drafts that are not in the release",
+    "docs/week8/README.md": "links to internal notes left out of the release replaced by plain text",
+    "paper/README.md": "links to internal notes left out of the release replaced by plain text",
+    "benchmarks/colosseum/README.md": "link to an internal handover note replaced by plain text",
+    "release/audit_paper_tables.py": "new: read-only comparison of the tables of the article with the committed evidence",
+    "release/PAPER_TABLES_AUDIT.md": "new: output of release/audit_paper_tables.py"
   },
   "new_documents": [
     "README.md",
@@ -80,13 +137,349 @@
     "THIRD_PARTY_NOTICES.md",
     "release/README.md",
     "release/SOURCE_CROSSWALK.md",
-    "release/KEPT_INTERNAL_CONTENT.md"
+    "release/PAPER_TABLES_AUDIT.md"
   ],
   "edited_documents": [
     "CONTRIBUTING.md",
-    "docs/final/README.md",
-    "docs/final/METHOD.md",
+    "benchmarks/colosseum/README.md",
+    "docs/README.md",
     "docs/final/DATA.md",
-    "docs/final/HISTORY.md"
+    "docs/final/HISTORY.md",
+    "docs/final/METHOD.md",
+    "docs/final/README.md",
+    "docs/week8/README.md",
+    "paper/README.md"
+  ],
+  "hash_records_not_used_by_any_check": {
+    "files": [
+      "config/restored_runtime_manifest.json"
+    ],
+    "note": "Its 'restored_files' list records the SHA-256 of files restored on 2026-10-04. No script or test reads that list (only 'runtime_files' is read by scripts/restore_frozen_runtime.py), and 12 of its 308 entries no longer match the committed files. A hash recorded only there does not keep an excluded file in the tree; such files are listed in the manifest under 'excluded_although_hash_recorded'."
+  },
+  "link_exceptions": [
+    {
+      "document": "docs/archive/README.md",
+      "target": "PROJECT_CONTEXT_READ_ONLY.md",
+      "kind": "excluded_by_release",
+      "reason": "the document is recorded by hash in a seal, manifest or freeze record, so its bytes are kept; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/archive/README.md",
+      "target": "../../PLAN_Final.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/protocol/README.md",
+      "target": "../research/STOCHASTIC_BENCHMARK_HANDOVER_2026-09-21.md",
+      "kind": "excluded_by_release",
+      "reason": "the document is recorded by hash in a seal, manifest or freeze record, so its bytes are kept; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/research/OEH_DEVELOPMENT_SMOKE_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_development_smoke_numpy_2026-09-18/REPORT.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_DEVELOPMENT_SMOKE_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_development_smoke_numpy_2026-09-18/",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_REDESIGN_2026-09-18.md",
+      "target": "../../tests/test_oeh_certificate.py",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_REDESIGN_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_redesign_2026-09-18/verified/report.json",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_REFINEMENTS_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_refinements_2026-09-18/report.json",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_REFINEMENTS_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_refinements_2026-09-18/summary.csv",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_REFINEMENTS_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_refinements_2026-09-18/curves.csv",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_REFINEMENTS_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_refinements_2026-09-18/audit.json",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_REFINEMENTS_2026-09-18.md",
+      "target": "../../tests/test_oeh_refinements.py",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_SELECTIVE_METHODS_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_new_methods_sources_2026-09-18/",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_SELECTIVE_METHODS_2026-09-18.md",
+      "target": "../../tests/test_oeh_selective.py",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_SELECTIVE_METHODS_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_selective_2026-09-18/REPORT.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_SELECTIVE_METHODS_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_selective_2026-09-18/report.json",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_SELECTIVE_METHODS_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_selective_2026-09-18/audit.json",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_SELECTIVE_METHODS_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_selective_2026-09-18/comparison.pdf",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_SELECTIVE_METHODS_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_selective_fast_2026-09-18/INTERRUPTED.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/research/OEH_SELECTIVE_METHODS_2026-09-18.md",
+      "target": "../../artifacts/research/oeh_shared_future_probe_2026-09-18/REPORT.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/week2/README.md",
+      "target": "../../PHASE_B_PLAN.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/week2/README.md",
+      "target": "../../artifacts/week2/README.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/week2/README.md",
+      "target": "../../artifacts/week2/WEEK2_DECISION_GATE.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/week2/WEEK2_BACKLOG.md",
+      "target": "../../PHASE_B_PLAN.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/week5/README.md",
+      "target": "../../artifacts/week5/s02_handover_2026-09-12/",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/week5/README.md",
+      "target": "../../audit_week5_training.py",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/week5/README.md",
+      "target": "../../artifacts/week5/d2_learner_analysis_2026-09-15/",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/week5/README.md",
+      "target": "../../artifacts/week5/d2_training_audit_2026-09-15/",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/week5/README.md",
+      "target": "../../artifacts/week5/pipeline_validation_2026-09-15/",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/week7/OEH_V5_POSTHOC_REPORT_2026-09-29.md",
+      "target": "PAPER_BUILD_2026-09-29.md",
+      "kind": "excluded_by_release",
+      "reason": "the document is recorded by hash in a seal, manifest or freeze record, so its bytes are kept; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/week7/OEH_V5_R44_POSTHOC_REPORT_2026-09-29.md",
+      "target": "PAPER_BUILD_2026-09-29.md",
+      "kind": "excluded_by_release",
+      "reason": "the document is recorded by hash in a seal, manifest or freeze record, so its bytes are kept; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/week8/BRIDGE_EXPANDED_EXECUTION_2026-10-08.md",
+      "target": "../../artifacts/week8/bridge_resume_2026-10-09_221231.json",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/BRIDGE_EXPANDED_EXECUTION_2026-10-08.md",
+      "target": "../../artifacts/week8/bridge_oehb_parent_health_2026-10-10.json",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/BRIDGE_EXPANDED_EXECUTION_2026-10-08.md",
+      "target": "../../artifacts/week8/bridge_resume_2026-10-10_203043.json",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/BRIDGE_EXPANDED_EXECUTION_2026-10-08.md",
+      "target": "../../artifacts/week8/continuous_execution_guard_2026-10-10.json",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/BRIDGE_EXPANDED_EXECUTION_2026-10-08.md",
+      "target": "LOCAL_EXPERIMENT_ETA_2026-10-07.md#cập-nhật-eta-theo-checkpoint-thực-tế-11102026-2200",
+      "kind": "excluded_by_release",
+      "reason": "dated development record kept unchanged; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/week8/COLOSSEUM_EXTERNAL_PANEL_2026-10-14.md",
+      "target": "../../benchmarks/colosseum/HANDOVER_README_2026-10-14.md",
+      "kind": "excluded_by_release",
+      "reason": "dated development record kept unchanged; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/week8/CURRENT_EVIDENCE_AND_RETIREMENT_2026-10-09.md",
+      "target": "../../artifacts/week8/difficulty_common_metric_watch_2026-10-09.json",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/CURRENT_EVIDENCE_AND_RETIREMENT_2026-10-09.md",
+      "target": "MANUSCRIPT_UPDATE_GATE_2026-10-09.md",
+      "kind": "excluded_by_release",
+      "reason": "dated development record kept unchanged; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/week8/D1_LEARNER_COMPARATOR_METRICS_2026-10-11.md",
+      "target": "D1_HANDOVER_2026-10-11.md",
+      "kind": "excluded_by_release",
+      "reason": "dated development record kept unchanged; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/week8/D2_EXECUTION_PLAN_COMPARATORS_2026-10-07.md",
+      "target": "RUNBOOK_LOCAL_EXPERIMENTS_2026-10-07.md",
+      "kind": "excluded_by_release",
+      "reason": "dated development record kept unchanged; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/week8/D2_EXECUTION_PLAN_COMPARATORS_2026-10-07.md",
+      "target": "LOCAL_EXPERIMENT_ETA_2026-10-07.md",
+      "kind": "excluded_by_release",
+      "reason": "dated development record kept unchanged; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/week8/D4_FRESH_BRIDGE_TRANSFER_AND_NOVELTY_2026-10-08.md",
+      "target": "../../datasets/bridge_v1_1_1/offline_pilot_fresh_2026-10-08/manifest.json",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/D5_PUBLISHED_SURVIVAL_COMPARATOR_2026-10-08.md",
+      "target": "../../benchmarks/bridge/third_party/TabularFM4Survival/static/static_xgboost_final.py",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/GVHD_PROBLEM_DATA_METHOD_EVIDENCE_AUDIT_2026-10-08.md",
+      "target": "../../paper/sections/03_data.tex",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/GVHD_PROBLEM_DATA_METHOD_EVIDENCE_AUDIT_2026-10-08.md",
+      "target": "../../../Drive/Thesis/04_Experimental_Design_2026-09-19.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/GVHD_PROBLEM_DATA_METHOD_EVIDENCE_AUDIT_2026-10-08.md",
+      "target": "../../paper/sections/04_routing.tex",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/GVHD_PROBLEM_DATA_METHOD_EVIDENCE_AUDIT_2026-10-08.md",
+      "target": "../../../OEH_Hop_2026-10-04/make_slide.py",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/GVHD_PROBLEM_DATA_METHOD_EVIDENCE_AUDIT_2026-10-08.md",
+      "target": "../../../Drive/Thesis/03_Theoretical_Foundation_2026-09-19.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/T1_CLAIM_MAP_2026-10-05.md",
+      "target": "../../paper/sections/04_routing.tex",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit (local data, an external checkout or a file not carried into the snapshot); the dated record is kept unchanged"
+    },
+    {
+      "document": "docs/week8/T1_CLAIM_MAP_2026-10-05.md",
+      "target": "D1_HANDOVER_2026-10-11.md",
+      "kind": "excluded_by_release",
+      "reason": "dated development record kept unchanged; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/week8/T1_CLAIM_MAP_2026-10-05.md",
+      "target": "KE_HOACH_VIET_PAPER_THESIS_2026-10-14.md",
+      "kind": "excluded_by_release",
+      "reason": "dated development record kept unchanged; the linked internal note is left out of the release"
+    },
+    {
+      "document": "docs/week8/T2_PREFIX_FQE_SPEC_2026-10-15.md",
+      "target": "../agent_kit/TASKS.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    },
+    {
+      "document": "docs/week8/T4_SIMPLIFIED_CANDIDATES_SPEC_2026-10-15.md",
+      "target": "../agent_kit/TASKS.md",
+      "kind": "absent_in_source",
+      "reason": "the target was already missing in the source commit; the document is recorded by hash, so its bytes are kept"
+    }
   ]
 }

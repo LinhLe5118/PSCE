@@ -98,3 +98,5 @@ scripts/analysis/posthoc_*/out/
 
 # Release tree built by release/build_release.py
 release/build/
+# Local audit reports (not part of the release)
+release/local/

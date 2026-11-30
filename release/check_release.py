@@ -10,8 +10,12 @@ Checks, in order:
    instead of `git ls-files`);
 4. the new and edited documents named in release/release_rules.json: relative links and anchors resolve inside the
    tree, new documents contain no U+2013 or U+2014 dash, and none contains a local machine path or an e-mail address;
-5. a report, not a failure, of files that still mention internal material (AI tools, handovers, theses).
-Exit status 1 if any of checks 1 to 4 fails.
+5. every released Markdown file: each relative link or image whose target is not in the tree must be declared in
+   `link_exceptions` of release/release_rules.json with the right kind, either `excluded_by_release` (the target is
+   an internal note that the manifest lists as excluded) or `absent_in_source` (the target was already missing in
+   the source commit); any other missing target is an error, and so is a declared exception that no longer occurs;
+6. a report, not a failure, of files that still mention internal material (AI tools, handovers, theses).
+Exit status 1 if any of checks 1 to 5 fails. `--emit-undeclared` as a second argument prints the failing links.
 """
 from __future__ import annotations
 
@@ -23,6 +27,7 @@ from pathlib import Path
 
 HEX = re.compile(r"^[0-9a-f]{64}$")
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
+ALL_LINKS = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")  # links and images
 LOCAL_PATH = re.compile(r"[A-Za-z]:[\\/](Users|Tools)|/home/[a-z]|/Users/[A-Za-z]")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]{2,}")
 INTERNAL = re.compile(r"\b(claude|codex|chatgpt|handover|thesis)\b", re.I)
@@ -70,7 +75,7 @@ def anchors(path: Path) -> set[str]:
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         raise SystemExit(__doc__)
     root = Path(sys.argv[1]).resolve()
     manifest = json.loads((root / "RELEASE_MANIFEST.json").read_text(encoding="utf-8"))
@@ -136,9 +141,54 @@ def main() -> None:
                 failures.append(f"4. {doc}: missing anchor {target}")
     print(f"4. documents: {len(docs)} checked, {links} relative links")
 
+    # 5. Every released Markdown file: a link whose target is not in the tree is either an error caused by the
+    # packaging, or a historical exception declared in release/release_rules.json with its kind, which is checked.
+    excluded = {e["path"] for e in manifest["excluded"]}
+    tracked = set(listed) | excluded
+    declared = {(e["document"], e["target"]): e["kind"] for e in rules.get("link_exceptions", [])}
+    seen, counts, undeclared = set(), {"files": 0, "links": 0, "broken": 0}, []
+    exceptions = {"excluded_by_release": 0, "absent_in_source": 0}
+    for doc in sorted(p for p in present if p.endswith(".md")):
+        counts["files"] += 1
+        path = root / doc
+        for target in ALL_LINKS.findall(path.read_text(encoding="utf-8", errors="replace")):
+            if re.match(r"[a-z]+:", target) or target.startswith("#"):
+                continue
+            counts["links"] += 1
+            dest = (path.parent / target.split("#")[0]).resolve()
+            try:
+                rel = dest.relative_to(root).as_posix()
+            except ValueError:
+                rel = None
+            if dest.exists():
+                continue
+            counts["broken"] += 1
+            if rel is not None and (rel in excluded or any(p.startswith(rel.rstrip("/") + "/") for p in excluded)):
+                kind = "excluded_by_release"
+            elif rel is None or (rel not in tracked and not any(p.startswith(rel.rstrip("/") + "/") for p in tracked)):
+                kind = "absent_in_source"
+            else:
+                kind = "unexpected"
+            key = (doc, target)
+            seen.add(key)
+            if doc in docs or declared.get(key) != kind:
+                undeclared.append({"document": doc, "target": target, "kind": kind})
+                failures.append(f"5. {doc}: {'packaging error' if kind == 'excluded_by_release' else 'undeclared'} "
+                                f"broken link ({kind}) {target}")
+            else:
+                exceptions[kind] += 1
+    for key in sorted(set(declared) - seen):
+        failures.append(f"5. declared link exception no longer occurs: {key[0]} -> {key[1]}")
+    print(f"5. all Markdown: {counts['files']} files, {counts['links']} relative links, {counts['broken']} not in the tree: "
+          f"{exceptions['excluded_by_release']} declared exceptions to internal notes left out of the release, "
+          f"{exceptions['absent_in_source']} declared exceptions already broken in the source commit, "
+          f"{len(undeclared)} errors")
+    if "--emit-undeclared" in sys.argv:
+        print(json.dumps(undeclared, indent=1, ensure_ascii=False))
+
     mentions = sorted(p for p in present if p.endswith((".md", ".json", ".py", ".txt", ".tex"))
                       and INTERNAL.search((root / p).read_text(encoding="utf-8", errors="replace")))
-    print(f"5. report: {len(mentions)} text files still mention AI tools, handovers or theses "
+    print(f"6. report: {len(mentions)} text files still mention AI tools, handovers or theses "
           f"(records kept by rule or by hash pin; not a failure)")
 
     for line in failures:

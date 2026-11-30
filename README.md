@@ -100,7 +100,7 @@ The directories keep their original paths, because the runners and the seals ref
 | **Meta-training of the heads** | the 720 opened MDPs listed in [artifacts/README.md](artifacts/README.md#meta-training-inputs-read-when-the-heads-are-fitted), read by `oeh_pipeline.training_panel` |
 | **Learner training that creates the labels** | `code/empirical_requirement.py` (BC, CFQI, IQL with exact evaluation), called by the `evaluate` phase of each test runner |
 | **Final test runners** | `scripts/analysis/run_oeh_v2_sealed_test_20261014.py`, `run_oeh_fifth_panel_20261015.py`, `run_oeh_panel6_20261015.py` |
-| **Verification** | `scripts/reproduce/` (recomputes the results); `tests/test_sealed_integrity.py`; `scripts/analysis/verify_oeh.py`; `release/check_release.py` (git-free hash check of a release tree) |
+| **Verification** | `scripts/reproduce/` (recomputes the results); `tests/test_sealed_integrity.py`; `scripts/analysis/verify_oeh.py`; `release/check_release.py` (git-free hash and link check of a release tree); `release/audit_paper_tables.py` (the article's tables against the evidence) |
 | **Evaluation and analysis** | the `analyze` phase of each runner; comparators in `scripts/analysis/` (for example `baseline_prefix_fqe.py`, `baseline_tabpfn_t3.py`, `extrapolation_endpoint.py`); post hoc scripts `scripts/analysis/posthoc_20261028/`, `posthoc_20261101/` |
 | **Frozen evidence** | `artifacts/` (one dated folder per experiment; final tests listed in [artifacts/README.md](artifacts/README.md)) |
 | **Development history** | the remaining folders of `artifacts/`, `docs/`, `benchmarks/bridge/`, the earlier routing runtime (`evaluation/`, `pilot/`, `config/`, `protocol_config.json`) |
@@ -145,8 +145,9 @@ These steps check and recompute the results from the committed evidence. They do
    python -m scripts.reproduce --out reproduce_out
    ```
    Open `reproduce_out/4_tables.md` first. Step 4 compares against a list of printed numbers kept in
-   `scripts/reproduce/thesis_tables.json`, which follows an earlier write-up with its own table numbering; the
-   numbers are those of Tables 4 to 7 of the article, plus full-head rows that the list does not contain (see
+   `scripts/reproduce/thesis_tables.json`, which follows an earlier write-up with its own table numbering and lacks
+   the full-head rows of Tables 4 to 6. Every value of Tables 2 to 7 of the article was compared directly with the
+   committed evidence in [release/PAPER_TABLES_AUDIT.md](release/PAPER_TABLES_AUDIT.md) (see
    [GUIDE.md](GUIDE.md#7-where-the-numbers-of-the-article-come-from)).
 6. **Read [GUIDE.md](GUIDE.md)** for every step of the pipeline, its inputs and outputs, and the commands that
    regenerate data from scratch.
