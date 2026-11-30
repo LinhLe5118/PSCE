@@ -4,7 +4,10 @@
 
 The tree keeps every tracked file of the current commit at its original path, except the files matched by the
 exclusion rules of ``release/release_rules.json``. An excluded file is kept anyway when its SHA-256 is recorded in
-any file of the tree (a seal, manifest, protocol or record), so every hash pin of the evidence still resolves.
+any file of the tree (a seal, manifest, protocol or record), so every hash pin of the evidence still resolves, and
+when it is a source of the frozen runtime (``runtime_files`` of ``config/restored_runtime_manifest.json``, read by
+``scripts/restore_frozen_runtime.py``). The historical inventory ``restored_files`` of that manifest, which no
+script or test reads, does not keep a file.
 The builder reads only committed bytes: it refuses a dirty working tree and checks every file against its Git blob.
 It never runs any part of the research pipeline, and it writes only inside ``--out``, which must not exist yet.
 """
@@ -83,9 +86,14 @@ def main() -> None:
             for token in set(HEX.findall(content)):
                 tokens.setdefault(token.decode(), set()).add(path)
 
-    records = set(rules.get("hash_records_not_used_by_any_check", {}).get("files", []))
+    inventory = rules["inventory_not_read_by_any_script"]
+    records = {inventory["file"]}  # its hashes do not pin a file; its runtime_files sources are kept just below
+    runtime = {r["source"] for r in json.loads(data[inventory["file"]])["runtime_files"]}
     included = {p for p in data if rule_of(p) is None}
     kept: dict[str, list[str]] = {}
+    for path in sorted(runtime - included):
+        included.add(path)
+        kept[path] = [inventory["file"] + " (runtime_files)"]
     changed = True
     while changed:  # an excluded file whose hash is recorded in an included file stays, and may pin further files
         changed = False
@@ -123,9 +131,10 @@ def main() -> None:
         "excluded": [{"path": p, "reason": rule_of(p)["reason"]} for p in excluded],
         "excluded_although_hash_recorded": [
             {"path": p, "sha256_recorded_only_in": by,
-             "why_not_kept": "hash_records_not_used_by_any_check in release/release_rules.json"}
+             "why_not_kept": "recorded only in the restored_files inventory, which no script or test reads; "
+                             "not a source in runtime_files"}
             for p, by in sorted(recorded_only.items())],
-        "hash_records_not_used_by_any_check": rules.get("hash_records_not_used_by_any_check"),
+        "inventory_not_read_by_any_script": inventory,
         "kept_although_matched_by_an_exclusion_rule": [
             {"path": p, "rule": rule_of(p)["pattern"], "sha256_recorded_in": by} for p, by in sorted(kept.items())],
         "counts": {"tracked": len(data), "included": len(included), "excluded": len(excluded), "kept_by_hash_pin": len(kept)},

@@ -14,8 +14,9 @@ Checks, in order:
    `link_exceptions` of release/release_rules.json with the right kind, either `excluded_by_release` (the target is
    an internal note that the manifest lists as excluded) or `absent_in_source` (the target was already missing in
    the source commit); any other missing target is an error, and so is a declared exception that no longer occurs;
-6. a report, not a failure, of files that still mention internal material (AI tools, handovers, theses).
-Exit status 1 if any of checks 1 to 5 fails. `--emit-undeclared` as a second argument prints the failing links.
+6. every source listed in `runtime_files` of config/restored_runtime_manifest.json, which
+   scripts/restore_frozen_runtime.py reads to rebuild the frozen runtime, is in the tree with its recorded SHA-256.
+Exit status 1 if any check fails. `--emit-undeclared` as a second argument prints the failing links.
 """
 from __future__ import annotations
 
@@ -30,7 +31,6 @@ LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
 ALL_LINKS = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")  # links and images
 LOCAL_PATH = re.compile(r"[A-Za-z]:[\\/](Users|Tools)|/home/[a-z]|/Users/[A-Za-z]")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]{2,}")
-INTERNAL = re.compile(r"\b(claude|codex|chatgpt|handover|thesis)\b", re.I)
 
 
 def sha256(path: Path) -> str:
@@ -186,10 +186,14 @@ def main() -> None:
     if "--emit-undeclared" in sys.argv:
         print(json.dumps(undeclared, indent=1, ensure_ascii=False))
 
-    mentions = sorted(p for p in present if p.endswith((".md", ".json", ".py", ".txt", ".tex"))
-                      and INTERNAL.search((root / p).read_text(encoding="utf-8", errors="replace")))
-    print(f"6. report: {len(mentions)} text files still mention AI tools, handovers or theses "
-          f"(records kept by rule or by hash pin; not a failure)")
+    runtime = json.loads((root / "config/restored_runtime_manifest.json").read_text(encoding="utf-8"))["runtime_files"]
+    for record in runtime:
+        source = record["source"]
+        if source not in present:
+            failures.append(f"6. frozen runtime source missing: {source}")
+        elif sha256(root / source) != record["sha256"]:
+            failures.append(f"6. frozen runtime source differs: {source}")
+    print(f"6. frozen runtime: {len(runtime)} runtime_files sources checked")
 
     for line in failures:
         print("FAIL", line)

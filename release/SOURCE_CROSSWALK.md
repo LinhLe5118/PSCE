@@ -48,12 +48,23 @@ Article: manuscript of 25 November 2026, 28 pages (the PDF of record). Repositor
 
 - Every relative link of every released Markdown file is checked by `release/check_release.py`. The links of the
   new and edited documents must all resolve. A link of another document whose target is not in the tree must be
-  declared in `link_exceptions` of `release/release_rules.json`, with its kind and reason: 12 point to internal notes
-  left out of the release (`excluded_by_release`) and 42 were already broken in the source commit
-  (`absent_in_source`), for example links to local data or to an external checkout. They sit in dated records or in
-  documents whose SHA-256 a seal or freeze record holds, which this release does not edit.
+  declared in `link_exceptions` of `release/release_rules.json`, with its kind and reason. There are 49 declared
+  pairs of document and target, which occur 50 times in the tree: 11 pairs (12 occurrences) point to internal notes
+  left out of the release (`excluded_by_release`), and 38 pairs (38 occurrences) were already broken in the source
+  commit (`absent_in_source`): files never committed, local data, external checkouts or folders outside the
+  repository. Three of the documents concerned are recorded by hash in a freeze record or an artifact manifest
+  (`docs/protocol/README.md`, `docs/week8/T2_PREFIX_FQE_SPEC_2026-10-15.md`,
+  `docs/week8/T4_SIMPLIFIED_CANDIDATES_SPEC_2026-10-15.md`); the others are dated records kept as written.
+- Links were repaired where the right target is known: index pages no longer link to excluded notes, and four
+  links of two dated records to `paper/sections/03_data.tex` and `04_routing.tex` now point to
+  `paper/sections/superseded_2026-10-13/`, where `paper/README.md` records that those files were moved.
 - Internal notes that no check needs (handovers, writing standards, administrative notes, local run books) are left
   out by the rules of `release/release_rules.json`. They stay in the Git history.
-- A file that matches an exclusion rule is kept when a check reads its SHA-256; the manifest lists those files under
-  `kept_although_matched_by_an_exclusion_rule`. Hashes listed only in `config/restored_runtime_manifest.json`,
-  which no script or test reads, do not keep a file.
+- A file that matches an exclusion rule is kept when a check reads its SHA-256 or when it is a source of the frozen
+  runtime; the manifest lists those files under `kept_although_matched_by_an_exclusion_rule`.
+- `config/restored_runtime_manifest.json` holds two lists. `scripts/restore_frozen_runtime.py` (called by
+  `tests/test_restored_runtime.py` and `scripts/analysis/run_unseen_validation.py`) reads only `schema_version`,
+  `source_commit` and `runtime_files`; all 204 sources of `runtime_files` are in the release tree with their recorded
+  SHA-256, which `release/check_release.py` verifies. The other list, `restored_files` (308 entries), is an inventory
+  of the restoration of 2026-10-04 that no script or test reads. Eight internal notes whose hash appears only in that
+  inventory are left out (`excluded_although_hash_recorded` in the manifest); none of them is a `runtime_files` source.

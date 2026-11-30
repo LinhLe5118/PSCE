@@ -29,7 +29,7 @@ forest rewards are divided by their maximum.
 | SPIBB random-MDP benchmark (Laroche et al., ICML 2019) | development; Test 1 external, with the authors' behavior policies | commit `833f32b` (`scripts/analysis/run_spibb_panel_20261014.py`) | MIT, verified at the version used (`github.com/RomainLaroche/SPIBB/blob/833f32b/LICENSE`) | exported kernels, behavior policies and results only | cite [47] |
 | pymdptoolbox, `mdptoolbox.example.forest` (Chades et al., 2014) | Test 1 external | not recorded in the protocol; the last PyPI release is 4.0-b3 | BSD-3-Clause ("New BSD"), verified at another revision (default branch of `github.com/sawcordwell/pymdptoolbox` and the PyPI page) | generated kernels and results only | cite [48] |
 | Gymnasium FrozenLake (Towers et al.) | Test 2; Fig. 5c of the article | 1.0.0 (`requirements-test.txt`) | MIT, verified at the version used (`github.com/Farama-Foundation/Gymnasium/blob/v1.0.0/LICENSE`) | exported kernels and results only | cite [49] |
-| MDP Playground (Rajan et al., JAIR 2023) | Test 3 | `mdp-playground==1.0.0` (Test 3 protocol) | Apache-2.0, verified at another revision (PyPI page of version 1.0.0; the repository licence file at that version was not read) | exported kernels and results only | cite [51]; Apache-2.0 notice applies to the code, which is not distributed |
+| MDP Playground (Rajan et al., JAIR 2023) | Test 3 | `mdp-playground==1.0.0` (Test 3 protocol) | Apache-2.0, verified at the version used (`github.com/automl/mdp-playground/blob/v1.0.0/LICENSE`) | exported kernels and results only | cite [51]; Apache-2.0 notice applies to the code, which is not distributed |
 | labmaze (DeepMind) | Test 3; Fig. 5d of the article | `labmaze==1.0.6` (Test 3 protocol) | Apache-2.0, verified at another revision (PyPI page of version 1.0.6 and the default-branch licence file; no `v1.0.6` tag was found) | generated layouts, kernels and results only | cite [52] |
 | Gambler's problem (Sutton and Barto, 2018) | Test 2 | n/a | n/a | the authors' implementation of the published problem | cite [50] |
 | Garnet, layered and bottleneck families | meta-training, development, Test 1 internal | n/a | n/a | the authors' generator, after Archibald et al. (1995) and McGovern and Barto (2001) | cite [44], [45] |
@@ -44,8 +44,10 @@ upstream code are not committed.
 | BRIDGE dataset (Laidlaw et al.) | development transfer runs, `benchmarks/bridge/` | the local copy was named `bridge_v1_1_1` (`benchmarks/bridge/expanded_panel_2026-10-08/download_manifest.json`); Zenodo record 10966777 is version 1.1.0 | dataset: CC BY 4.0, verified for Zenodo record 10966777 (version 1.1.0); that this is the same release as the local copy was not verified | the authors' adapters, protocols, manifests and scores; `benchmarks/bridge/data/` holds no files |
 | BRIDGE code (`github.com/cassidylaidlaw/effective-horizon`) | reference implementation of the effective horizon | not recorded | **not verified**: the repository has no licence file (checked through the GitHub API on 2026-11-30) | nothing |
 | TabularFM4Survival (Kim et al., 2026) | development survival comparator for BRIDGE | commit `b27d69c` (`benchmarks/bridge/THIRD_PARTY.md`) | MIT, verified at the version used | nothing; separate checkout |
-| Minari `D4RL/minigrid/fourrooms-random-v0` (Farama Foundation) | development component test, NO-GO (`artifacts/published_fourrooms_calibration_2026-10-04`) | dataset card of Minari 0.4.3; the SHA-256 of the local HDF5 file is pinned in the protocol | **not verified**: the dataset card does not state a licence | protocol, episode split and result; the HDF5 file is not committed |
-| External offline RL baselines of the earlier routing study (`evaluation/e1_external.py`, `scripts/external/`) | development only | not recorded here | **not verified** | the authors' adapters; the external implementations are loaded from local checkouts that are not committed |
+| Minari `D4RL/minigrid/fourrooms-random-v0` (Farama Foundation) | development component test, NO-GO (`artifacts/published_fourrooms_calibration_2026-10-04`) | dataset card of Minari 0.4.3; the SHA-256 of the local HDF5 file is pinned in the protocol | **not verified**: neither the dataset card nor the Hugging Face repository `farama-minari/D4RL` (checked through its API on 2026-11-30) states a licence | protocol, episode split and result; the HDF5 file is not committed |
+| Discrete BCQ (Fujimoto et al.), author code | development only: earlier routing study (`evaluation/e1_external.py`) | commit `4876f7e` (`docs/research/EXTERNAL_BASELINE_AUDIT_2026-09-19.md`) | MIT, verified at the version used (`github.com/sfujim/BCQ/blob/4876f7e/LICENSE`) | the authors' adapter only; the author code is loaded from a local checkout that is not committed |
+| d3rlpy discrete CQL (Seno and Imai) | development only: earlier routing study | commit `38c34b6` (same record) | MIT, verified at the version used (`github.com/takuseno/d3rlpy/blob/38c34b6/LICENSE`) | the authors' adapter only; d3rlpy is not committed |
+| VI-LCB author repository (Li et al.) | development only: reference for the paper-spec port in `code/vi_lcb.py` | commit `37858d3` (same record) | **not verified**: the repository has no licence file at that commit (checked through the GitHub API on 2026-11-30) | nothing from that repository; `code/vi_lcb.py` states that it was written from the paper |
 
 ## 3. Comparators
 
@@ -82,8 +84,8 @@ Installed with pip from the requirement files; none of their code is copied into
 | matplotlib | 3.11.2 | matplotlib licence (PSF-based) | verified from installed package metadata of the pinned version |
 | pytest | 9.1.1 | MIT | verified from installed package metadata of the pinned version |
 | coverage | 7.10.6 | Apache-2.0 | verified from installed package metadata of the pinned version |
-| cupy-cuda12x (optional GPU environment) | 14.2.0 | MIT | not verified; not used by the final tests |
-| python-docx (optional Word exporter) | 1.2.0 | MIT | not verified; not used by the final tests |
+| cupy-cuda12x (optional GPU environment) | 14.2.0 | MIT | verified at the version used (`cupy/cupy` tag `v14.2.0`); not used by the final tests |
+| python-docx (optional Word exporter) | 1.2.0 | MIT | verified at the version used (`python-openxml/python-docx` tag `v1.2.0`); not used by the final tests |
 
 ## 5. Methods that PSCE builds on
 

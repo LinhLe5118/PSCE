@@ -162,8 +162,9 @@ These steps check and recompute the results from the committed evidence. They do
 | TabPFN v2 forecasts used as a comparator | TabPFN model weights |
 
 Rerunning the learners took several days and needs the raw transitions or a regeneration of them. A public clone
-therefore reproduces the forecasts, the registered analyses and the tables, but not the 688,320 learner runs
-behind the labels.
+therefore can reproduce the forecasts, the registered analyses and the tables, but not the 688,320 learner runs
+behind the labels. The reproduction was not run when this release was prepared; the printed values of Tables 2 to 7
+were compared with the committed evidence instead ([release/PAPER_TABLES_AUDIT.md](release/PAPER_TABLES_AUDIT.md)).
 
 ## Manuscripts
 
@@ -179,7 +180,7 @@ behind the labels.
 - Code: MIT ([LICENSE](LICENSE)). Data and experiment records: CC BY 4.0 ([LICENSE-DATA.md](LICENSE-DATA.md)).
 - Authors and contributions: [AUTHORS.md](AUTHORS.md).
 - Third-party benchmarks, libraries and comparators, with their roles and licences:
-  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Some licences could not be verified; that file names them.
 - Evidence rules: sealed files are never modified, every experiment writes to a new dated folder, results on opened
   data are labeled post hoc or exploratory, and negative results are kept ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
