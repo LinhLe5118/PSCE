@@ -1,0 +1,149 @@
+"""Check a PSCE release tree without Git and without running any part of the research pipeline.
+
+    python release/check_release.py <release tree>
+
+Checks, in order:
+1. every file listed in RELEASE_MANIFEST.json has its recorded SHA-256, and the tree holds no unlisted file;
+2. every artifacts/**/protocol.json matches its protocol.sha256;
+3. every resolvable SHA-256 entry of a seal or manifest under artifacts/ matches the file it names (the rule of
+   tests/test_sealed_integrity.py, applied to the files of the tree instead of `git ls-files`);
+4. the new and edited documents named in release/release_rules.json: relative links and anchors resolve inside the
+   tree, new documents contain no U+2013 or U+2014 dash, and none contains a local machine path or an e-mail address;
+5. a report, not a failure, of files that still mention internal material (AI tools, handovers, theses).
+Exit status 1 if any of checks 1 to 4 fails.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+HEX = re.compile(r"^[0-9a-f]{64}$")
+LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
+LOCAL_PATH = re.compile(r"[A-Za-z]:[\\/](Users|Tools)|/home/[a-z]|/Users/[A-Za-z]")
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]{2,}")
+INTERNAL = re.compile(r"\b(claude|codex|chatgpt|handover|thesis)\b", re.I)
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def entries(obj, keys=()):
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            if isinstance(value, str) and HEX.match(value):
+                yield keys + (key,), value
+            else:
+                yield from entries(value, keys + (key,))
+    elif isinstance(obj, list):
+        for i, value in enumerate(obj):
+            yield from entries(value, keys + (str(i),))
+
+
+def resolve(root: Path, seal: Path, name: str, files: set[str]) -> str | None:
+    for base in (seal.parent, root):
+        for candidate in (name, name.removesuffix("_sha256")):
+            if "." not in candidate and "/" not in candidate and "\\" not in candidate:
+                continue
+            path = base / candidate.replace("\\", "/")
+            if path.is_file():
+                try:
+                    rel = path.resolve().relative_to(root).as_posix()
+                except ValueError:
+                    return None
+                if rel in files:
+                    return rel
+    return None
+
+
+def slug(heading: str) -> str:
+    text = re.sub(r"[`*_]", "", heading.strip().lower())
+    return re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
+
+
+def anchors(path: Path) -> set[str]:
+    return {slug(m.group(1)) for m in re.finditer(r"^#{1,6}\s+(.+?)\s*$", path.read_text(encoding="utf-8"), re.M)}
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    root = Path(sys.argv[1]).resolve()
+    manifest = json.loads((root / "RELEASE_MANIFEST.json").read_text(encoding="utf-8"))
+    failures: list[str] = []
+
+    listed = manifest["files"]
+    present = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()} - {"RELEASE_MANIFEST.json"}
+    failures += [f"1. missing file: {p}" for p in sorted(set(listed) - present)]
+    failures += [f"1. unlisted file: {p}" for p in sorted(present - set(listed))]
+    for path in sorted(set(listed) & present):
+        if sha256(root / path) != listed[path]["sha256"]:
+            failures.append(f"1. hash differs: {path}")
+    print(f"1. manifest: {len(listed)} files listed, {len(present)} present")
+
+    protocols = sorted(p for p in present if p.startswith("artifacts/") and p.endswith("/protocol.sha256"))
+    for rel in protocols:
+        recorded = (root / rel).read_text(encoding="ascii").strip()
+        if sha256(root / rel.rsplit("/", 1)[0] / "protocol.json") != recorded:
+            failures.append(f"2. protocol hash differs: {rel}")
+    print(f"2. protocols: {len(protocols)} checked")
+
+    seals = sorted(p for p in present if p.startswith("artifacts/") and p.endswith(".json")
+                   and ("seal" in p.rsplit("/", 1)[1] or "manifest" in p.rsplit("/", 1)[1]) and "/oeh_b_groups/" not in p)
+    verified, cache = 0, {}
+    for rel in seals:
+        seal = root / rel
+        for keys, digest in entries(json.loads(seal.read_text(encoding="utf-8"))):
+            target = resolve(root, seal, keys[-1], present)
+            if target is None:
+                continue
+            cache.setdefault(target, sha256(root / target))
+            verified += 1
+            if cache[target] != digest:
+                failures.append(f"3. sealed file differs: {rel} [{'/'.join(keys)}] -> {target}")
+    if verified < 600:
+        failures.append(f"3. only {verified} seal entries resolved")
+    print(f"3. seals and manifests: {len(seals)} files, {verified} entries verified")
+
+    rules = json.loads((root / "release/release_rules.json").read_text(encoding="utf-8"))
+    docs = rules["new_documents"] + rules["edited_documents"]
+    links = 0
+    for doc in docs:
+        path = root / doc
+        text = path.read_text(encoding="utf-8")
+        if doc in rules["new_documents"]:
+            for ch, name in ((chr(0x2013), "U+2013"), (chr(0x2014), "U+2014")):
+                if ch in text:
+                    failures.append(f"4. {doc} contains {name}")
+        if LOCAL_PATH.search(text):
+            failures.append(f"4. {doc} contains a local machine path: {LOCAL_PATH.search(text).group(0)}")
+        for found in EMAIL.findall(text):
+            failures.append(f"4. {doc} contains an e-mail address")
+        for target in LINK.findall(text):
+            if re.match(r"[a-z]+:", target):
+                continue
+            links += 1
+            file_part, _, anchor = target.partition("#")
+            dest = (path.parent / file_part).resolve() if file_part else path
+            if not dest.exists():
+                failures.append(f"4. {doc}: broken link {target}")
+            elif anchor and dest.suffix == ".md" and anchor not in anchors(dest):
+                failures.append(f"4. {doc}: missing anchor {target}")
+    print(f"4. documents: {len(docs)} checked, {links} relative links")
+
+    mentions = sorted(p for p in present if p.endswith((".md", ".json", ".py", ".txt", ".tex"))
+                      and INTERNAL.search((root / p).read_text(encoding="utf-8", errors="replace")))
+    print(f"5. report: {len(mentions)} text files still mention AI tools, handovers or theses "
+          f"(records kept by rule or by hash pin; not a failure)")
+
+    for line in failures:
+        print("FAIL", line)
+    print("RESULT", "FAIL" if failures else "PASS")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()

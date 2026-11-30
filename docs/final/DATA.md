@@ -33,7 +33,7 @@ Except for SPIBB, which keeps its authors' policy, each MDP is logged by five be
 parameter levels assigned in a fixed rotation: softmax of the optimal action values, an epsilon-soft optimal policy of
 the MDP with noisy rewards, an epsilon-soft greedy policy of a random low-rank score, a mixture of the best and the
 worst action of a random score, and an epsilon-soft optimal policy of an MDP with partly exchanged transitions. The
-optimal values are used only to choose the logged actions and are never given to OEH.
+optimal values are used only to choose the logged actions and are never given to PSCE.
 
 ## From an MDP to a label
 

@@ -1,6 +1,6 @@
-# The method: OEH (Offline Effective Horizon)
+# The method: PSCE
 
-This page describes the final method as frozen on 14/10/2026 and used in the three final tests. The results are in
+This page describes PSCE, the final method of the article (called OEH in the code), as frozen on 14/10/2026 and used in the three final tests. The results are in
 [FINAL_TESTS.md](FINAL_TESTS.md); the data in [DATA.md](DATA.md).
 
 ## Problem and target
@@ -14,20 +14,20 @@ This page describes the final method as frozen on 14/10/2026 and used in the thr
 - A budget `xb` means `b|S||A|` logged transitions, with `b` in `(1, 2, 5, 10, 20, 50)`. The pilot has size `x10`.
 - The *label* of a learner on a problem is the first budget from which at least 8 of 10 independent training runs
   reach `NR >= 0.95` and keep doing so at every larger budget; if no budget qualifies, the label is `>x50`.
-- OEH receives the pilot, the learner and the public facts `|S|`, `|A|`, `rho`, `gamma`. It never sees `P`, `R` or
+- PSCE receives the pilot, the learner and the public facts `|S|`, `|A|`, `rho`, `gamma`. It never sees `P`, `R` or
   the behavior policy. It returns a probability for each of the seven classes `x1, x2, x5, x10, x20, x50, >x50`.
 - Forecasts are scored by the integrated Brier score over the six budgets (IBS) and the seven-class log loss (LL,
   floored at 1e-12), averaged within each MDP and then across MDPs.
 
-## Baseline and the idea of OEH
+## Baseline and the idea of PSCE
 
 The **Baseline** (called B2 in older records) describes the pilot by 18 generic statistics and turns them into a
-forecast with the same forecasting head as OEH. The Baseline and the full head of OEH therefore differ only in their
+forecast with the same forecasting head as PSCE. The Baseline and the full head of PSCE therefore differ only in their
 inputs. The Baseline leaves three gaps:
 its statistics describe the log, not how a particular learner reacts to it; a small pilot leaves much of the MDP
-unseen; and a fitted forecaster can be unreliable on pilots unlike its training data. OEH adds evidence obtained by
-**running the learner itself**, in MDPs sampled from a posterior fitted to the pilot and on parts of the pilot, a
-lookahead budget that carries the effective horizon of Laidlaw et al. (2023) over to logged data, and a gate for
+unseen; and a fitted forecaster can be unreliable on pilots unlike its training data. PSCE adds evidence obtained by
+**running the learner itself**, in MDPs sampled from a posterior fitted to the pilot and on parts of the pilot, an
+estimate adapted from the effective horizon of Laidlaw et al. (2023) to logged data, and a gate for
 unfamiliar pilots.
 
 ## The six blocks
@@ -36,7 +36,7 @@ unfamiliar pilots.
 |---|---|---|---|
 | 1. Generic statistics | pilot | 18 statistics (group G1) | trajectory quality and state–action coverage (Schweighofer et al., 2022), trajectory bootstrap |
 | 2. Sampled-MDP training | pilot, learner | class distribution of the learner in sampled MDPs (G2, G3, G6) | posterior predictive distribution (Gelman et al.) |
-| 3. Lookahead budget | posterior mean model | lookahead budget `h_H` and risk profiles (G4, G5) | effective horizon (Laidlaw et al., 2023, 2024) |
+| 3. Effective horizon | posterior mean model | estimate `h_H` and risk profiles (G4, G5) | effective horizon (Laidlaw et al., 2023, 2024) |
 | 4. Pilot learning curve | pilot | cross-fitted learning curve of each learner and action-identification risk (G7, G8) | empirical Bernstein bound; learning-curve extrapolation |
 | 5. Forecasting heads | 108 features | full head `p`, finite-only head `qO`, robust head `qR` | XGBoost AFT, ordinal threshold models, stacking |
 | 6. Novelty gate | heads, distance `d` | final forecast | nearest-neighbor outlier score, dataset shift |
@@ -58,7 +58,11 @@ actions it can log (in practice all actions), the block computes for each lookah
 number of logged transitions `N_k` at which the expected share of return lost through wrongly ranked actions (normal
 approximation with a delta-method variance, weighted by state occupancy) fits within the margin above the target.
 `h_H = min_k log_|A| N_k` over the depths whose policy reaches the target. Unlike the effective horizon, `h_H` is a
-number of transitions on a logarithmic scale, not a number of lookahead steps.
+number of transitions on a logarithmic scale, not a number of lookahead steps: the effective horizon of Laidlaw et al.,
+`H = min_k (k + log_|A| m_k)`, adds the lookahead depth to the logarithm of the random rollouts that their planner
+needs and requires the true MDP, whereas `h_H` is computed from the posterior mean model of the pilot. The article
+names the block after its source, "effective horizon"; the documentation of release v1.2 called it the "lookahead
+budget", and the code calls it OEH-H (`horizon`, `oehh`).
 
 **Block 4.** Without any fitted model: an action-identification risk from the empirical Bernstein inequality in the
 empirical model of the pilot (4 features), and the learner cross-fitted on five folds of the pilot prefixes `x2`,
@@ -77,7 +81,7 @@ Each head is fitted separately for each learner.
 cases. The forecast is
 
 ```
-p_OEH = (1 - eps(d)) * [ (1 - p6) * ((1 - lambda(d)) * qO + lambda(d) * qR),  p6 ] + eps(d) * prior_learner
+p_PSCE = (1 - eps(d)) * [ (1 - p6) * ((1 - lambda(d)) * qO + lambda(d) * qR),  p6 ] + eps(d) * prior_learner
 lambda(d) = lambda_max * min(1, d / d0),   eps(d) = eps_max * min(1, d / d0)
 ```
 
@@ -98,4 +102,4 @@ Q-iteration but updates and acts only among logged actions. IQL weights logged a
 
 The single entry point is [`scripts/analysis/oeh_pipeline.py`](../../scripts/analysis/oeh_pipeline.py): `pilot_inputs`
 computes Blocks 1–4, `fit_heads` Block 5 and `final_law` Block 6. Where each block lives is listed in the
-[root README](../../README.md#final-method-the-six-blocks-of-oeh).
+[root README](../../README.md#repository-layout).
