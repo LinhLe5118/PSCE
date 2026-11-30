@@ -54,14 +54,63 @@ Subtotals (not printed in the article): meta-training 720, development 708, fina
 
 Identifiers found in two sets: cohort 4 and cohort 7, 120.
 
-| Check against double counting | Shared | Source |
-|---|---:|---|
-| cohorts 4 and 7 share identifiers; kernel fingerprints shared | 0 | `actual_kernel_audit_preoutcome.json` of both cohorts; the cohort 7 protocol records that the two cohorts reuse readable identifiers while the audited kernel fingerprints are disjoint |
-| alternative-behavior set and Test 1 internal: generator seeds shared | 0 | `protocol.json` of both |
-| alternative-behavior set and cohort 8: generator seeds shared | 0 | `protocol.json` of both |
+Generator sets: every pair was compared on the (family, seed) of each MDP instance requested in its
+`protocol.json`, and on the kernel fingerprints of `actual_kernel_audit_preoutcome.json` where both sets have
+one. The cohort 7 protocol records that cohorts 4 and 7 reuse readable identifiers while their kernel
+fingerprints are disjoint.
 
-Not checked: whether the three Colosseum sets, or the two SPIBB sets, share an MDP instance through their
-sampler seeds; their identifiers differ but their kernels were not compared.
+| Pair | Compared on | Shared |
+|---|---|---:|
+| validation 60, second / cohort 1 | generator (family, seed) | 0 |
+| validation 60, second / cohort 2 | generator (family, seed) | 0 |
+| validation 60, second / cohort 3 | generator (family, seed) | 0 |
+| validation 60, second / cohort 4 | generator (family, seed) | 0 |
+| validation 60, second / cohort 7 | generator (family, seed) | 0 |
+| validation 60, second / cohort 8 | generator (family, seed) | 0 |
+| validation 60, second / alternative behavior policies (not adopted) | generator (family, seed) | 0 |
+| validation 60, second / oeh_v2_sealed_test_2026-10-14/internal | generator (family, seed) | 0 |
+| cohort 1 / cohort 2 | generator (family, seed) | 0 |
+| cohort 1 / cohort 2 | kernel fingerprints | 0 |
+| cohort 1 / cohort 3 | generator (family, seed) | 0 |
+| cohort 1 / cohort 3 | kernel fingerprints | 0 |
+| cohort 1 / cohort 4 | generator (family, seed) | 0 |
+| cohort 1 / cohort 4 | kernel fingerprints | 0 |
+| cohort 1 / cohort 7 | generator (family, seed) | 0 |
+| cohort 1 / cohort 7 | kernel fingerprints | 0 |
+| cohort 1 / cohort 8 | generator (family, seed) | 0 |
+| cohort 1 / alternative behavior policies (not adopted) | generator (family, seed) | 0 |
+| cohort 1 / oeh_v2_sealed_test_2026-10-14/internal | generator (family, seed) | 0 |
+| cohort 2 / cohort 3 | generator (family, seed) | 0 |
+| cohort 2 / cohort 3 | kernel fingerprints | 0 |
+| cohort 2 / cohort 4 | generator (family, seed) | 0 |
+| cohort 2 / cohort 4 | kernel fingerprints | 0 |
+| cohort 2 / cohort 7 | generator (family, seed) | 0 |
+| cohort 2 / cohort 7 | kernel fingerprints | 0 |
+| cohort 2 / cohort 8 | generator (family, seed) | 0 |
+| cohort 2 / alternative behavior policies (not adopted) | generator (family, seed) | 0 |
+| cohort 2 / oeh_v2_sealed_test_2026-10-14/internal | generator (family, seed) | 0 |
+| cohort 3 / cohort 4 | generator (family, seed) | 0 |
+| cohort 3 / cohort 4 | kernel fingerprints | 0 |
+| cohort 3 / cohort 7 | generator (family, seed) | 0 |
+| cohort 3 / cohort 7 | kernel fingerprints | 0 |
+| cohort 3 / cohort 8 | generator (family, seed) | 0 |
+| cohort 3 / alternative behavior policies (not adopted) | generator (family, seed) | 0 |
+| cohort 3 / oeh_v2_sealed_test_2026-10-14/internal | generator (family, seed) | 0 |
+| cohort 4 / cohort 7 | generator (family, seed) | 0 |
+| cohort 4 / cohort 7 | kernel fingerprints | 0 |
+| cohort 4 / cohort 8 | generator (family, seed) | 0 |
+| cohort 4 / alternative behavior policies (not adopted) | generator (family, seed) | 0 |
+| cohort 4 / oeh_v2_sealed_test_2026-10-14/internal | generator (family, seed) | 0 |
+| cohort 7 / cohort 8 | generator (family, seed) | 0 |
+| cohort 7 / alternative behavior policies (not adopted) | generator (family, seed) | 0 |
+| cohort 7 / oeh_v2_sealed_test_2026-10-14/internal | generator (family, seed) | 0 |
+| cohort 8 / alternative behavior policies (not adopted) | generator (family, seed) | 0 |
+| cohort 8 / oeh_v2_sealed_test_2026-10-14/internal | generator (family, seed) | 0 |
+| alternative behavior policies (not adopted) / oeh_v2_sealed_test_2026-10-14/internal | generator (family, seed) | 0 |
+
+Not checked: E1, validation 60, first (their protocols record no seed per MDP instance), except by
+identifier; and whether the three Colosseum sets, or the two SPIBB sets, share an instance (their
+identifiers differ; their kernels were not compared).
 
 
 ## All values

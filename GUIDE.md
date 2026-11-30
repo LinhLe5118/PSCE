@@ -257,7 +257,7 @@ head under the row name "OEH". Sealed files are not edited to change such labels
 | Figs. 6 to 9, ablation, calibration and learner-level numbers (post hoc) | `scripts/reproduce/tables.py`; first produced by `scripts/analysis/posthoc_20261028/` and `posthoc_20261101/` | not checked number by number |
 | 660 MDPs, 8,604 cases | case counts in [docs/final/FINAL_TESTS.md](docs/final/FINAL_TESTS.md) (4,644 + 1,080 + 2,880) | checked |
 | 688,320 learner runs | rows of the eight `outcomes.csv.gz` files of the final tests | counted: 688,320 |
-| 2,088 tabular MDPs in the benchmark (p. 3) | the `labels.csv` of 21 labelled sets: 720 meta-training, 708 development and 660 final-test MDPs | the sum agrees; double counting checked where identifiers or seeds could coincide, except between the Colosseum sets and between the SPIBB sets |
+| 2,088 tabular MDPs in the benchmark (p. 3) | the `labels.csv` of 21 labelled sets: 720 meta-training, 708 development and 660 final-test MDPs | the sum agrees; the generator sets share no (family, seed) and, where recorded, no kernel fingerprint; not checked beyond identifiers: E1, the first validation set of 60, and the Colosseum and SPIBB sets among themselves |
 
 The checks of this table were made by `python release/audit_paper_tables.py`, which reads the committed files with
 pandas, fits nothing, and writes [release/PAPER_TABLES_AUDIT.md](release/PAPER_TABLES_AUDIT.md) with every printed

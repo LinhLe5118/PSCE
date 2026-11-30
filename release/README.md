@@ -1,7 +1,8 @@
 # Building and checking the release tree
 
-The Git repository is the archive: its history, the earlier draft in `paper/` and every development record stay as
-they are. The release tree is a copy of one commit for readers of the article. It keeps every tracked file at its
+The Git repository is the archive: its history, the earlier draft in `paper/` and the development records stay as
+they are, except that a few index pages (`docs/README.md`, `docs/week8/README.md`, `paper/README.md`,
+`benchmarks/colosseum/README.md`) no longer link to internal notes left out of the release. The release tree is a copy of one commit for readers of the article. It keeps every tracked file at its
 original path, so imports, runner paths and evidence hashes keep working, and it leaves out only the internal files
 matched by the rules in [release_rules.json](release_rules.json).
 

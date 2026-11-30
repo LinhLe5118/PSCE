@@ -245,21 +245,34 @@ check("Section 5.4", "development MDPs with alternative behavior policies", "168
 
 # Double counting: identical identifiers in two sets, then the kernels or seeds behind them.
 shared = [(a[1], b[1], len(a[3] & b[3])) for i, a in enumerate(mdp_sets) for b in mdp_sets[i + 1:] if a[3] & b[3]]
-HEX64 = re.compile(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])")
-def fingerprints(rel):
-    return set(HEX64.findall((ART / rel / "actual_kernel_audit_preoutcome.json").read_text(encoding="utf-8")))
-def seeds(rel):
-    return set(re.findall(r'"seed":\s*(\d+)', (ART / rel / "protocol.json").read_text(encoding="utf-8")))
-OVERLAP = [
-    ("cohorts 4 and 7 share identifiers; kernel fingerprints shared",
-     len(fingerprints("oeh_final_unseen_120_2026-10-02") & fingerprints("oeh_confirmatory_unseen_120_2026-10-04")),
-     "`actual_kernel_audit_preoutcome.json` of both cohorts; the cohort 7 protocol records that the two cohorts reuse "
-     "readable identifiers while the audited kernel fingerprints are disjoint"),
-    ("alternative-behavior set and Test 1 internal: generator seeds shared",
-     len(seeds("oeh_v2_behavior_cohort_2026-10-14") & seeds("oeh_v2_sealed_test_2026-10-14")), "`protocol.json` of both"),
-    ("alternative-behavior set and cohort 8: generator seeds shared",
-     len(seeds("oeh_v2_behavior_cohort_2026-10-14") & seeds("oeh_eighth_cohort_2026-10-14")), "`protocol.json` of both"),
-]
+GENERATOR = {name: rel.split("/")[0] for part, name, rel in SETS if not rel.startswith(("week8/", "oeh_spibb"))
+             and "colosseum" not in rel and "spibb" not in rel and "forest" not in rel and "/" in rel
+             and rel.split("/")[0] not in (T2.name, T3.name)}
+def instance_seeds(obj, acc):  # (family, seed) of each requested MDP instance in a protocol
+    if isinstance(obj, dict):
+        if isinstance(obj.get("seed"), int) and any(k in obj for k in ("instance_id", "mdp_id")):
+            acc.add((obj.get("family"), obj["seed"]))
+        for v in obj.values():
+            instance_seeds(v, acc)
+    elif isinstance(obj, list):
+        for v in obj:
+            instance_seeds(v, acc)
+    return acc
+SEEDS = {n: instance_seeds(json.loads((ART / d / "protocol.json").read_text(encoding="utf-8")), set()) for n, d in GENERATOR.items()}
+FPS = {}
+for n, d in GENERATOR.items():
+    f = ART / d / "actual_kernel_audit_preoutcome.json"
+    if f.exists():
+        FPS[n] = set(re.findall(r"[0-9a-f]{64}", json.dumps((lambda a: a.get("actual_kernel_fingerprints", a))(json.loads(f.read_text(encoding="utf-8"))))))
+names = list(GENERATOR)
+OVERLAP = []
+for i, a in enumerate(names):
+    for b in names[i + 1:]:
+        if SEEDS[a] and SEEDS[b]:
+            OVERLAP.append((f"{a} / {b}", "generator (family, seed)", len(SEEDS[a] & SEEDS[b])))
+        if a in FPS and b in FPS:
+            OVERLAP.append((f"{a} / {b}", "kernel fingerprints", len(FPS[a] & FPS[b])))
+NO_SEEDS = [n for n in names if not SEEDS[n]]
 
 
 def report() -> str:
@@ -285,10 +298,15 @@ def report() -> str:
         f"{part} {sum(len(s) for p, _, _, s in mdp_sets if p == part)}" for part in ("meta-training", "development", "final tests"))
         + f"; total {sum(len(s) for *_, s in mdp_sets)}."]
     out += ["", "Identifiers found in two sets: " + ("; ".join(f"{a} and {b}, {k}" for a, b, k in shared) or "none") + ".",
-            "", "| Check against double counting | Shared | Source |", "|---|---:|---|"]
-    out += [f"| {what} | {k} | {s} |" for what, k, s in OVERLAP]
-    out += ["", "Not checked: whether the three Colosseum sets, or the two SPIBB sets, share an MDP instance through their",
-            "sampler seeds; their identifiers differ but their kernels were not compared.", ""]
+            "", "Generator sets: every pair was compared on the (family, seed) of each MDP instance requested in its",
+            "`protocol.json`, and on the kernel fingerprints of `actual_kernel_audit_preoutcome.json` where both sets have",
+            "one. The cohort 7 protocol records that cohorts 4 and 7 reuse readable identifiers while their kernel",
+            "fingerprints are disjoint.", "",
+            "| Pair | Compared on | Shared |", "|---|---|---:|"]
+    out += [f"| {pair} | {what} | {k} |" for pair, what, k in OVERLAP]
+    out += ["", "Not checked: " + ", ".join(NO_SEEDS) + " (their protocols record no seed per MDP instance), except by",
+            "identifier; and whether the three Colosseum sets, or the two SPIBB sets, share an instance (their",
+            "identifiers differ; their kernels were not compared).", ""]
     out += ["", "## All values", "", "| Table | Item | Article | Evidence | Source |", "|---|---|---|---|---|"]
     out += [f"| {r.table} | {r.item} | {r.article} | {r.evidence} | `{r.source}` |" for r in df.itertuples()]
     return "\n".join(out) + "\n"
