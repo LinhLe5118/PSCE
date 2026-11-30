@@ -6,7 +6,8 @@ Checks, in order:
 1. every file listed in RELEASE_MANIFEST.json has its recorded SHA-256, and the tree holds no unlisted file;
 2. every artifacts/**/protocol.json matches its protocol.sha256;
 3. every resolvable SHA-256 entry of a seal or manifest under artifacts/ matches the file it names (the rule of
-   tests/test_sealed_integrity.py, applied to the files of the tree instead of `git ls-files`);
+   tests/test_sealed_integrity.py: only files under artifacts/ and datasets/ are resolved, taken from the tree
+   instead of `git ls-files`);
 4. the new and edited documents named in release/release_rules.json: relative links and anchors resolve inside the
    tree, new documents contain no U+2013 or U+2014 dash, and none contains a local machine path or an e-mail address;
 5. a report, not a failure, of files that still mention internal material (AI tools, handovers, theses).
@@ -93,11 +94,12 @@ def main() -> None:
 
     seals = sorted(p for p in present if p.startswith("artifacts/") and p.endswith(".json")
                    and ("seal" in p.rsplit("/", 1)[1] or "manifest" in p.rsplit("/", 1)[1]) and "/oeh_b_groups/" not in p)
+    evidence = {p for p in present if p.startswith(("artifacts/", "datasets/"))}  # the test resolves only these
     verified, cache = 0, {}
     for rel in seals:
         seal = root / rel
         for keys, digest in entries(json.loads(seal.read_text(encoding="utf-8"))):
-            target = resolve(root, seal, keys[-1], present)
+            target = resolve(root, seal, keys[-1], evidence)
             if target is None:
                 continue
             cache.setdefault(target, sha256(root / target))

@@ -57,7 +57,7 @@ The article also reports results that limit these claims, and they are kept here
   MDPs are small and tabular. Computing the PSCE inputs took 2.2 to 2.7 times as long as training and scoring every
   learner at every budget on Tests 1 and 2 (p. 21).
 
-[GUIDE.md](GUIDE.md#where-the-numbers-of-the-article-come-from) lists the file behind each number.
+[GUIDE.md](GUIDE.md#7-where-the-numbers-of-the-article-come-from) lists the file behind each number.
 
 ## Names in the article and in the code
 
@@ -141,7 +141,7 @@ These steps check and recompute the results from the committed evidence. They do
    Open `reproduce_out/4_tables.md` first. Step 4 compares against a list of printed numbers kept in
    `scripts/reproduce/thesis_tables.json`, which follows an earlier write-up with its own table numbering; the
    numbers are those of Tables 4 to 7 of the article, plus full-head rows that the list does not contain (see
-   [GUIDE.md](GUIDE.md#where-the-numbers-of-the-article-come-from)).
+   [GUIDE.md](GUIDE.md#7-where-the-numbers-of-the-article-come-from)).
 6. **Read [GUIDE.md](GUIDE.md)** for every step of the pipeline, its inputs and outputs, and the commands that
    regenerate data from scratch.
 
