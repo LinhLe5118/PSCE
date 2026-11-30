@@ -186,7 +186,7 @@ article's.
 |---|---|---|
 | `python -m pytest tests/test_sealed_integrity.py -p no:cacheprovider` | every `protocol.json` matches its `protocol.sha256`; every resolvable SHA-256 entry in a seal or manifest under `artifacts/` matches the tracked file (needs `git`) | nothing |
 | `python -m scripts.analysis.verify_oeh` | hashes listed in `artifacts/provenance/migration.json`, and that every migrated scientific function has exactly its archived syntax tree | nothing |
-| `python release/check_release.py <release tree>` | SHA-256 of every file of a release tree against its `RELEASE_MANIFEST.json`, and every hash pin found in the source repository against the tree (no `git` needed) | nothing |
+| `python release/check_release.py <release tree>` | in a release tree, without `git`: every file against its SHA-256 in `RELEASE_MANIFEST.json`; every `protocol.sha256`; every resolvable seal and manifest entry under `artifacts/` (resolving only files under `artifacts/` and `datasets/`, as the integrity test does); links, dashes, local paths and e-mail addresses in the new and edited documents | nothing |
 | `python -m scripts.testing.run_full_tests` | the full test suite, with the 82% branch-coverage threshold of [CONTRIBUTING.md](CONTRIBUTING.md) | coverage data; what each test computes was not reviewed for this release, and the suite was not run |
 
 ## 4. Worked example: from protocol to score
@@ -200,9 +200,9 @@ committed files, under `artifacts/oeh_v2_sealed_test_2026-10-14/`.
    `internal/query_preoutcome.csv.gz`, `log_pilot_transitions` = 6.6846 (800 transitions) and
    `log_state_action_count` = 4.3820 (`|S||A|` = 80, that is `|S|` = 20 and `|A|` = 4).
 3. **Sealed forecast.** In `internal/predictions_preoutcome.csv`, PSCE is the method `v2` (the full head is
-   `oeh_final`, the Baseline `b2_matched`). The probability that PSCE gave to the label that was later observed is
-   0.660 for BC (class `>x50`; true label `x5`), 0.633 for CFQI (class `>x50`; true label `>x50`) and 0.363 for IQL
-   (class `x2`; true label `x2`), as in the article (p. 20).
+   `oeh_final`, the Baseline `b2_matched`). PSCE gave 0.633 to CFQI's observed label `>x50` and 0.363 to IQL's
+   observed label `x2`. For BC it put 0.660 on `>x50`, while the observed label `x5` received 0.113. This is the
+   failure for BC that the article describes (p. 20).
 4. **Seal.** `internal/preoutcome_seal.json` (sealed 2026-10-14 18:49 UTC, `learner_outcomes_observed: 0`) records
    the SHA-256 of `predictions_preoutcome.csv` (`fbc5e7d1...`) and `query_preoutcome.csv.gz` (`57984716...`), and
    the protocol hash above.

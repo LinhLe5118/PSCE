@@ -59,6 +59,8 @@ The article also reports results that limit these claims, and they are kept here
 
 [GUIDE.md](GUIDE.md#7-where-the-numbers-of-the-article-come-from) lists the file behind each number.
 
+<a id="names-in-the-code-and-in-the-writing"></a>
+
 ## Names in the article and in the code
 
 The code and the sealed artifacts keep the identifiers used during development. They are never renamed, because
@@ -85,6 +87,8 @@ is the smallest number of logged transitions at which the expected loss from wro
 margin (Algorithm 2). `h_H` has no separate depth term, because the logged budget already counts every transition.
 The v1.2 documentation called the same block "lookahead budget"; the code calls it OEH-H.
 
+<a id="repository-map"></a><a id="final-method-the-six-blocks-of-oeh"></a>
+
 ## Repository layout
 
 The directories keep their original paths, because the runners and the seals refer to them.
@@ -104,6 +108,8 @@ The directories keep their original paths, because the runners and the seals ref
 `docs/final/` describes the final method, the data and the final tests. Most other files under `docs/` are dated
 development records. Many are recorded by hash in protocols, so they are kept unchanged even when they use older
 names or are written in Vietnamese.
+
+<a id="reproduce-the-results"></a><a id="tests"></a>
 
 ## Getting started
 

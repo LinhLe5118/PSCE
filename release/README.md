@@ -36,4 +36,6 @@ documents. It also reports how many kept records still mention internal material
 
 Neither program runs any part of the research pipeline.
 
-The cross-reference of the article with the repository is in [SOURCE_CROSSWALK.md](SOURCE_CROSSWALK.md).
+The cross-reference of the article with the repository is in [SOURCE_CROSSWALK.md](SOURCE_CROSSWALK.md). The
+kept files that still mention internal material, and why each is kept, are listed in
+[KEPT_INTERNAL_CONTENT.md](KEPT_INTERNAL_CONTENT.md).

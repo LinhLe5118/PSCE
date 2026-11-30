@@ -26,6 +26,22 @@ start distribution, Colosseum rewards are replaced by their means and forest rew
 | labmaze (DeepMind) | Test 3; Fig. 5d of the article | `labmaze==1.0.6` (recorded in the Test 3 protocol) | Apache-2.0 (as recorded in the Test 3 protocol; not verified again) | separate environment, layouts generated and rebuilt by `scripts/panel6/export_kernels.py`; not distributed |
 | Garnet, layered and bottleneck MDP families | meta-training, development, Test 1 internal | n/a | n/a | the project's own generator, following the descriptions of Archibald et al. (1995) and McGovern and Barto (2001) |
 
+## 1b. Sources used only during development
+
+These sources served development studies that the article does not report as final tests. Their raw data and
+upstream code are not committed; the repository holds the authors' protocols, manifests, adapters and results.
+
+| Source | Role | What is in the repository | Licence |
+|---|---|---|---|
+| BRIDGE benchmark of Laidlaw et al. | development transfer runs (`benchmarks/bridge/`) | the authors' adapters, protocols, manifests and scores; `benchmarks/bridge/data/` holds no files, and the downloaded MDP archives are not committed | not verified |
+| TabularFM4Survival (BRIDGE survival comparator) | development comparator | nothing; separate checkout at commit `b27d69c`, see `benchmarks/bridge/THIRD_PARTY.md` | not verified |
+| Minari `D4RL/minigrid/fourrooms-random-v0` (Farama Foundation) | development component test, NO-GO (`artifacts/published_fourrooms_calibration_2026-10-04`) | protocol, episode split and result; the HDF5 file is not committed (its SHA-256 is pinned in the protocol) | not verified |
+| VI-LCB (Li et al., 2024) | concentrability-based comparator (CB) | `code/vi_lcb.py`, a port written by the authors from the paper, not a copy of author code (stated in its docstring) | authors' code, MIT |
+| External offline RL baselines of the earlier routing study (`evaluation/e1_external.py`, `scripts/external/`) | development only | the authors' adapters; the external implementations are loaded from local checkouts that are not committed | not verified |
+
+A search for vendored licence headers (`Copyright (c)`, `Licensed under`, `SPDX-License`) found none outside the
+licence files of this repository and the TabPFN licence copy.
+
 ## 2. Comparators and the components they come from
 
 Comparators are methods that PSCE was compared against. They are not part of PSCE.

@@ -9,21 +9,53 @@
     "note": "The PDF of record is not part of this repository; its SHA-256 is recorded in RELEASE_MANIFEST.json when the builder is given --article-pdf."
   },
   "earlier_manuscript": {
-    "paths": ["paper/main.tex", "paper/main.pdf", "paper/supplement.tex", "paper/supplement.pdf"],
+    "paths": [
+      "paper/main.tex",
+      "paper/main.pdf",
+      "paper/supplement.tex",
+      "paper/supplement.pdf"
+    ],
     "title": "Difficulty-Aware Offline Reinforcement Learning: Pilot-Only Forecasting of Learner-Specific Data Requirements in Stochastic Tabular MDPs",
     "date": "2026-11-17",
     "note": "Earlier draft with another title that calls the method OEH; kept unchanged as a record. It is not the article."
   },
   "exclude": [
-    {"pattern": "docs/thesis/**", "reason": "thesis drafts, thesis template and thesis build scripts; not part of the article release"},
-    {"pattern": "docs/THESIS_NARRATIVE.md", "reason": "thesis narrative"},
-    {"pattern": "docs/week8/review_2026-10-12/**", "reason": "project summary and assessment written as input for an AI-assisted review; internal"},
-    {"pattern": "docs/week8/KE_HOACH_VIET_PAPER_THESIS_*.md", "reason": "internal writing plans for the paper and thesis"},
-    {"pattern": "docs/week8/D1_HANDOVER_2026-10-11.md", "reason": "internal handover note"},
-    {"pattern": "docs/week8/REVIEW_PR68_BIB_H6_2026-10-16.md", "reason": "internal review of a bibliography pull request for the earlier draft"},
-    {"pattern": "benchmarks/colosseum/HANDOVER_README_2026-10-14.md", "reason": "internal handover note between team machines"},
-    {"pattern": "outputs/review_week8_2026-10-11/**", "reason": "internal review notes"},
-    {"pattern": "release/build/**", "reason": "builder output"}
+    {
+      "pattern": "docs/thesis/**",
+      "reason": "thesis drafts, thesis template and thesis build scripts; not part of the article release"
+    },
+    {
+      "pattern": "docs/THESIS_NARRATIVE.md",
+      "reason": "thesis narrative"
+    },
+    {
+      "pattern": "docs/week8/review_2026-10-12/**",
+      "reason": "project summary and assessment written as input for an AI-assisted review; internal"
+    },
+    {
+      "pattern": "docs/week8/KE_HOACH_VIET_PAPER_THESIS_*.md",
+      "reason": "internal writing plans for the paper and thesis"
+    },
+    {
+      "pattern": "docs/week8/D1_HANDOVER_2026-10-11.md",
+      "reason": "internal handover note"
+    },
+    {
+      "pattern": "docs/week8/REVIEW_PR68_BIB_H6_2026-10-16.md",
+      "reason": "internal review of a bibliography pull request for the earlier draft"
+    },
+    {
+      "pattern": "benchmarks/colosseum/HANDOVER_README_2026-10-14.md",
+      "reason": "internal handover note between team machines"
+    },
+    {
+      "pattern": "outputs/review_week8_2026-10-11/**",
+      "reason": "internal review notes"
+    },
+    {
+      "pattern": "release/build/**",
+      "reason": "builder output"
+    }
   ],
   "release_edits": {
     "README.md": "rewritten for readers of the article: title, question, input and output, results with their limits, names table, layout, numbered steps, what is and is not included",
@@ -39,8 +71,22 @@
     "release/release_rules.json": "new: exclusion rules and the list of release edits",
     "release/build_release.py": "new: builder of the release tree and its manifest",
     "release/check_release.py": "new: git-free check of a release tree",
-    "release/SOURCE_CROSSWALK.md": "new: cross-reference of the article, the repository, the code and the evidence"
+    "release/SOURCE_CROSSWALK.md": "new: cross-reference of the article, the repository, the code and the evidence",
+    "release/KEPT_INTERNAL_CONTENT.md": "new: list of kept files that still mention AI tools, the private development repository, local paths, e-mail addresses or theses, with the reason each is kept"
   },
-  "new_documents": ["README.md", "GUIDE.md", "THIRD_PARTY_NOTICES.md", "release/README.md", "release/SOURCE_CROSSWALK.md"],
-  "edited_documents": ["CONTRIBUTING.md", "docs/final/README.md", "docs/final/METHOD.md", "docs/final/DATA.md", "docs/final/HISTORY.md"]
+  "new_documents": [
+    "README.md",
+    "GUIDE.md",
+    "THIRD_PARTY_NOTICES.md",
+    "release/README.md",
+    "release/SOURCE_CROSSWALK.md",
+    "release/KEPT_INTERNAL_CONTENT.md"
+  ],
+  "edited_documents": [
+    "CONTRIBUTING.md",
+    "docs/final/README.md",
+    "docs/final/METHOD.md",
+    "docs/final/DATA.md",
+    "docs/final/HISTORY.md"
+  ]
 }
