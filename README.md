@@ -1,159 +1,187 @@
-# PSCE: estimating the sample complexity of an offline RL learner before training
+# PSCE: estimating sample complexity in offline RL before policy training
 
-This repository accompanies the article *Quantifying Data Efficiency in Offline RL: Estimating Sample Complexity Prior to Policy Training* by Thi Hai Linh Le, Trong Hung Do, Quoc Viet Nguyen, Quoc Viet Tran and Duy Hung Phan (FPT University, 2026). It contains the method, the data, the sealed evidence of the three final tests and the command that reproduces the results (release v1.2; v1.1 and v1.2 rename the method's parts in the documentation, and the code and data are those of v1.0).
+This repository accompanies the article
 
-**Names.** The article calls the method **PSCE** (pre-training sample complexity estimator). The code and the artifacts keep the names used during development:
+> **Quantifying Data Efficiency in Offline RL: Estimating Sample Complexity Prior to Policy Training**
+> Thi Hai Linh Le, Trong Hung Do, Quoc Viet Nguyen, Quoc Viet Tran, Duy Hung Phan.
+> FPT University, Hoa Lac Campus, Hanoi, Vietnam.
 
-| In the article | In this repository |
+It holds the code of the method, the code that generated the data and measured the labels, the sealed evidence of
+the three final tests and a command that recomputes the reported results from that evidence. Everything here
+follows the manuscript of 25 November 2026 (28 pages). That PDF is not stored in this repository; `paper/` holds an
+earlier draft with another title (see [Manuscripts](#manuscripts)).
+
+## What PSCE answers
+
+An offline RL algorithm (the *learner*) is trained on a fixed log of transitions, and whether the log was large
+enough is usually known only after training. The article measures the data efficiency of a learner on a problem by
+its **empirical sample complexity**: the fewest logged transitions from which it reliably reaches near-optimal
+performance. **PSCE** (pre-training sample complexity estimator) forecasts that quantity from a small first log,
+the *pilot*, before any policy is trained on more data.
+
+| | |
 |---|---|
-| PSCE (the final method) | OEH, version 2: `oeh_v2_spec.json`, `scripts/analysis/oeh_v2_forecast.py` (`v2_law`) |
-| full head | OEH-F: `oeh_final`, `oeh_full_head` |
-| robust head | `prior_oeh_matched` |
-| Baseline | B2: `b2_matched`, `FEATURES_B2` |
-| sampled-MDP training (Block 2) | OEH-B: `oeh_b_groups`, `direct_oehb` |
-| lookahead budget `h_H` (Block 3) | OEH-H: `horizon`, `oehh` |
-| pilot learning curve (Block 4) | legacy diagnostics, D: feature groups G7–G8 |
-| novelty gate and distance `d` (Block 6) | shift gate: `v2_law`; `lambda_max`, `eps_max`, `d0` in `oeh_v2_spec.json` |
-| empirical sample complexity (the label) | data requirement, `event` |
+| **Problem** | a tabular, stochastic MDP with at most 256 state-action pairs, together with the behavior policy that logs it |
+| **Learners** | tabular behavior cloning (BC), conservative fitted Q-iteration (CFQI) and implicit Q-learning (IQL), written for this project |
+| **Input** | the pilot (`10 |S||A|` logged transitions), the learner, and the public facts `|S|`, `|A|`, the start distribution and the discount factor (0.95). PSCE never sees the transition model, the rewards of unlogged transitions or the behavior policy. |
+| **Output** | seven probabilities: that the first sufficient budget is `x1, x2, x5, x10, x20` or `x50` (`xb` means `b |S||A|` transitions), or that none of them is (`>x50`) |
+| **Label** | the first budget from which at least 8 of 10 independent training runs reach a normalized return of 0.95 and keep doing so at every larger budget (article, Eq. 2, p. 5). `>x50` means that no budget of the measured grid was enough; it is a right-censored outcome, not a claim that the learner can never succeed. |
+| **Scores** | integrated Brier score over the six budgets (IBS) and seven-class log loss (LL), averaged within each MDP and then across MDPs (p. 6) |
 
-**Reproduce the results** on a new machine (Python 3.12; about five minutes after installation):
+The method has six blocks (article, Section 4 and Table 2, pp. 7 to 12): (1) generic statistics of the pilot,
+(2) sampled-MDP training, (3) effective horizon, (4) pilot learning curve, (5) forecasting heads and (6) a novelty
+gate. The **Baseline** is the same forecasting head fitted on the 18 generic statistics of Block 1 only; it was
+assembled by the authors from earlier work, because no published method estimates this quantity (p. 7).
 
-```shell
-pip install -r requirements.txt
-python -m scripts.reproduce --out reproduce_out
-```
+## Results in brief
 
-**Large files.** Five development dataset indexes (about 355 MB) are not needed to reproduce the results and are attached to release v1.0 instead of the repository; their paths are given by their file names (`__` stands for `/`).
+All numbers below are in the article and in the committed files named in the last column. "Registered" means fixed
+in a protocol committed before the data of the test existed; everything else is descriptive or post hoc.
 
-**Licence.** Code: MIT (`LICENSE`). Data and experiment records: CC BY 4.0 (`LICENSE-DATA.md`). Authors and contributions: `AUTHORS.md`.
+| Test | MDPs | Registered comparison | Verdict | Article | Evidence |
+|---|---|---|---|---|---|
+| Test 1 | 168 generator, 72 Colosseum, 108 SPIBB, 48 forest management | three steps: robust head (external part); full head (within 2% inside the generator, better outside); six comparators | passed | Tables 3, 4 (pp. 17, 18) | [`artifacts/oeh_v2_sealed_test_2026-10-14/result.json`](artifacts/oeh_v2_sealed_test_2026-10-14/result.json) |
+| Test 2 | 36 FrozenLake, 36 gambler's problem | robust head, pooled | **not passed** (IBS -0.0017, LB -0.0067; LL +0.0117, LB -0.0196) | Tables 3, 5 | [`artifacts/oeh_fifth_panel_2026-10-15/result.json`](artifacts/oeh_fifth_panel_2026-10-15/result.json) |
+| Test 3 | 96 MDP Playground, 96 labmaze | F1: Baseline + prefix/FQE; F2: Baseline (scores from the pilot budget up); F3: regret estimate without a pass rule | F1 and F2 passed | Tables 3, 6 | [`artifacts/oeh_panel6_2026-10-15/result.json`](artifacts/oeh_panel6_2026-10-15/result.json) |
 
----
+On the external part of Test 1, the IBS of PSCE was 37.7% lower than that of the Baseline (.0662 against .1063).
+The article also reports results that limit these claims, and they are kept here:
 
-# Difficulty-Aware Offline Reinforcement Learning
+- Test 2 did not pass. The robust head is better on the gambler's problem, mainly for BC. On FrozenLake every label is
+  censored, so that source checks only whether failure is recognized (pp. 16, 21).
+- On Test 3 the gate made PSCE worse than the full head alone: 6.6% in IBS from the pilot budget up and 5.5% in
+  LLext (post hoc, p. 19; Table 6 gives .0915 against .0858).
+- The margin over the robust head depends on the source. Forest management supplies most of the Test 1 margin (p. 16).
+- TabPFN v2 on the generic statistics matches PSCE inside the generator but not outside it (post hoc, p. 17).
+- The ablation, decision, learner-level and calibration analyses are post hoc and exploratory (pp. 18 to 21). All
+  MDPs are small and tabular. Computing the PSCE inputs took 2.2 to 2.7 times as long as training and scoring every
+  learner at every budget on Tests 1 and 2 (p. 21).
 
-**Forecasting, from a small pilot log, how many logged transitions a given offline RL learner needs.**
+[GUIDE.md](GUIDE.md#7-where-the-numbers-of-the-article-come-from) lists the file behind each number.
 
-An offline RL learner is trained on a fixed log of transitions. Whether the log is large enough is usually found out only after the data are collected and the learner is trained. This repository defines that question as a forecasting problem and contains the method of the project, **OEH (Offline Effective Horizon)**, the data, the sealed evidence of its three final tests, and a command that reproduces the final results on a new machine.
+<a id="names-in-the-code-and-in-the-writing"></a>
 
-This page is the starting point; the full description of the method, the data, the final tests and the route to them is in [docs/final](docs/final/README.md). Everything listed under "Final method and results" belongs to the final pipeline; the rest of the repository is development history, kept unchanged because the evidence rules forbid deleting tried candidates, failed runs or negative results.
+## Names in the article and in the code
 
-## The problem in one paragraph
+The code and the sealed artifacts keep the identifiers used during development. They are never renamed, because
+their bytes are recorded by hash in the seals.
 
-A *problem* is a small tabular MDP (at most 256 state–action pairs) together with the behavior policy that logs it. A *learner* is one offline RL algorithm with fixed settings: tabular behavior cloning (BC), conservative fitted Q-iteration (CFQI) or implicit Q-learning (IQL). A *budget* `xb` means `b·|S||A|` logged transitions, on the grid `x1, x2, x5, x10, x20, x50`. The *data requirement* of a learner is the first budget from which at least 8 of 10 independent training runs reach a normalized return of at least 0.95 and keep doing so at every larger budget; if no budget qualifies, the requirement is `>x50`. From a *pilot* log of `x10` transitions and the public facts `|S|`, `|A|`, the start distribution and the discount factor, OEH forecasts a probability for each of the seven classes. Forecasts are scored by the integrated Brier score over the six budgets (IBS) and the seven-class log loss (LL), averaged within each MDP and then across MDPs.
-
-## Final method: the six blocks of OEH
-
-| Block (thesis name) | What it does | Code |
+| In the article (25 Nov 2026) | Earlier names in the documentation | Identifiers in the code and artifacts |
 |---|---|---|
-| 1. Generic statistics | 18 statistics of the pilot: size, coverage, returns, transition randomness, bootstrap spreads | `scripts/analysis/run_oeh_eighth_cohort_20261014.py` (`pilot_features`), field list `FEATURES_B2` in `scripts/analysis/compare_difficulty.py` |
-| 2. Sampled-MDP training | Dirichlet posterior over the MDP and behavior; repeats the labeling experiment with the actual learner in 64 drawn MDPs | `code/oeh/posterior.py`, `code/oeh/predictive.py`, `code/oeh/tabular.py` |
-| 3. Lookahead budget | Offline counterpart of the effective horizon of Laidlaw et al.: the logged budget (`h_H`) from which lookahead ranks the actions, in the posterior mean model | `code/oeh/horizon.py` |
-| 4. Pilot learning curve | The learner cross-fitted on folds of the pilot prefixes (learning curve) and an action-identification risk | computed with Block 1 in `pilot_features` (fields `oeh3_*` and `lcoeh4_*`, listed in `OEH_MECHANISM` of `scripts/analysis/develop_oeh_difficulty.py`) |
-| 5. Forecasting heads | Full head (108 features), finite-only head, robust head (generic statistics + pilot learning curve), each an average of three XGBoost models | `scripts/analysis/oeh_final_forecast.py` (`matched_forecast`) |
-| 6. Novelty gate | Combines the heads by the distance of the pilot to the meta-training MDPs | `scripts/analysis/oeh_v2_forecast.py` (`v2_law`) |
+| PSCE, the final method | OEH (Offline Effective Horizon), OEH v2 | `v2` (Test 1), `oeh` (Tests 2 and 3); `oeh_v2_spec.json`; `scripts/analysis/oeh_pipeline.py` |
+| Baseline | B2 | `b2_matched`, `FEATURES_B2` |
+| Block 1, generic statistics | B2 statistics | field list `FEATURES_B2`; group G1 |
+| Block 2, sampled-MDP training | learner simulation | OEH-B, `oeh_b_groups`, `direct_oehb`; `code/oeh/posterior.py`, `code/oeh/predictive.py` |
+| Block 3, effective horizon (the estimate `h_H`) | v1.1: effective horizon (earlier still: planning risk); README and release notes of v1.2: lookahead budget | OEH-H, `horizon`, `oehh`; `code/oeh/horizon.py` |
+| Block 4, pilot learning curve | pilot diagnostics, legacy diagnostics, D | fields `oeh3_*`, `lcoeh4_*`; groups G7, G8 |
+| Block 5, full head / finite-only head / robust head | OEH-F; robust head = B2 + legacy | full: `oeh_final` (Test 1), `oeh_full_head` (Tests 2, 3); robust: `legacy` (Test 1), `robust` (Tests 2, 3), field set `prior_oeh_matched` |
+| Block 6, novelty gate and distance `d` | shift gate, shift distance | `v2_law`; `lambda_max`, `eps_max`, `d0` in `oeh_v2_spec.json` |
+| Test 1 / Test 2 / Test 3 | four-panel sealed test / fifth panel / panel 6 | `oeh_v2_sealed_test_2026-10-14` / `oeh_fifth_panel_2026-10-15` / `oeh_panel6_2026-10-15` |
+| empirical sample complexity (the label) | data requirement | `event` |
 
-**Single entry point:** [`scripts/analysis/oeh_pipeline.py`](scripts/analysis/oeh_pipeline.py). With `--dataset` it computes Blocks 1–4 from a dataset bundle (`pilot_inputs`); with `--query` it starts from an existing table of pilot inputs. It then fits the heads on the 720 meta-training MDPs and applies the frozen specification [`oeh_v2_spec.json`](artifacts/week8/oeh_v2_development_2026-10-14/oeh_v2_spec.json):
+**Block 3.** The article calls the block *effective horizon* and separates two quantities (pp. 4, 9, 10). The
+effective horizon `H = min_k (k + log_|A| m_k)` of Laidlaw et al. counts lookahead depth plus the logarithm of the
+random rollouts that GORP needs; it requires the true MDP and fresh rollouts. The block computes an adapted quantity
+for logged data, `h_H = min_k log_|A| N_k` over the depths `k` whose greedy policy reaches the target, where `N_k`
+is the smallest number of logged transitions at which the expected loss from wrongly ranked actions fits within the
+margin (Algorithm 2). `h_H` has no separate depth term, because the logged budget already counts every transition.
+The v1.2 documentation called the same block "lookahead budget"; the code calls it OEH-H.
 
-```shell
-python -m scripts.analysis.oeh_pipeline --query <pilot inputs .csv/.csv.gz> --out <new folder>
-```
+<a id="repository-map"></a><a id="final-method-the-six-blocks-of-oeh"></a>
 
-## Final results
+## Repository layout
 
-Three final tests on 660 new MDPs; every forecast was saved and hashed before any learner was run on the test data.
+The directories keep their original paths, because the runners and the seals refer to them.
 
-| Test | MDPs | Artifact folder | Registered comparison | Verdict |
-|---|---|---|---|---|
-| Test 1 | 168 from the project generator, 72 Colosseum, 108 SPIBB, 48 forest | [`artifacts/oeh_v2_sealed_test_2026-10-14`](artifacts/oeh_v2_sealed_test_2026-10-14/) | three steps: OEH vs robust head (external), vs full head, vs six baselines | GO |
-| Test 2 | 36 Gymnasium FrozenLake, 36 gambler's problem | [`artifacts/oeh_fifth_panel_2026-10-15`](artifacts/oeh_fifth_panel_2026-10-15/) | OEH vs robust head | **NO-GO** |
-| Test 3 | 96 MDP Playground, 96 labmaze | [`artifacts/oeh_panel6_2026-10-15`](artifacts/oeh_panel6_2026-10-15/) | OEH vs Baseline + prefix/FQE, then vs the Baseline, on budgets from the pilot size up | GO |
-
-The numbers are produced by the reproduction command below (`4_tables.md` holds Tables 10–18 of the thesis). The NO-GO of Test 2 is a result, not an error: the advantage of OEH over the robust head depends on the source, and every claim is limited to small tabular MDPs.
-
-## Reproduce the results
-
-This recomputes the final results from the committed files: it refits the forecasting heads, regenerates the forecasts of the three tests from their sealed pilot inputs and checks them against the sealed forecasts, reruns each test's registered analysis on a copy of its files, and recomputes every printed number of Tables 11–18 of the thesis. It does not rerun the learners (that took several days and needs the raw transitions, which are not in the repository).
-
-Requirements: Git with [Git LFS](https://git-lfs.com/), Python 3.12 and about 2 GB of disk (checkout, environment and output). Cloning downloads about 400 MB and took half an hour on a home connection; installing the packages takes a few minutes and the reproduction about five.
-
-```shell
-git lfs install
-git clone https://github.com/LinhLe5118/Devoted.git
-cd Devoted
-python -m venv .venv
-.venv\Scripts\activate                    # Windows; on Linux or macOS: source .venv/bin/activate
-python -m pip install -r requirements-test.txt -r requirements-difficulty.txt
-python -m scripts.reproduce --out reproduce_out
-```
-
-Expected output, about five minutes with eight worker processes:
-
-| Step | What it checks | Output file |
-|---|---|---|
-| 1. seals | protocols, pre-outcome seals and labels of the three tests are the committed bytes | `1_seals.json` |
-| 2. forecast | heads refitted; regenerated forecasts of OEH, full head, robust head and the Baseline equal the sealed ones (largest difference about 1e-14) | `2_forecast_check.json`, `2_forecasts.csv.gz` |
-| 3. registered | each test's registered analysis, rerun on a copy, gives the committed `result.json`, summaries and scores | `3_registered_check.json` |
-| 4. tables | every printed number of Tables 11–18 of the thesis is recomputed and compared | `4_tables.md`, `4_tables.json` |
-
-Read `reproduce_out/4_tables.md` first. Two printed numbers differ in the fourth decimal and are documented there: two lower bounds of post hoc bootstrap intervals in Table 17 whose original run is not on record. A step whose output exists is skipped, so an interrupted run can be resumed with the same command; `--steps seals,forecast` runs only some steps. The command never writes inside `artifacts/`.
-
-Notes:
-- The pins in `requirements-difficulty.txt` matter: another XGBoost or scikit-learn version gives different heads, and step 2 then stops.
-- On Windows, long multi-process jobs can be moved to efficiency cores; if step 2 takes much longer than five minutes, run it with fewer workers (`--workers 4`) or keep the terminal in the foreground.
-
-## Tests
-
-```shell
-python -m scripts.testing.run_full_tests      # full suite; any skipped test is a failure
-python -m scripts.analysis.verify_oeh         # audit of the published evidence and unchanged definitions
-```
-
-`tests/test_sealed_integrity.py` fails if any file whose SHA-256 appears in a seal or manifest under `artifacts/` has changed.
-
-## Repository map
-
-| Path | Contents | Part of the final pipeline |
-|---|---|---|
-| `scripts/analysis/oeh_pipeline.py` | Single entry point of OEH | yes |
-| `scripts/reproduce/` | Reproduction command of the final results | yes |
-| `code/oeh/` | Blocks 2 and 3: posterior, sampled-MDP training, tabular learners with exact evaluation, lookahead budget | yes |
-| `scripts/analysis/run_oeh_v2_sealed_test_20261014.py`, `run_oeh_fifth_panel_20261015.py`, `run_oeh_panel6_20261015.py` | Runners of Tests 1–3: freeze the protocol, generate the data, seal the forecasts, open the labels, run the registered analysis | yes |
-| `scripts/analysis/posthoc_20261028/`, `posthoc_20261101/` | The post hoc scripts that first produced the ablation, net-cost, learner-level and calibration numbers of the thesis; `scripts/reproduce` recomputes them | record |
-| `artifacts/` | Protocols, seals, forecasts, labels and scores, one folder per experiment; see [artifacts/README.md](artifacts/README.md) for which folders the final pipeline reads | partly |
-| `benchmarks/bridge/` | BRIDGE transfer runs (development) | no |
-| `environments/`, `evaluation/`, `pilot/`, `config/`, `tmp/`, `protocol_config.json` | Restored runtime of the earlier routing study; byte-identical sources referenced by hashes in old protocols | no, keep unchanged |
-| `docs/final/` | Final documentation: method, data, the three final tests, history | yes |
-| `paper/` | Source of the IEEE paper and supplement, built and checked by CI; the final PDF is added here after every claim has been checked (H6) | writing |
-| `docs/week8/` and the rest of `docs/` | Decision records, protocols and handovers ([week 8 index](docs/week8/README.md)); many are hash-recorded in protocols and manifests | records |
-| `proposed_methodology.md` | First method design (superseded by docs/final) | records |
-| `tests/` | Test suite | yes |
-
-Earlier sealed tests, failed cohorts and abandoned candidates stay in `artifacts/` and `docs/` because the evidence rules forbid deleting them; they are development history, not part of the final method. The development of the final method and the mapping between code names and the names used in writing are in [docs/week8/OEH_V2_DEVELOPMENT_2026-10-14.md](docs/week8/OEH_V2_DEVELOPMENT_2026-10-14.md), section 6.
-
-## Names in the code and in the writing
-
-Names in writing changed several times. The current names are those of the thesis and of the journal article (where the method
-is called PSCE); older records use the earlier names given in brackets.
-
-| Writing (thesis, article; earlier name) | Code and artifacts |
+| Part | Paths |
 |---|---|
-| OEH in the thesis, PSCE in the journal article | `v2` in Test 1, `oeh` in Tests 2–3; specification `oeh_v2_spec.json` |
-| Full head | `oeh_final` (Test 1), `oeh_full_head` (Tests 2–3); field set `oeh_final` |
-| Robust head | `legacy` (Test 1), `robust` (Tests 2–3); field set `prior_oeh_matched` |
-| Baseline (B2) | `b2_matched` |
-| Sampled-MDP training, Block 2 (learner simulation) | OEH-B, `oeh_b_groups`, `direct_oehb` |
-| Lookahead budget `h_H`, Block 3 (effective horizon, planning risk) | OEH-H, `horizon`, `oehh` |
-| Pilot learning curve, Block 4 (pilot diagnostics) | legacy diagnostics, D, feature groups G7–G8 |
-| Novelty gate and distance `d`, Block 6 (shift gate, shift distance) | `v2_law`, gate settings `lambda_max`, `eps_max`, `d0` in `oeh_v2_spec.json` |
-| Test 1 / Test 2 / Test 3 | four-panel sealed test / fifth panel / panel 6 |
+| **Method (PSCE)** | `scripts/analysis/oeh_pipeline.py` (entry point); `code/oeh/` (Blocks 2 and 3); `scripts/analysis/run_oeh_eighth_cohort_20261014.py` (`pilot_features`, Blocks 1 and 4); `scripts/analysis/oeh_final_forecast.py` (heads); `scripts/analysis/oeh_v2_forecast.py` (gate); frozen settings `artifacts/week8/oeh_v2_development_2026-10-14/oeh_v2_spec.json` |
+| **Data and data generation** | `environments/` (generator MDP families, behavior policies); `scripts/data/`; the frozen copy in `tmp/oeh_development_2026-09-30/`; source exporters `benchmarks/colosseum/driver/`, `scripts/panel6/`, `scripts/analysis/run_spibb_panel_20261014.py`, `scripts/analysis/panel6_families.py` |
+| **Meta-training of the heads** | the 720 opened MDPs listed in [artifacts/README.md](artifacts/README.md#meta-training-inputs-read-when-the-heads-are-fitted), read by `oeh_pipeline.training_panel` |
+| **Learner training that creates the labels** | `code/empirical_requirement.py` (BC, CFQI, IQL with exact evaluation), called by the `evaluate` phase of each test runner |
+| **Final test runners** | `scripts/analysis/run_oeh_v2_sealed_test_20261014.py`, `run_oeh_fifth_panel_20261015.py`, `run_oeh_panel6_20261015.py` |
+| **Verification** | `scripts/reproduce/` (recomputes the results); `tests/test_sealed_integrity.py`; `scripts/analysis/verify_oeh.py`; `release/check_release.py` (git-free hash and link check of a release tree); `release/audit_paper_tables.py` (the article's tables against the evidence) |
+| **Evaluation and analysis** | the `analyze` phase of each runner; comparators in `scripts/analysis/` (for example `baseline_prefix_fqe.py`, `baseline_tabpfn_t3.py`, `extrapolation_endpoint.py`); post hoc scripts `scripts/analysis/posthoc_20261028/`, `posthoc_20261101/` |
+| **Frozen evidence** | `artifacts/` (one dated folder per experiment; final tests listed in [artifacts/README.md](artifacts/README.md)) |
+| **Development history** | the remaining folders of `artifacts/`, `docs/`, `benchmarks/bridge/`, the earlier routing runtime (`evaluation/`, `pilot/`, `config/`, `protocol_config.json`) |
 
-## Evidence rules
+`docs/final/` describes the final method, the data and the final tests. Most other files under `docs/` are dated
+development records. Many are recorded by hash in protocols, so they are kept unchanged even when they use older
+names or are written in Vietnamese.
 
-- Definitions, comparators and decision rules are frozen in a protocol before the data of a test exist; seals record the SHA-256 of every forecast before any learner outcome exists.
-- Sealed files are never modified; runners refuse to overwrite outputs, and every experiment writes to a new dated folder.
-- Results on opened data are labeled exploratory or post hoc; negative and mixed results are kept and reported.
-- Censored outcomes are never replaced by a finite budget; undefined values stay missing with a reason.
+<a id="reproduce-the-results"></a><a id="tests"></a>
 
-## Team
+## Getting started
 
-Le Thi Hai Linh (statistical evaluation and research protocol), Do Trong Hung (OEH core), Tran Quoc Viet (benchmark and oracle), Nguyen Quoc Viet (offline RL and data generation). Supervisor: Assoc. Prof. Phan Duy Hung, FPT University.
+These steps check and recompute the results from the committed evidence. They do not rerun any learner.
+
+1. **Get the code.**
+   ```shell
+   git clone https://github.com/LinhLe5118/PSCE.git
+   cd PSCE
+   ```
+   The repository has about 12,600 files. No file is stored with Git LFS.
+2. **Create a Python 3.12 environment.**
+   ```shell
+   python -m venv .venv
+   .venv\Scripts\activate          # Windows; on Linux or macOS: source .venv/bin/activate
+   ```
+3. **Install the pinned packages.** `requirements-difficulty.txt` pins numpy 2.5.1, pandas 2.3.3, scipy 1.18.0,
+   scikit-learn 1.9.1 and xgboost 3.3.0. Other versions of XGBoost or scikit-learn give different heads.
+   `requirements-test.txt` adds pytest, coverage, matplotlib and gymnasium 1.0.0.
+   ```shell
+   python -m pip install -r requirements-difficulty.txt -r requirements-test.txt
+   ```
+4. **Check that the evidence is unchanged.** This only reads and hashes files.
+   ```shell
+   python -m pytest tests/test_sealed_integrity.py -p no:cacheprovider
+   python -m scripts.analysis.verify_oeh
+   ```
+5. **Recompute the results.** This refits the three heads on the meta-training data, regenerates the forecasts of
+   the three tests from their sealed pilot-only inputs, compares them with the sealed forecasts, reruns each
+   registered analysis on a copy, and recomputes the reported tables. It refuses an output folder inside
+   `artifacts/`. The authors report about five minutes with eight worker processes.
+   ```shell
+   python -m scripts.reproduce --out reproduce_out
+   ```
+   Open `reproduce_out/4_tables.md` first. Step 4 compares against a list of printed numbers kept in
+   `scripts/reproduce/thesis_tables.json`, which follows an earlier write-up with its own table numbering and lacks
+   the full-head rows of Tables 4 to 6. Every value of Tables 2 to 7 of the article was compared directly with the
+   committed evidence in [release/PAPER_TABLES_AUDIT.md](release/PAPER_TABLES_AUDIT.md) (see
+   [GUIDE.md](GUIDE.md#7-where-the-numbers-of-the-article-come-from)).
+6. **Read [GUIDE.md](GUIDE.md)** for every step of the pipeline, its inputs and outputs, and the commands that
+   regenerate data from scratch.
+
+## What is included and what is not
+
+| Included | Not included |
+|---|---|
+| protocols, amendments, pre-outcome seals, pilot-only inputs, every sealed forecast, learner outcomes (normalized return of every run), labels and scores of all final tests and of the earlier sealed tests | raw transitions (`datasets/` is local). The article says they are available from the corresponding author on request. |
+| meta-training inputs and labels of the 720 opened MDPs | five development dataset indexes (about 355 MB), attached to the GitHub release v1.0 |
+| the exported transition kernels of the external MDPs | the external checkouts needed only to regenerate external data: Colosseum at commit `981b344` in a Python 3.9 environment, the SPIBB author code at commit `833f32b` in `tmp/external_spibb`, environments with mdp-playground 1.0.0 and labmaze 1.0.6, and TabPFN 9.2.0 with its weights (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)) |
+| TabPFN v2 forecasts used as a comparator | TabPFN model weights |
+
+Rerunning the learners took several days and needs the raw transitions or a regeneration of them. A public clone
+therefore can reproduce the forecasts, the registered analyses and the tables, but not the 688,320 learner runs
+behind the labels. The reproduction was not run when this release was prepared; the printed values of Tables 2 to 7
+were compared with the committed evidence instead ([release/PAPER_TABLES_AUDIT.md](release/PAPER_TABLES_AUDIT.md)).
+
+## Manuscripts
+
+- The article of record for this release is the manuscript of 25 November 2026, titled as above. It is not stored here.
+  It cites release v1.1 of this repository; this tree is release v1.2 plus documentation and packaging changes, with
+  the code, data and evidence of v1.0.
+- `paper/main.tex`, `paper/main.pdf` and `paper/supplement.*` are an **earlier draft** (17 November 2026), titled
+  *Difficulty-Aware Offline Reinforcement Learning: Pilot-Only Forecasting of Learner-Specific Data Requirements in
+  Stochastic Tabular MDPs*, which calls the method OEH. They are kept unchanged as a record and are not the article.
+
+## Licence, authors and attribution
+
+- Code: MIT ([LICENSE](LICENSE)). Data and experiment records: CC BY 4.0 ([LICENSE-DATA.md](LICENSE-DATA.md)).
+- Authors and contributions: [AUTHORS.md](AUTHORS.md).
+- Third-party benchmarks, libraries and comparators, with their roles and licences:
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Some licences could not be verified; that file names them.
+- Evidence rules: sealed files are never modified, every experiment writes to a new dated folder, results on opened
+  data are labeled post hoc or exploratory, and negative results are kept ([CONTRIBUTING.md](CONTRIBUTING.md)).
+
+When using the code or data, please cite the article above.

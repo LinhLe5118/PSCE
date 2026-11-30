@@ -4,7 +4,7 @@ Pipeline that ran the exploratory (32 MDPs, 13/10/2026) and confirmatory (72 MDP
 
 - Results: [`artifacts/week8/colosseum_confirm_2026-10-14/`](../../artifacts/week8/colosseum_confirm_2026-10-14/) and [`artifacts/week8/colosseum_exploratory_2026-10-13/`](../../artifacts/week8/colosseum_exploratory_2026-10-13/).
 - Code review, corrected numbers and post-hoc analyses: [`docs/week8/COLOSSEUM_EXTERNAL_PANEL_2026-10-14.md`](../../docs/week8/COLOSSEUM_EXTERNAL_PANEL_2026-10-14.md).
-- The runner's own handover notes: [`HANDOVER_README_2026-10-14.md`](HANDOVER_README_2026-10-14.md) and [`KE_HOACH_THUC_NGHIEM_2026-10-14.md`](KE_HOACH_THUC_NGHIEM_2026-10-14.md). Where they disagree with the review document, the review document is current. The disagreements are the max-t rule and the count of zero-draw OEH-B groups.
+- The runner's own handover notes: `HANDOVER_README_2026-10-14.md` (internal note, not included in the public release) and [`KE_HOACH_THUC_NGHIEM_2026-10-14.md`](KE_HOACH_THUC_NGHIEM_2026-10-14.md). Where they disagree with the review document, the review document is current. The disagreements are the max-t rule and the count of zero-draw OEH-B groups.
 
 ## Layout expected by the scripts
 

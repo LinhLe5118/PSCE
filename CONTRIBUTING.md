@@ -21,8 +21,9 @@ code or lowering thresholds to obtain a green build.
 
 ## Scientific provenance
 
-OEH is the public name of the final retained method. Its published bundles are
-immutable. `artifacts/provenance/migration.json` maps original source paths to
+PSCE is the public name of the final method, as in the article of 25 November
+2026. OEH, OEH v2 and the other development identifiers stay in the code and the
+artifacts (see the names table in `README.md`). Published bundles are immutable. `artifacts/provenance/migration.json` maps original source paths to
 byte-identical archived files and lists the unchanged operational definitions.
 Do not edit original manifests to hide path changes or remove negative outcomes.
 Do not change archived bytes, salts, tie rules, feature blocks, tuning losses,
@@ -34,7 +35,7 @@ confirmation. Keep minimal selection history so unsuccessful prior choices are
 not silently erased. Store local raw inputs outside Git's published evidence;
 uploading them needs explicit authorization for those payloads.
 
-Use **OEH** in public descriptions and new figure copies. Historical identifiers
-in sealed files stay unchanged. The verifier permits only three hardcoded display
+Use **PSCE** and the block names of the article in public descriptions and new
+figure copies. Historical identifiers in sealed files stay unchanged. The verifier permits only three hardcoded display
 aliases in the original figure renderer; it still rejects arithmetic changes and
 does not permit presentation exceptions in the forecasting or routing functions.

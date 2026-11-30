@@ -16,7 +16,7 @@ retain their original experimental meaning and are not the current claim source.
   and checksum handover. H1 does not grant evaluation execution GO.
 
 For Week 6, start with the [T1 statistical freeze](protocol/WEEK6_T1_STATISTICAL_FREEZE_v1.1.0_2026-09-21.md)
-and [current project audit](research/PROJECT_READINESS_AUDIT_2026-09-21.md).
+and a project readiness audit of 21/09/2026 (internal note, not included in the public release).
 `PLAN_Final.md` belongs to an older repository snapshot and is not a current
 source file; newer dated decisions supersede it within their stated scope. Documents are
 grouped by purpose:
@@ -64,7 +64,7 @@ grouped by purpose:
   records repository commits, compatibility decisions, adapters and GPU scope.
   [Controlled factorial protocol](research/CONTROLLED_STOCHASTIC_FACTORIAL_PROTOCOL_2026-09-19.md)
   freezes the matched slip × coverage × budget probe.
-- [`thesis/`](thesis/) — synchronized Markdown drafts for Chapters I–VII.
+- `thesis/`: thesis drafts, not included in the public release (three figures that a sealed manifest records by hash are kept).
 - [`archive/`](archive/) — historical context retained for provenance, not as a current source of truth.
 
 Generated evidence and run outputs belong under [`../artifacts/`](../artifacts/).

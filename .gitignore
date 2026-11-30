@@ -95,3 +95,8 @@ docs/thesis/chapter3_dataset_2026-10-16/*.pdf
 # Output of the reproduction command (python -m scripts.reproduce) and of the dated post hoc scripts
 reproduce_out/
 scripts/analysis/posthoc_*/out/
+
+# Release tree built by release/build_release.py
+release/build/
+# Local audit reports (not part of the release)
+release/local/
