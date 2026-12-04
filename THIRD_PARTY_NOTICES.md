@@ -19,25 +19,24 @@ that every file was written by the authors.
 ## 1. Benchmarks and environments used in the final tests
 
 The project wrote its own exporters. The repository holds the exported transition kernels, pilot-only inputs, learner
-outcomes and labels, released under CC BY 4.0 as records of the experiments. Each MDP was adapted as described in the
-article (p. 13): terminal states restart from the start distribution, Colosseum rewards are replaced by their means and
-forest rewards are divided by their maximum.
+outcomes and labels, released under CC BY 4.0 as records of the experiments. Each MDP was adapted as described in
+[docs/final/DATA.md](docs/final/DATA.md): terminal states restart from the start distribution, Colosseum rewards are
+replaced by their means and forest rewards are divided by their maximum.
 
 | Source | Role | Version (evidence) | Licence (source) | Distributed here | Attribution |
 |---|---|---|---|---|---|
-| Colosseum (Conserva and Rauber, NeurIPS 2022) | development; Test 1 external | commit `981b344` (Test 1 protocol) | MIT, verified at the version used (`github.com/MichelangeloConserva/Colosseum/blob/981b344/LICENSE`) | exported kernels and results only | cite the article [46]; MIT notice applies to the code, which is not distributed |
-| SPIBB random-MDP benchmark (Laroche et al., ICML 2019) | development; Test 1 external, with the authors' behavior policies | commit `833f32b` (`scripts/analysis/run_spibb_panel_20261014.py`) | MIT, verified at the version used (`github.com/RomainLaroche/SPIBB/blob/833f32b/LICENSE`) | exported kernels, behavior policies and results only | cite [47] |
-| pymdptoolbox, `mdptoolbox.example.forest` (Chades et al., 2014) | Test 1 external | not recorded in the protocol; the last PyPI release is 4.0-b3 | BSD-3-Clause ("New BSD"), verified at another revision (default branch of `github.com/sawcordwell/pymdptoolbox` and the PyPI page) | generated kernels and results only | cite [48] |
-| Gymnasium FrozenLake (Towers et al.) | Test 2; Fig. 5c of the article | 1.0.0 (`requirements-test.txt`) | MIT, verified at the version used (`github.com/Farama-Foundation/Gymnasium/blob/v1.0.0/LICENSE`) | exported kernels and results only | cite [49] |
-| MDP Playground (Rajan et al., JAIR 2023) | Test 3 | `mdp-playground==1.0.0` (Test 3 protocol) | Apache-2.0, verified at the version used (`github.com/automl/mdp-playground/blob/v1.0.0/LICENSE`) | exported kernels and results only | cite [51]; Apache-2.0 notice applies to the code, which is not distributed |
-| labmaze (DeepMind) | Test 3; Fig. 5d of the article | `labmaze==1.0.6` (Test 3 protocol) | Apache-2.0, verified at another revision (PyPI page of version 1.0.6 and the default-branch licence file; no `v1.0.6` tag was found) | generated layouts, kernels and results only | cite [52] |
-| Gambler's problem (Sutton and Barto, 2018) | Test 2 | n/a | n/a | the authors' implementation of the published problem | cite [50] |
-| Garnet, layered and bottleneck families | meta-training, development, Test 1 internal | n/a | n/a | the authors' generator, after Archibald et al. (1995) and McGovern and Barto (2001) | cite [44], [45] |
+| Colosseum (Conserva and Rauber, NeurIPS 2022) | development; Test 1 external | commit `981b344` (Test 1 protocol) | MIT, verified at the version used (`github.com/MichelangeloConserva/Colosseum/blob/981b344/LICENSE`) | exported kernels and results only | cite Conserva and Rauber (2022); MIT notice applies to the code, which is not distributed |
+| SPIBB random-MDP benchmark (Laroche et al., ICML 2019) | development; Test 1 external, with the authors' behavior policies | commit `833f32b` (`scripts/analysis/run_spibb_panel_20261014.py`) | MIT, verified at the version used (`github.com/RomainLaroche/SPIBB/blob/833f32b/LICENSE`) | exported kernels, behavior policies and results only | cite Laroche et al. (2019) |
+| pymdptoolbox, `mdptoolbox.example.forest` (Chades et al., 2014) | Test 1 external | not recorded in the protocol; the last PyPI release is 4.0-b3 | BSD-3-Clause ("New BSD"), verified at another revision (default branch of `github.com/sawcordwell/pymdptoolbox` and the PyPI page) | generated kernels and results only | cite Chades et al. (2014) |
+| Gymnasium FrozenLake (Towers et al.) | Test 2 | 1.0.0 (`requirements-test.txt`) | MIT, verified at the version used (`github.com/Farama-Foundation/Gymnasium/blob/v1.0.0/LICENSE`) | exported kernels and results only | cite Towers et al. |
+| MDP Playground (Rajan et al., JAIR 2023) | Test 3 | `mdp-playground==1.0.0` (Test 3 protocol) | Apache-2.0, verified at the version used (`github.com/automl/mdp-playground/blob/v1.0.0/LICENSE`) | exported kernels and results only | cite Rajan et al. (2023); Apache-2.0 notice applies to the code, which is not distributed |
+| labmaze (DeepMind) | Test 3 | `labmaze==1.0.6` (Test 3 protocol) | Apache-2.0, verified at another revision (PyPI page of version 1.0.6 and the default-branch licence file; no `v1.0.6` tag was found) | generated layouts, kernels and results only | cite the labmaze repository |
+| Gambler's problem (Sutton and Barto, 2018) | Test 2 | n/a | n/a | the authors' implementation of the published problem | cite Sutton and Barto (2018) |
+| Garnet, layered and bottleneck families | meta-training, development, Test 1 internal | n/a | n/a | the authors' generator, after Archibald et al. (1995) and McGovern and Barto (2001) | cite those works |
 
 ## 2. Sources used only during development
 
-These sources served development studies that the article does not report as final tests. Their raw data and
-upstream code are not committed.
+These sources served development studies that are not final tests. Their raw data and upstream code are not committed.
 
 | Source | Role | Version (evidence) | Licence (source) | Distributed here |
 |---|---|---|---|---|
@@ -45,7 +44,7 @@ upstream code are not committed.
 | BRIDGE code (`github.com/cassidylaidlaw/effective-horizon`) | reference implementation of the effective horizon | not recorded | **not verified**: the repository has no licence file (checked through the GitHub API on 2026-11-30) | nothing |
 | TabularFM4Survival (Kim et al., 2026) | development survival comparator for BRIDGE | commit `b27d69c` (`benchmarks/bridge/THIRD_PARTY.md`) | MIT, verified at the version used | nothing; separate checkout |
 | Minari `D4RL/minigrid/fourrooms-random-v0` (Farama Foundation) | development component test, NO-GO (`artifacts/published_fourrooms_calibration_2026-10-04`) | dataset card of Minari 0.4.3; the SHA-256 of the local HDF5 file is pinned in the protocol | **not verified**: neither the dataset card nor the Hugging Face repository `farama-minari/D4RL` (checked through its API on 2026-11-30) states a licence | protocol, episode split and result; the HDF5 file is not committed |
-| Discrete BCQ (Fujimoto et al.), author code | development only: earlier routing study (`evaluation/e1_external.py`) | commit `4876f7e` (`docs/research/EXTERNAL_BASELINE_AUDIT_2026-09-19.md`) | MIT, verified at the version used (`github.com/sfujim/BCQ/blob/4876f7e/LICENSE`) | the authors' adapter only; the author code is loaded from a local checkout that is not committed |
+| Discrete BCQ (Fujimoto et al.), author code | development only: earlier routing study (`evaluation/e1_external.py`) | commit `4876f7e` (development record `docs/research/EXTERNAL_BASELINE_AUDIT_2026-09-19.md`, Git tag `v1.2`) | MIT, verified at the version used (`github.com/sfujim/BCQ/blob/4876f7e/LICENSE`) | the authors' adapter only; the author code is loaded from a local checkout that is not committed |
 | d3rlpy discrete CQL (Seno and Imai) | development only: earlier routing study | commit `38c34b6` (same record) | MIT, verified at the version used (`github.com/takuseno/d3rlpy/blob/38c34b6/LICENSE`) | the authors' adapter only; d3rlpy is not committed |
 | VI-LCB author repository (Li et al.) | development only: reference for the paper-spec port in `code/vi_lcb.py` | commit `37858d3` (same record) | **not verified**: the repository has no licence file at that commit (checked through the GitHub API on 2026-11-30) | nothing from that repository; `code/vi_lcb.py` states that it was written from the paper |
 
@@ -89,14 +88,9 @@ Installed with pip from the requirement files; none of their code is copied into
 
 ## 5. Methods that PSCE builds on
 
-The blocks of PSCE adapt published ideas; the article's Table 2 (p. 8) lists them: dataset-quality and coverage
+The blocks of PSCE adapt published ideas: dataset-quality and coverage
 measures (Schweighofer et al., 2022; Swazinna et al., 2021) for Block 1; posterior-predictive simulation (Gelman et
 al., 2013) for Block 2; the effective horizon and the GORP planner (Laidlaw et al., 2023, 2024) for Block 3;
 learning-curve extrapolation (Domhan et al., 2015) for Block 4; XGBoost (Chen and Guestrin, 2016) with its
 accelerated-failure-time objective (Barnwal et al., 2022) for Block 5; and a distance-based outlier score (Angiulli
-and Pizzuti, 2002) for Block 6. Full references are in the article.
-
-## 6. Acknowledgments
-
-The article states that the authors received no funding for this study. No further acknowledgments are given in the
-article, and none are added here.
+and Pizzuti, 2002) for Block 6.

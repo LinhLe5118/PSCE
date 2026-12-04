@@ -14,7 +14,7 @@ P = [f"p_{i}" for i in range(7)]
 FLOOR = 1e-12  # log-loss floor of the registered analyses
 LEARNERS = {"behavior_cloning_tabular": "BC", "cfqi_tabular": "CFQI", "iql_tabular": "IQL"}
 
-# The three final tests of the thesis. "codes" maps the four regenerated forecasts to the method names used in
+# The three final tests. "codes" maps the four regenerated forecasts to the method names used in
 # each test's sealed files (Test 1 predates the final names: v2 = OEH, oeh_final = full head, legacy = robust head).
 TESTS = {
     "Test 1": {"folder": "oeh_v2_sealed_test_2026-10-14", "panels": ["internal", "colosseum2029", "spibb2", "forest"],
@@ -30,7 +30,7 @@ TESTS = {
 # OEH with one evidence block removed from the full and finite-only heads (field sets of the sealed ablation arms).
 BLOCKS = {"no_simulation": "oeh_without_direct_oehb", "no_planning_risk": "oeh_without_oehh_risk",
           "no_pilot_diagnostics": "oeh_without_legacy_diagnostics"}
-# The four parts of the final tests used by the thesis tables.
+# The four parts of the final tests used by the result tables.
 PARTS = ("Test 1 internal", "Test 1 external", "Test 2", "Test 3")
 
 

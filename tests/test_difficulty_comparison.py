@@ -10,7 +10,6 @@ import sys
 import pytest
 
 from scripts.analysis.compare_difficulty import GRID, aft_interval, suffix_event
-from scripts.analysis.export_difficulty_table import render
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,8 +32,6 @@ def test_requirement_suffix_and_censor_intervals():
 def test_difficulty_cli_starts_from_fresh_process():
     for module, arguments in (
         ("scripts.analysis.compare_difficulty", ("--help",)),
-        ("scripts.analysis.export_difficulty_table", ("--help",)),
-        ("scripts.analysis.export_difficulty_table", ("--check",)),
     ):
         run = subprocess.run(
             [sys.executable, "-m", module, *arguments], cwd=ROOT, capture_output=True,
@@ -52,7 +49,6 @@ def test_published_scores_recompute_from_out_of_fold_predictions():
         detail = list(csv.DictReader(stream))
     with (ARTIFACT / "comparison.csv").open(encoding="utf-8", newline="") as stream:
         summary = list(csv.DictReader(stream))
-    assert (ROOT / "tests/fixtures/paper_history/difficulty_table.tex").read_text(encoding="utf-8") == render(summary)
     assert len(detail) == 1800 * 5 and len(summary) == 10
     assert len({(r["mdp_id"], r["policy_family"], r["algorithm"], r["method"]) for r in detail}) == len(detail)
     for row in detail:

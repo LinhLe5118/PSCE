@@ -1,8 +1,8 @@
 """The reproduction command (``python -m scripts.reproduce``), without the two-minute refit.
 
 The full command refits the heads, regenerates the forecasts and reruns the registered analyses; these tests check
-the parts that need no refit: the seals of the final tests, the printed tables it compares with, and that its
-scoring code gives the printed Tables 11-15, 17 and 18 from the committed scored files.
+the parts that need no refit: the seals of the final tests, the reference tables it compares with, and that its
+scoring code gives the reference Tables 1-5, 7 and 8 from the committed scored files.
 """
 from __future__ import annotations
 
@@ -60,18 +60,18 @@ def test_scoring_code_gives_the_printed_tables_from_committed_scores(tmp_path):
         shutil.copy(C.ART / t["folder"] / "scored.csv.gz", target / "scored.csv.gz")
     d = T.load_cases(tmp_path)
     t11, t12, t13 = T.table_11_13(d)
-    computed = {"11": t11, "12": t12, "13": t13, "14": T.table_14(d), "15": T.table_15(d), "17": T.table_17(d),
-                "18": T.table_18(d)}
+    computed = {"1": t11, "2": t12, "3": t13, "4": T.table_14(d), "5": T.table_15(d), "7": T.table_17(d),
+                "8": T.table_18(d)}
     doc = C.load_json(T.EXPECTED)
     differences, rendered = T.compare(computed, doc["tables"])
     assert all(_documented(line, doc) for line in differences), differences
     assert len(differences) == len(doc["known_differences"])
-    assert rendered["11"][1] == ["OEH", ".0476 / .562", ".1080 / .833", ".0189 / .358", ".1097 / .790", ".0662 / .599"]
+    assert rendered["1"][1] == ["OEH", ".0476 / .562", ".1080 / .833", ".0189 / .358", ".1097 / .790", ".0662 / .599"]
 
 
 def test_differences_are_flagged():
     doc = C.load_json(T.EXPECTED)
-    computed = {"14": [["OEH", [13.1], [21.1], [8.0], [20.0], [8.6], [21.8]], ["Robust head", [15.1], [22.9], [7.0], [28.1], [9.3], [24.1]],
+    computed = {"4": [["OEH", [13.1], [21.1], [8.0], [20.0], [8.6], [21.8]], ["Robust head", [15.1], [22.9], [7.0], [28.1], [9.3], [24.1]],
                        ["B2", [16.5], [24.9], [9.1], [35.8], [10.3], [29.6]]]}
     differences, _ = T.compare(computed, doc["tables"])
-    assert differences == ["Table 14, OEH / Test 3: printed 21.7, computed 21.800000"]
+    assert differences == ["Table 4, OEH / Test 3: printed 21.7, computed 21.800000"]

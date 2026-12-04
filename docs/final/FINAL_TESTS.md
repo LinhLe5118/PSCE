@@ -59,7 +59,7 @@ Registered after Test 2 with new questions only; the contrast that failed in Tes
 
 Protocol frozen 2026-10-15 14:09 UTC (SHA-256 `49c270716da6…`); registered analysis completed 2026-10-15 19:17 UTC.
 
-Amendment [`amendments/A1_2026-10-15_guard_count.json`](../../artifacts/oeh_panel6_2026-10-15/amendments/A1_2026-10-15_guard_count.json) (status: APPROVED by Linh on 2026-10-15, before any panel data or learner outcome). Problem: 884 earlier kernel files are found, but only 749 distinct signatures: the 120 Colosseum 2029 kernels are stored twice (artifacts/.../colosseum2029/kernels and D:/Tools/colosseum_work/trial/data/v2test) and 7 FrozenLake maps coincide. The guard only checks that PANEL6_EARLIER_ROOT points at the main checkout; 800 was meant as a file count. Change: the guard in select() that checks the earlier kernels were found counted distinct signatures (threshold 800); it now counts kernel files (threshold 800).
+Amendment [`amendments/A1_2026-10-15_guard_count.json`](../../artifacts/oeh_panel6_2026-10-15/amendments/A1_2026-10-15_guard_count.json) (status: APPROVED on 2026-10-15, before any panel data or learner outcome). Problem: 884 earlier kernel files are found, but only 749 distinct signatures: the 120 Colosseum 2029 kernels are stored twice (artifacts/.../colosseum2029/kernels and D:/Tools/colosseum_work/trial/data/v2test) and 7 FrozenLake maps coincide. The guard only checks that PANEL6_EARLIER_ROOT points at the main checkout; 800 was meant as a file count. Change: the guard in select() that checks the earlier kernels were found counted distinct signatures (threshold 800); it now counts kernel files (threshold 800).
 
 ## Registered results
 

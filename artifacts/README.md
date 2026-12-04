@@ -40,10 +40,9 @@ tests.
 All other folders: the earlier sealed 120-MDP tests (including the ones that failed), the candidates tried on opened
 cohorts (`*_development_*`, `*_posthoc_*`), the eighth cohort, the SPIBB and Colosseum panels, BRIDGE, the published
 FourRooms calibration and the routing study of weeks 6–7 (`week6`, `week7`, `provenance`). They are kept unchanged:
-the evidence rules forbid deleting tried candidates, failed runs or negative results. Their decisions are recorded
-in [docs/week8](../docs/week8/README.md); the route from these candidates to the final method is in
-[OEH_V2_DEVELOPMENT_2026-10-14.md](../docs/week8/OEH_V2_DEVELOPMENT_2026-10-14.md) and the ledger of what may be cited
-in [CURRENT_EVIDENCE_AND_RETIREMENT_2026-10-09.md](../docs/week8/CURRENT_EVIDENCE_AND_RETIREMENT_2026-10-09.md).
+the evidence rules forbid deleting tried candidates, failed runs or negative results. The route from these candidates
+to the final method is summarized in [docs/final/HISTORY.md](../docs/final/HISTORY.md); the working notes that
+recorded each decision are in the Git history of this repository at tag `v1.2` (`docs/week8/`).
 
 An earlier version of this file described the routing evidence of September 2026 (OEH-v5 routing on E1); that
 version is in the git history, and its bundle is

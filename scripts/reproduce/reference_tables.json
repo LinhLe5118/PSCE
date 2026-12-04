@@ -1,24 +1,24 @@
 {
- "source": "Tables 11-18 as printed in the thesis of 11/11/2026 (cell text extracted from the Word file).",
+ "source": "Reference values of the result tables, written down on 11/11/2026 with the precision shown (cell text as recorded).",
  "known_differences": [
   {
-   "table": "17",
+   "table": "7",
    "row": "Gate and the other two heads, IBS",
    "column": "Test 3, IBS≥ / LLext",
    "printed": "−.0073",
-   "note": "lower bound of a post hoc bootstrap interval; the run that printed it is not on record. Both recorded seeds (20261101 and 20261028) give −.0072."
+   "note": "lower bound of a post hoc bootstrap interval; the run that gave the reference value is not on record. Both recorded seeds (20261101 and 20261028) give −.0072."
   },
   {
-   "table": "17",
+   "table": "7",
    "row": "Gate and the other two heads, LL",
    "column": "Test 3, IBS≥ / LLext",
    "printed": "−.0348",
-   "note": "lower bound of a post hoc bootstrap interval; the run that printed it is not on record. Seed 20261101 gives −.0347 (seed 20261028: −.0346)."
+   "note": "lower bound of a post hoc bootstrap interval; the run that gave the reference value is not on record. Seed 20261101 gives −.0347 (seed 20261028: −.0346)."
   }
  ],
  "tables": {
-  "11": {
-   "caption": "Table 11. Test 1 results (IBS / LL).",
+  "1": {
+   "caption": "Table 1. Test 1 results (IBS / LL).",
    "rows": [
     [
      "Method",
@@ -102,8 +102,8 @@
     ]
    ]
   },
-  "12": {
-   "caption": "Table 12. Test 2 results (IBS / LL).",
+  "2": {
+   "caption": "Table 2. Test 2 results (IBS / LL).",
    "rows": [
     [
      "Method",
@@ -167,8 +167,8 @@
     ]
    ]
   },
-  "13": {
-   "caption": "Table 13. Test 3 results (IBS / LL).",
+  "3": {
+   "caption": "Table 3. Test 3 results (IBS / LL).",
    "rows": [
     [
      "Method",
@@ -256,8 +256,8 @@
     ]
    ]
   },
-  "14": {
-   "caption": "Table 14. Mean regret of budget decisions.",
+  "4": {
+   "caption": "Table 4. Mean regret of budget decisions.",
    "rows": [
     [
      "Method",
@@ -297,8 +297,8 @@
     ]
    ]
   },
-  "15": {
-   "caption": "Table 15. Net transitions and outcomes of budget decisions, pilot included.",
+  "5": {
+   "caption": "Table 5. Net transitions and outcomes of budget decisions, pilot included.",
    "rows": [
     [
      "Rule",
@@ -358,8 +358,8 @@
     ]
    ]
   },
-  "16": {
-   "caption": "Table 16. Effect of removing one block from OEH on the final tests.",
+  "6": {
+   "caption": "Table 6. Effect of removing one block from OEH on the final tests.",
    "rows": [
     [
      "Part of the final tests",
@@ -454,8 +454,8 @@
     ]
    ]
   },
-  "17": {
-   "caption": "Table 17. Effect of each addition, from B2 to OEH.",
+  "7": {
+   "caption": "Table 7. Effect of each addition, from B2 to OEH.",
    "rows": [
     [
      "Forecast",
@@ -547,8 +547,8 @@
     ]
    ]
   },
-  "18": {
-   "caption": "Table 18. Results by learner.",
+  "8": {
+   "caption": "Table 8. Results by learner.",
    "rows": [
     [
      "Measure",
