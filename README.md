@@ -43,9 +43,9 @@ python -m scripts.restore_frozen_runtime   # rebuilds the frozen data generator 
 
 | Goal | Command | Time |
 |---|---|---|
-| Run every step on one MDP of Test 1 and compare each result with the committed record | `python -m scripts.examples.walkthrough all --out demo` | about 7 min |
+| Run every step on one MDP of Test 1 and compare each result with the committed record | `python -m scripts.examples.walkthrough all --out demo` | about 3 min |
 | Check that the evidence is unchanged | `python -m pytest tests/test_sealed_integrity.py` and `python -m scripts.analysis.verify_oeh` | seconds |
-| Recompute the forecasts, registered analyses and result tables of all three tests | `python -m scripts.reproduce --out reproduce_out` | about 5 min, 8 workers |
+| Recompute the forecasts, registered analyses and result tables of all three tests | `python -m scripts.reproduce --out reproduce_out` | about 2 min, 8 workers |
 
 [GUIDE.md](GUIDE.md) explains each step: how the data are generated, what each block takes and returns, and how the
 results are evaluated. The pins (numpy 2.5.1, pandas 2.3.3, scipy 1.18.0, scikit-learn 1.9.1, xgboost 3.3.0) matter:

@@ -7,7 +7,7 @@ Every command runs from the repository root, in the environment of the [README](
 `walkthrough` commands replay one MDP of Test 1 (`v2t_bottleneck_004`: a bottleneck MDP with 20 states, 4 actions and
 5 behavior policies, so 15 cases) with the code that produced Test 1. Each step writes into `--out`, prints its input
 and output, and ends with a `check:` line that compares its result with the committed record of Test 1. The times
-below were measured on a laptop with 5 worker processes; the whole replay takes about 7 minutes.
+below were measured on an idle laptop with 5 worker processes; the whole replay takes about 3 minutes.
 
 ```
 MDP + behavior policy                                       (known only to the evaluator)
@@ -45,7 +45,7 @@ Details: [docs/final/DATA.md](docs/final/DATA.md).
 **Generate one MDP.**
 
 ```shell
-python -m scripts.examples.walkthrough data --out demo        # 17 s; --mdp picks another of the 168 internal MDPs
+python -m scripts.examples.walkthrough data --out demo        # 9 s; --mdp picks another of the 168 internal MDPs
 ```
 
 | | |
@@ -79,12 +79,12 @@ inputs into the forecast.
 
 | Step | Command | Input | Output | Time |
 |---|---|---|---|---|
-| Block 1 | `python -m scripts.examples.walkthrough block1 --out demo` | the pilot | `demo/pilot_features.csv` | 17 s |
-| Block 2 | `python -m scripts.examples.walkthrough block2 --out demo` | the pilot, the learner | `demo/oeh_b_groups/*.json` | 47 s |
-| Block 3 | `python -m scripts.examples.walkthrough block3 --out demo` | the pilot | `demo/horizon.csv` | 52 s |
-| Block 4 | `python -m scripts.examples.walkthrough block4 --out demo` | the pilot prefixes, the learner | `demo/pilot_features.csv` | 4 s |
-| Block 5 | `python -m scripts.examples.walkthrough heads --out demo` | 108 inputs per case, meta-training panel | `demo/query.csv.gz`, `demo/heads.csv` | 4 min |
-| Block 6 | `python -m scripts.examples.walkthrough gate --out demo` | the heads, the distance `d` | `demo/forecast.csv` | 14 s |
+| Block 1 | `python -m scripts.examples.walkthrough block1 --out demo` | the pilot | `demo/pilot_features.csv` | 9 s |
+| Block 2 | `python -m scripts.examples.walkthrough block2 --out demo` | the pilot, the learner | `demo/oeh_b_groups/*.json` | 19 s |
+| Block 3 | `python -m scripts.examples.walkthrough block3 --out demo` | the pilot | `demo/horizon.csv` | 15 s |
+| Block 4 | `python -m scripts.examples.walkthrough block4 --out demo` | the pilot prefixes, the learner | `demo/pilot_features.csv` | 3 s |
+| Block 5 | `python -m scripts.examples.walkthrough heads --out demo` | 108 inputs per case, meta-training panel | `demo/query.csv.gz`, `demo/heads.csv` | 91 s |
+| Block 6 | `python -m scripts.examples.walkthrough gate --out demo` | the heads, the distance `d` | `demo/forecast.csv` | 6 s |
 
 **Block 1: generic statistics.** Eighteen numbers that describe the pilot without any learner: size and coverage
 (log pilot size, log `|S||A|`, share of states and of state-action pairs seen, visitation entropy, smallest positive
@@ -167,7 +167,7 @@ starts from an existing input table. Outputs: `query.csv.gz` and `oeh_forecast.c
 **Labels.**
 
 ```shell
-python -m scripts.examples.walkthrough label --out demo       # 31 s, 1,200 training runs
+python -m scripts.examples.walkthrough label --out demo       # 14 s, 1,200 training runs
 ```
 
 | | |
@@ -185,7 +185,7 @@ sealed file has changed or when outcomes exist. Block 2 uses a separate batched 
 **Scores of each case.**
 
 ```shell
-python -m scripts.examples.walkthrough score --out demo       # 5 s
+python -m scripts.examples.walkthrough score --out demo       # 3 s
 ```
 
 IBS is the mean over the six budgets `b` of `(P(label <= b) - 1[label <= b])^2`; LL is `-log` of the probability given
@@ -216,7 +216,8 @@ python -m scripts.reproduce --out reproduce_out [--workers 8] [--steps seals,for
 The command refuses an output folder inside `artifacts/`, skips a step whose output exists (so it resumes), and warns
 when the installed versions differ from the pins.
 
-A run on 04/12/2026 (Windows 11, Python 3.12.7, the pins, 8 workers) took 285 s. The regenerated forecasts were within
+Runs on 04/12/2026 (Windows 11, Python 3.12.7, the pins, 8 workers) took 113 s on an idle machine and 285 s while
+other jobs ran. The regenerated forecasts were within
 5.4e-15 of the sealed ones and the registered outputs within 3.7e-14. Of 612 reference numbers, 610 matched; the two
 others are lower bounds of post hoc intervals whose original run is not on record, and the reference file documents
 them. A run recorded on 28/11/2026 on another machine (Python 3.12.10) stopped in step 2 at a difference of 8.7e-8,
