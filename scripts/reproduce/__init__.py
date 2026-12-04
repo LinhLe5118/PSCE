@@ -1,4 +1,4 @@
-"""Reproduce the final results of the thesis from a fresh clone: ``python -m scripts.reproduce --out <dir>``.
+"""Reproduce the final results from a fresh clone: ``python -m scripts.reproduce --out <dir>``.
 
 Steps (each writes into ``<dir>`` and is skipped when its output already exists):
 
@@ -8,7 +8,7 @@ Steps (each writes into ``<dir>`` and is skipped when its output already exists)
                   every regenerated forecast that was sealed is compared with the sealed one;
 3. ``registered`` rerun the registered analysis of each test on a copy of its files, with the regenerated forecasts
                   in place of the sealed ones, and compare every output with the committed result;
-4. ``tables``     compute Tables 11-18 of the thesis and compare every printed cell.
+4. ``tables``     compute the result tables 1-8 and compare every cell with its reference value.
 
-Nothing under ``artifacts/`` is written. See the "Reproduce the results" section of the README.
+Nothing under ``artifacts/`` is written. See GUIDE.md, part 3.
 """

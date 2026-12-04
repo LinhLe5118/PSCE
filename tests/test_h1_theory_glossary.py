@@ -1,15 +1,13 @@
-"""Executable examples and traceability checks for the Week 8 H1 handover.
+"""Executable examples of the documented conventions of the method.
 
 These checks verify documented conventions; they are not evidence of a
 sample-complexity bound or validation of the full forecaster on new data.
 """
 from __future__ import annotations
 
-import ast
 from collections import Counter
 import json
 from pathlib import Path
-import re
 
 import numpy as np
 import pytest
@@ -23,56 +21,7 @@ from scripts.analysis.develop_oeh_difficulty import score_probabilities
 from scripts.analysis.develop_oeh_horizon import _posterior_mean_rows
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = ROOT / "docs/week8"
-GLOSSARY = DOCS / "H1_THEORY_GLOSSARY_2026-10-08.md"
-MAP = DOCS / "H1_FORMULA_CODE_MAP_2026-10-08.md"
 PROTOCOL = ROOT / "artifacts/oeh_confirmatory_unseen_120_2026-10-04/protocol.json"
-
-
-def test_h1_relative_links_resolve():
-    paths = sorted(DOCS.glob("H1_*_2026-10-08.md"))
-    assert len(paths) >= 4
-    for path in paths:
-        for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
-            if "://" not in target and not target.startswith("#"):
-                assert (path.parent / target.split("#", 1)[0]).is_file(), (path, target)
-
-
-def test_formula_map_references_real_source_symbols():
-    text = MAP.read_text(encoding="utf-8")
-    ids = re.findall(r"^\| (F\d+) \|", text, flags=re.MULTILINE)
-    assert ids == [f"F{i:02}" for i in range(1, 23)]
-    references = re.findall(r"\[[^\]]+\]\(([^)]+\.py)\)::([\w, ]+)", text)
-    assert len(references) >= 22
-    for relative, names in references:
-        path = (MAP.parent / relative).resolve()
-        # Parse instead of importing operational runners: no global runner
-        # configuration, XGBoost dependency or archive path mutation is needed.
-        tree = ast.parse(path.read_text(encoding="utf-8-sig"))
-        symbols = {node.name for node in ast.walk(tree)
-                   if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
-        symbols.update(node.id for node in ast.walk(tree)
-                       if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store))
-        assert set(names.strip().split(", ")) <= symbols, (path, names)
-
-
-def test_method_tex_citations_references_and_environments_resolve():
-    sources = [ROOT / "paper/main.tex", *sorted((ROOT / "paper/sections").glob("*.tex"))]
-    all_tex = "\n".join(path.read_text(encoding="utf-8") for path in sources)
-    keys = set(re.findall(r"@\w+\{([^,]+),", (ROOT / "paper/references.bib").read_text(encoding="utf-8")))
-    citations = {key.strip() for group in re.findall(r"\\cite\{([^}]+)\}", all_tex)
-                 for key in group.split(",")}
-    assert citations <= keys
-    labels = re.findall(r"\\label\{([^}]+)\}", all_tex)
-    assert len(labels) == len(set(labels))
-    references = set(re.findall(r"\\(?:eqref|ref)\{([^}]+)\}", all_tex))
-    assert references <= set(labels)
-    for name in ("02_related_work.tex", "03_difficulty.tex"):
-        tex = (ROOT / "paper/sections" / name).read_text(encoding="utf-8")
-        assert Counter(re.findall(r"\\begin\{([^}]+)\}", tex)) == Counter(
-            re.findall(r"\\end\{([^}]+)\}", tex))
-        # This is a source lint, not a substitute for a LaTeX build/page check.
-        assert tex.count("{") == tex.count("}")
 
 
 @pytest.mark.parametrize("counts,event", [

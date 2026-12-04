@@ -1,6 +1,6 @@
 """Shared paths for the external Colosseum trial.
 
-Everything runs against an isolated copy of the Devoted repository
+Everything runs against an isolated copy of the project repository
 (``workspace/``); the original repository is never written.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 TRIAL = Path(__file__).resolve().parents[1]
-# OEH_WORKSPACE points at a Devoted checkout; the default is the trial's copy.
+# OEH_WORKSPACE points at a checkout of the project repository; the default is the trial's copy.
 WS = Path(os.environ.get("OEH_WORKSPACE", TRIAL / "workspace"))
 DATA = TRIAL / "data"
 OUT = TRIAL / "results"

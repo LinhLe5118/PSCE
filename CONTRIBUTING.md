@@ -1,41 +1,26 @@
 # Contributing
 
-Use focused changes and conventional commits: `feat:`, `fix:`, `docs:` or `chore:`.
-Describe the resulting behavior and validation in each PR. At least one reviewer
-and passing CI are required before merging. Existing authorized work on `linh`
-may continue on that branch.
+Keep each change focused and describe the resulting behavior and the checks you ran. Changes need passing CI and one
+review before they are merged.
 
 ## Code and checks
 
-Core modules belong in `code/oeh/`. CLI entry points belong in
-`scripts/analysis/` or `scripts/testing/` and run from the repository root with
-`python -m`. Do not introduce root Python scripts or recreate historical runners.
-New CLI behavior needs a fresh-process startup test and appropriate functional
-checks. Use data-only covariates; never pass oracle dynamics or held-out labels
-into a forecast. Keep all behaviors and bootstrap copies of an MDP together.
+- Core modules belong in `code/oeh/`; command-line entry points in `scripts/`, run from the repository root with
+  `python -m`. Do not add Python scripts at the root.
+- A new command needs a test that starts it in a fresh process, plus functional checks.
+- A forecast may use only pilot data and public facts. Never pass the true dynamics or held-out labels into it. Keep
+  all behavior policies and bootstrap copies of an MDP together in any split.
+- Run `python -m scripts.testing.run_full_tests` before proposing a change. The suite must have no skipped tests and
+  must meet the 82% branch-coverage threshold.
 
-Run the commands in the root README before proposing a change. The full suite
-must have no skips and must satisfy the 82% branch-aware coverage threshold.
-Cover operational code rather than counting archived provenance as executable
-code or lowering thresholds to obtain a green build.
+## Evidence rules
 
-## Scientific provenance
-
-PSCE is the public name of the final method, as in the article of 25 November
-2026. OEH, OEH v2 and the other development identifiers stay in the code and the
-artifacts (see the names table in `README.md`). Published bundles are immutable. `artifacts/provenance/migration.json` maps original source paths to
-byte-identical archived files and lists the unchanged operational definitions.
-Do not edit original manifests to hide path changes or remove negative outcomes.
-Do not change archived bytes, salts, tie rules, feature blocks, tuning losses,
-objectives or seed schedules as a cleanup fix.
-
-A scientific change requires a separately declared revision/protocol and honest
-evidence scope. Never relabel adaptively reused E1 results as independent
-confirmation. Keep minimal selection history so unsuccessful prior choices are
-not silently erased. Store local raw inputs outside Git's published evidence;
-uploading them needs explicit authorization for those payloads.
-
-Use **PSCE** and the block names of the article in public descriptions and new
-figure copies. Historical identifiers in sealed files stay unchanged. The verifier permits only three hardcoded display
-aliases in the original figure renderer; it still rejects arithmetic changes and
-does not permit presentation exceptions in the forecasting or routing functions.
+- Sealed files are never modified. `tests/test_sealed_integrity.py` checks every hash recorded in a seal or manifest.
+  Files whose bytes are recorded by hash (protocols, seals, archived sources under `artifacts/provenance/`, the
+  sources of the frozen runtime) keep their original text, including development identifiers and working notes.
+- Every experiment writes to a new dated folder under `artifacts/` with a `manifest.json` (SHA-256 of inputs, outputs
+  and scripts).
+- A change to the method is a new candidate. It must be registered in a protocol frozen before the data of its test
+  exist. Results on data that were already opened are labeled post hoc or exploratory. Negative results are kept.
+- The method is called PSCE in the documentation and OEH in the code and records. Historical identifiers in sealed
+  files stay unchanged ([GUIDE.md](GUIDE.md#names-in-the-code)).

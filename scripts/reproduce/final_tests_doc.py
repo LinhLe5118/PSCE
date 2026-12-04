@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import re
 import sys
 from pathlib import Path
 
@@ -91,8 +92,9 @@ def build() -> str:
         for path in amendments:
             a = load_json(path)
             when = f", recorded {_utc(a['recorded_at_utc'])}" if "recorded_at_utc" in a else ""
+            status = re.sub(r" by \S+ on ", " on ", a["status"])  # the record names the approver; the page does not
             lines += [f"Amendment [`{path.relative_to(folder).as_posix()}`](../../{path.relative_to(ROOT).as_posix()}) "
-                      f"(status: {a['status']}{when}). Problem: {a.get('problem', a.get('reason', '')).rstrip('.')}. "
+                      f"(status: {status}{when}). Problem: {a.get('problem', a.get('reason', '')).rstrip('.')}. "
                       f"Change: {a['change'].rstrip('.')}.", ""]
     results = {test: load_json(ART / t["folder"] / "result.json") for test, t in TESTS.items()}
     lines += ["## Registered results", "", *[row.replace(" vs B2", " vs Baseline") for row in registered_table(results)], "",

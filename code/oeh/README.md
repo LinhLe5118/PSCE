@@ -1,7 +1,23 @@
-# OEH operational package
+# The `oeh` package
 
-The [method analysis](README_METHOD.md) explains the design choices, mathematical
-objective, empirical mechanisms and current generalization limits in Vietnamese.
+Modules of the final method (PSCE, called OEH in the code):
+
+| Module | Content |
+|---|---|
+| `posterior.py` | posterior over tabular MDPs and behavior policies fitted to a pilot (Block 2) |
+| `predictive.py` | sampled-MDP training: the learner's class distribution over posterior draws (Block 2) |
+| `tabular.py` | batched tabular models, the three learners and exact evaluation used inside Block 2 |
+| `horizon.py` | lookahead budget `h_H` and its risk profiles (Block 3) |
+
+The heads and the gate (Blocks 5 and 6) are in `scripts/analysis/oeh_final_forecast.py` and
+`scripts/analysis/oeh_v2_forecast.py`; the entry point is `scripts/analysis/oeh_pipeline.py` (see the
+[GUIDE](../../GUIDE.md)).
+
+The other modules (`router.py`, `core.py`, `reference.py`, `selection.py`, `unseen.py`, `data.py`, `numerics.py`)
+belong to an earlier learner-routing study and are documented below; `evidence.py` verifies its archived evidence
+(`python -m scripts.analysis.verify_oeh`).
+
+## Earlier routing study
 
 `router.fit_routes(panel, mdps, multiplicities=None)` returns group choices,
 paired forecasts and training metadata. It uses the supplied whole-MDP five outer

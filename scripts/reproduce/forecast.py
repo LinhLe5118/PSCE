@@ -2,7 +2,7 @@
 
 The heads are fitted on the 720 meta-training MDPs in their sealed row order (the boosted heads depend on it) with
 the frozen specification of OEH; the inputs of each test are its sealed pilot-only table ``query_preoutcome.csv.gz``.
-Regenerated: OEH, the full head, the robust head, B2, and OEH without each evidence block (Table 16).
+Regenerated: OEH, the full head, the robust head, B2, and OEH without each evidence block (Table 6).
 """
 from __future__ import annotations
 
