@@ -53,7 +53,6 @@ def test_e1_comparison_commands_start_in_fresh_process():
 
 def test_published_e1_posthoc_panels_keep_all_original_mdps():
     for directory, script, expected_files in (
-        ("e1_dataset_signals_posthoc_2026-09-30", "compare_e1_dataset_signals.py", 9000),
         ("e1_oracle_qvi_posthoc_2026-09-30", "e1_oracle_qvi_diagnostic.py", 120),
     ):
         artifact = ROOT / "artifacts" / directory

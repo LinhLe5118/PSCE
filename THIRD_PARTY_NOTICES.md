@@ -36,7 +36,9 @@ replaced by their means and forest rewards are divided by their maximum.
 
 ## 2. Sources used only during development
 
-These sources served development studies that are not final tests. Their raw data and upstream code are not committed.
+These sources served development studies that are not final tests. The records of those studies are in the Git
+history of this repository at tag `v1.2`, where the paths below can be found. Their raw data and upstream code are
+not committed.
 
 | Source | Role | Version (evidence) | Licence (source) | Distributed here |
 |---|---|---|---|---|

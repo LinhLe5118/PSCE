@@ -1,38 +1,18 @@
-# Colosseum external panel: driver code
+# Colosseum exporter
 
-Pipeline that ran the exploratory (32 MDPs, 13/10/2026) and confirmatory (72 MDPs, 14/10/2026) Colosseum panels on a secondary machine. The scripts are archived **as run**. The only functional edit is `OEH_WORKSPACE` in `driver/common.py`; its default keeps the original behavior.
+`driver/colosseum_export_fast.py` exports Colosseum MDPs (DeepSea, FrozenLake, RiverSwim, SimpleGrid) to the tabular
+format of the project: transition probabilities, mean rewards `R(s, a)`, start distribution, gamma = 0.95, horizon
+100, no terminal states. The `prepare --panel colosseum2029` phase of the Test 1 runner calls it with sampler seed
+2029; the Test 1 protocol records its SHA-256.
 
-- Results: [`artifacts/week8/colosseum_confirm_2026-10-14/`](../../artifacts/week8/colosseum_confirm_2026-10-14/) and [`artifacts/week8/colosseum_exploratory_2026-10-13/`](../../artifacts/week8/colosseum_exploratory_2026-10-13/).
-- Results: [`artifacts/week8/colosseum_confirm_2026-10-14/`](../../artifacts/week8/colosseum_confirm_2026-10-14/) and [`artifacts/week8/colosseum_exploratory_2026-10-13/`](../../artifacts/week8/colosseum_exploratory_2026-10-13/). The code review, the corrected numbers and the runner's handover notes are in the Git history at tag `v1.2` (`docs/week8/COLOSSEUM_EXTERNAL_PANEL_2026-10-14.md`).
+It needs a separate Python 3.9 environment with Colosseum installed from its repository at commit `981b344`
+(`pip install -e <colosseum checkout>`). The Test 1 runner holds the paths of that environment and checkout on the
+original machine; change them before a new run.
 
-## Layout expected by the scripts
+`driver/expectile_fix.py` is imported by the runners when they compute pilot features and labels: it applies to the
+archived IQL the documented fix of its expectile step (when rounding leaves no valid split because action values are
+tied), the same rule as `code/oeh/tabular.py`.
 
-```
-<trial>/
-  driver/  driver_tools/          # this folder
-  colosseum/src                   # MichelangeloConserva/Colosseum @ 981b344 (Python 3.9 only)
-  py39/  py312/                   # conda environments
-  data/                           # kernels and bundles (regenerated, not archived)
-  results/  logs/                 # outputs; results/confirm for COLOSSEUM_RUN=confirm
-```
-
-Set `OEH_WORKSPACE` to a checkout of this repository. Otherwise the scripts use `<trial>/workspace`.
-
-## Rerun
-
-1. Environments:
-   - Python 3.9 with `pip install -e colosseum/src`.
-   - Python 3.12 with the repository pins: numpy 2.5.1, scipy 1.18.0, pandas 2.3.3, scikit-learn, xgboost 3.3.0.
-2. Thread settings: `export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`. Without these, parallel OEH-B workers oversubscribe BLAS. On the original run one group stalled for more than 1.5 hours.
-3. Check parity first: `python driver/forecast.py reproduce` must reproduce 3,600/3,600 sealed cohort-7 predictions within 1e-6.
-4. Run `bash driver/pipeline_confirm.sh`. It refuses to start without `results/confirm/protocol_colosseum.json`.
-   - Order: export → hardness → bundle → OEH-B → features → seal → labels → score.
-   - Measured time: about 3.4 hours on 14 workers.
-5. Optional (amendment 1, post hoc): `python driver/comparators_colosseum.py 14`, then `python driver/forecast_comparators.py`.
-
-## Known deviations
-
-- `score_colosseum.py` and `forecast_comparators.py` restudentize every bootstrap draw. The team rule divides by the original standard error. `scripts/analysis/colosseum_posthoc_20261014.py` reports both.
-- Colosseum rewards are stochastic. The export keeps only the mean reward `R(s, a)`, with γ = 0.95, horizon 100 and no terminal states.
-- 42/360 confirmatory OEH-B groups accepted no posterior draw and use the "censored" fallback. One more group returned 9/64 draws.
-- The IQL expectile fallback (`driver/expectile_fix.py`) was used in feature groups and in label jobs on 11 SimpleGrid MDPs.
+The pipeline that ran the two development Colosseum panels (13 and 14 October 2026) is in the Git history of this
+repository at tag `v1.2`; the labels of the confirmatory panel are in
+[`artifacts/week8/colosseum_confirm_2026-10-14/`](../../artifacts/week8/colosseum_confirm_2026-10-14/).

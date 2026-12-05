@@ -63,7 +63,9 @@ def test_every_frozen_protocol_matches_its_recorded_hash():
         recorded = (ROOT / rel).read_text(encoding="ascii").strip()
         assert hashlib.sha256((directory / "protocol.json").read_bytes()).hexdigest() == recorded, rel
         checked += 1
-    assert checked >= 14
+    # 3 final tests, the 8 meta-training cohorts with a frozen protocol, and the eighth cohort and SPIBB panel whose
+    # labels chose the final method; the other development panels are in the Git history at tag v1.2 (15 there).
+    assert checked >= 13
 
 
 def test_every_resolvable_seal_and_manifest_entry_matches():
@@ -88,5 +90,5 @@ def test_every_resolvable_seal_and_manifest_entry_matches():
         verified += 1
         if cache[target] != digest:
             mismatches.append(f"{rel} [{key}] -> {target}")
-    assert verified >= 600, verified
+    assert verified >= 298, verified  # entries that resolve in this tree; tag v1.2 resolves more than 600
     assert not mismatches, "sealed files changed:\n" + "\n".join(mismatches)

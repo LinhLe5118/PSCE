@@ -228,7 +228,6 @@ above the tolerance of 1e-9; its registered verdicts were unchanged. The cause o
 | Command | What it checks |
 |---|---|
 | `python -m pytest tests/test_sealed_integrity.py` | every `protocol.json` matches its `protocol.sha256`; every resolvable SHA-256 in a seal or manifest under `artifacts/` matches the file |
-| `python -m scripts.analysis.verify_oeh` | the hashes in `artifacts/provenance/migration.json`, and that every migrated scientific function keeps its archived syntax tree |
 | `python -m scripts.testing.run_full_tests` | the whole test suite, with no skipped test allowed |
 
 <a id="names-in-the-code"></a>
