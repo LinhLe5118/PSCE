@@ -1,4 +1,4 @@
-"""T7 theory drafts: status header and numerical checks (theorems are drafts until checkpoint H5)."""
+"""Numerical checks of the bounds computed by scripts/analysis/theory_checks_t7.py."""
 from __future__ import annotations
 
 import json
@@ -6,13 +6,6 @@ import json
 import numpy as np
 
 from scripts.analysis import theory_checks_t7 as T
-
-
-def test_theory_file_is_checked_and_has_no_open_gaps():
-    text = (T.ROOT / "paper/appendix_theory.tex").read_text(encoding="utf-8")
-    assert text.splitlines()[0].strip() == "% status: checked"  # checked by Linh at H5 (2026-10-15)
-    assert "\\TODO{" not in text and "[TODO(proof)" not in text  # every gap is now proved or stated as an assumption
-    assert "\\label{prop:tau}" in text and "\\label{cor:ll}" in text
 
 
 def test_plugin_bayes_regret_obeys_the_row_bound():

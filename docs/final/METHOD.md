@@ -1,6 +1,6 @@
 # The method: PSCE
 
-This page describes PSCE, the final method of the article (called OEH in the code), as frozen on 14/10/2026 and used in the three final tests. The results are in
+This page describes PSCE (called OEH in the code), as frozen on 14/10/2026 and used in the three final tests. The results are in
 [FINAL_TESTS.md](FINAL_TESTS.md); the data in [DATA.md](DATA.md).
 
 ## Problem and target
@@ -36,7 +36,7 @@ unfamiliar pilots.
 |---|---|---|---|
 | 1. Generic statistics | pilot | 18 statistics (group G1) | trajectory quality and state–action coverage (Schweighofer et al., 2022), trajectory bootstrap |
 | 2. Sampled-MDP training | pilot, learner | class distribution of the learner in sampled MDPs (G2, G3, G6) | posterior predictive distribution (Gelman et al.) |
-| 3. Effective horizon | posterior mean model | estimate `h_H` and risk profiles (G4, G5) | effective horizon (Laidlaw et al., 2023, 2024) |
+| 3. Lookahead budget | posterior mean model | estimate `h_H` and risk profiles (G4, G5) | effective horizon (Laidlaw et al., 2023, 2024) |
 | 4. Pilot learning curve | pilot | cross-fitted learning curve of each learner and action-identification risk (G7, G8) | empirical Bernstein bound; learning-curve extrapolation |
 | 5. Forecasting heads | 108 features | full head `p`, finite-only head `qO`, robust head `qR` | XGBoost AFT, ordinal threshold models, stacking |
 | 6. Novelty gate | heads, distance `d` | final forecast | nearest-neighbor outlier score, dataset shift |
@@ -60,16 +60,14 @@ approximation with a delta-method variance, weighted by state occupancy) fits wi
 `h_H = min_k log_|A| N_k` over the depths whose policy reaches the target. Unlike the effective horizon, `h_H` is a
 number of transitions on a logarithmic scale, not a number of lookahead steps: the effective horizon of Laidlaw et al.,
 `H = min_k (k + log_|A| m_k)`, adds the lookahead depth to the logarithm of the random rollouts that their planner
-needs and requires the true MDP, whereas `h_H` is computed from the posterior mean model of the pilot. The article
-names the block after its source, "effective horizon"; the documentation of release v1.2 called it the "lookahead
-budget", and the code calls it OEH-H (`horizon`, `oehh`).
+needs and requires the true MDP, whereas `h_H` is computed from the posterior mean model of the pilot. The code calls
+the block OEH-H (`horizon`, `oehh`).
 
 **Block 4.** Without any fitted model: an action-identification risk from the empirical Bernstein inequality in the
 empirical model of the pilot (4 features, `oeh3_*`), and the learner cross-fitted on five folds of the pilot prefixes
 `x2`, `x5`, `x10` and scored on the held-out fold, summarized by a power law of the shortfall (6 features, `lcoeh4_*`,
 for the learner of the case). Each case also carries the six curve features of each of the three learners, its own
-included (18 features, `other_<learner>_lcoeh4_*`). Block 4 therefore has 4 + 6 + 18 = 28 features (groups G7 and G8
-of the article). The query tables hold two further `lcoeh4_*` columns (`lcoeh4_log1p_requirement`,
+included (18 features, `other_<learner>_lcoeh4_*`). Block 4 therefore has 4 + 6 + 18 = 28 features (groups G7 and G8). The query tables hold two further `lcoeh4_*` columns (`lcoeh4_log1p_requirement`,
 `lcoeh4_requirement_censored`) that the heads do not use, so a table has 30 columns with Block 4 prefixes.
 Field lists: `FEATURES` in `scripts/analysis/develop_oeh_blend.py` (18 generic statistics plus the 10 features of the
 case) and `CONTEXT` in `scripts/analysis/develop_cross_learner_context.py` (the 18); the lineage is
@@ -108,4 +106,4 @@ Q-iteration but updates and acts only among logged actions. IQL weights logged a
 
 The single entry point is [`scripts/analysis/oeh_pipeline.py`](../../scripts/analysis/oeh_pipeline.py): `pilot_inputs`
 computes Blocks 1–4, `fit_heads` Block 5 and `final_law` Block 6. Where each block lives is listed in the
-[root README](../../README.md#repository-layout).
+[root README](../../README.md#the-method) and the [GUIDE](../../GUIDE.md#part-2-the-blocks-one-step-each).

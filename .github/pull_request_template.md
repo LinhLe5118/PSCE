@@ -1,18 +1,18 @@
-## Mục tiêu
+## Goal
 
-<!-- Thay đổi này giải quyết vấn đề gì? -->
+<!-- What problem does this change solve? -->
 
-## Thay đổi chính
+## Main changes
 
-- 
+-
 
-## Kiểm thử
+## Checks
 
-- [ ] Đã chạy các kiểm tra phù hợp
-- [ ] Đã tự kiểm tra thay đổi
+- [ ] Ran the relevant tests (`python -m scripts.testing.run_full_tests`)
+- [ ] Reviewed the change myself
 
 ## Checklist
 
-- [ ] PR tập trung vào một mục tiêu
-- [ ] Đã cập nhật tài liệu nếu cần
-- [ ] Không có thông tin nhạy cảm trong thay đổi
+- [ ] The pull request has one goal
+- [ ] Documentation updated where needed
+- [ ] No sealed file changed and no sensitive information added

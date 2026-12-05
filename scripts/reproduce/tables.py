@@ -1,14 +1,14 @@
-"""Step 4: Tables 11-18 of the thesis, computed from the rescored final tests, and a cell-by-cell check.
+"""Step 4: the result tables 1-8, computed from the rescored final tests, and a cell-by-cell check.
 
 Inputs: the scored files written by step 3 (regenerated OEH, full head, robust head and B2; the other comparators
 as sealed), the TabPFN forecasts kept as artifacts, and the forecasts without one block from step 2.
-Every printed number of ``thesis_tables.json`` (Tables 11-18 of the thesis of 11/11/2026) must be matched to its
-printed precision. Table 14 applies the registered decision rule (descriptive on Tests 1 and 2); Tables 15-18 are
-post hoc, as the thesis says.
+Every reference number of ``reference_tables.json`` (Tables 1-8, recorded on 11/11/2026) must be matched to its
+recorded precision. Table 4 applies the registered decision rule (descriptive on Tests 1 and 2); Tables 5-8 are
+post hoc.
 
-The bootstrap draws, seeds and log-loss floors are those that produced the printed numbers, 10,000 whole-MDP draws
-each: Table 16 seed 20261028 with floor 1e-15; Table 17 seed 20261101 with floor 1e-12, except the gate rows in the
-four all-budget columns, which were printed from the draws of seed 20261028.
+The bootstrap draws, seeds and log-loss floors are those that produced the reference numbers, 10,000 whole-MDP draws
+each: Table 6 seed 20261028 with floor 1e-15; Table 7 seed 20261101 with floor 1e-12, except the gate rows in the
+four all-budget columns, which were computed from the draws of seed 20261028.
 """
 from __future__ import annotations
 
@@ -21,10 +21,10 @@ import pandas as pd
 from scripts.reproduce.common import ART, KEYS, LEARNERS, P, PARTS, TESTS, load_json, part_of, row_scores, write_json
 
 HERE = Path(__file__).resolve().parent
-EXPECTED = HERE / "thesis_tables.json"
+EXPECTED = HERE / "reference_tables.json"
 DRAWS = 10_000
 BUDGETS = np.array([1, 2, 5, 10, 20, 50])
-NAMES = {  # thesis row name -> method code in the scored files (Tests 2 and 3; Test 1 is translated below)
+NAMES = {  # row name of the tables -> method code in the scored files (Tests 2 and 3; Test 1 is translated below)
     "OEH": "oeh", "Full head": "oeh_full_head", "Robust head": "robust", "B2": "b2_matched",
     "TabPFN v2 on B2": "tabpfn_v2", "B2 + LCE": "b2_plus_lce", "B2 + CB": "b2_plus_cb", "XGBoost-CF/18": "xgboost_cf_18",
     "XGBoost-CF/108": "xgboost_cf_108", "LCE": "lce_raw", "CB": "cb_only", "k-NN analog on B2": "knn_analog",
@@ -51,7 +51,7 @@ def load_cases(out: Path) -> pd.DataFrame:
           for panel in TESTS["Test 3"]["panels"]]
     t3 = pd.concat(t3).merge(labels[labels.test == "Test 3"], on=["source_panel", *KEYS], validate="one_to_one")
     parts = [d, tab.assign(method="tabpfn_v2"), t3.assign(method="tabpfn_v2")]
-    if (out / "2_forecasts.csv.gz").exists():                    # Table 16 needs the forecasts without one block
+    if (out / "2_forecasts.csv.gz").exists():                    # Table 6 needs the forecasts without one block
         removed = pd.read_csv(out / "2_forecasts.csv.gz")
         removed = removed[removed.method.str.startswith("oeh_no_")]
         parts.append(removed.merge(labels, on=["test", "source_panel", *KEYS], validate="many_to_one")[d.columns])
@@ -60,7 +60,7 @@ def load_cases(out: Path) -> pd.DataFrame:
     y = d.event.to_numpy(int)
     for k, v in row_scores(d[P].to_numpy(float), y).items():
         d[k] = v
-    d["ll_15"] = -np.log(np.clip(d[P].to_numpy(float)[np.arange(len(y)), y], 1e-15, 1))   # floor of Table 16
+    d["ll_15"] = -np.log(np.clip(d[P].to_numpy(float)[np.arange(len(y)), y], 1e-15, 1))   # floor of Table 6
     return d
 
 
@@ -274,16 +274,16 @@ def _flat(cell) -> list:
 
 
 def numeric_cells(expected: dict, key: str):
-    """(row, column, text) of every printed cell that holds numbers; row labels and Table 16's block names are text."""
+    """(row, column, text) of every printed cell that holds numbers; row labels and Table 6's block names are text."""
     rows = expected[key]["rows"]
     for i, row in enumerate(rows[1:]):
         for j, text in enumerate(row):
-            if j > 0 and not (key == "16" and j == 2):
+            if j > 0 and not (key == "6" and j == 2):
                 yield i, j, text
 
 
 def compare(computed: dict, expected: dict) -> tuple[list, dict]:
-    """Compare every printed number; returns the mismatches and the computed tables formatted like the thesis."""
+    """Compare every printed number; returns the mismatches and the computed tables formatted like the reference."""
     bad, rendered = [], {}
     for key, rows in computed.items():
         printed = expected[key]["rows"]
@@ -297,7 +297,7 @@ def compare(computed: dict, expected: dict) -> tuple[list, dict]:
                 values = _flat(g)
                 labels = [v for v in values if isinstance(v, str)]
                 numbers = [v for v in values if not isinstance(v, str)]
-                if j == 0 or (key == "16" and j == 2):
+                if j == 0 or (key == "6" and j == 2):
                     line.append(str(g))
                     if str(g) != w:
                         bad.append(f"Table {key}: row label {g!r} printed as {w!r}")
@@ -351,9 +351,9 @@ def registered_table(results: dict) -> list[str]:
 
 
 def registered_lines(out: Path) -> list[str]:
-    """The registered comparisons of Table 10 as rerun in step 3 (positive = OEH better)."""
+    """The registered comparisons as rerun in step 3 (positive = OEH better)."""
     results = {test: r["result"] for test, r in load_json(out / "3_registered_check.json")["tests"].items()}
-    return ["## Registered comparisons (Table 10), rerun in step 3", "",
+    return ["## Registered comparisons, rerun in step 3", "",
             "Mean improvement is the score of the comparator minus the score of OEH, averaged over MDPs; the bound is the "
             "simultaneous one-sided 95% lower bound of the registered rule.", "", *registered_table(results), ""]
 
@@ -361,8 +361,8 @@ def registered_lines(out: Path) -> list[str]:
 def run(out: Path, log) -> dict:
     d = load_cases(out)
     t11, t12, t13 = table_11_13(d)
-    computed = {"11": t11, "12": t12, "13": t13, "14": table_14(d), "15": table_15(d), "16": table_16(d),
-                "17": table_17(d), "18": table_18(d)}
+    computed = {"1": t11, "2": t12, "3": t13, "4": table_14(d), "5": table_15(d), "6": table_16(d),
+                "7": table_17(d), "8": table_18(d)}
     doc = load_json(EXPECTED)
     expected = doc["tables"]
     differences, rendered = compare(computed, expected)
@@ -370,8 +370,8 @@ def run(out: Path, log) -> dict:
     documented = [b for b in differences if any(b.startswith(prefix) for prefix in known)]
     bad = [b for b in differences if b not in documented]
     cells = sum(len(_tokens(text)) for key in computed for _, _, text in numeric_cells(expected, key))
-    md = ["# Tables 11-18 of the thesis, recomputed", "",
-          "Computed by `python -m scripts.reproduce`; numbers are formatted like the printed tables. "
+    md = ["# Result tables 1-8, recomputed", "",
+          "Computed by `python -m scripts.reproduce`; numbers are formatted like the reference tables. "
           f"{cells} printed numbers were compared: {cells - len(differences)} match, {len(documented)} differ as "
           f"documented below, {len(bad)} differ without explanation.", ""]
     if (out / "3_registered_check.json").exists():
@@ -380,7 +380,7 @@ def run(out: Path, log) -> dict:
         md += [f"## {expected[key]['caption']}", "", "| " + " | ".join(lines[0]) + " |", "|" + "---|" * len(lines[0])]
         md += ["| " + " | ".join(line) + " |" for line in lines[1:]] + [""]
     ece = calibration(d)
-    md += ["## Expected calibration error of the forecast that no budget is enough (Figure 8)", "",
+    md += ["## Expected calibration error of the forecast that no budget is enough", "",
            "| Part / forecast | ECE |", "|---|---|"] + [f"| {k} | {v:.3f} |" for k, v in ece.items()] + [""]
     if documented:
         md += ["## Documented differences", ""] + [f"- {b}. {known[next(p for p in known if b.startswith(p))]}" for b in documented] + [""]
@@ -389,7 +389,7 @@ def run(out: Path, log) -> dict:
     (out / "4_tables.md").write_text("\n".join(md), encoding="utf-8")
     write_json(out / "4_tables.json", {"printed_numbers": cells, "documented_differences": documented, "mismatches": bad,
                                        "tables": computed, "ece": ece})
-    log(f"  {cells} printed numbers of Tables 11-18 compared: {cells - len(differences)} match, "
+    log(f"  {cells} reference numbers of Tables 1-8 compared: {cells - len(differences)} match, "
         f"{len(documented)} documented differences, {len(bad)} unexplained")
     for b in documented:
         log("    documented: " + b)
