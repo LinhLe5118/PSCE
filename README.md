@@ -44,7 +44,7 @@ python -m scripts.restore_frozen_runtime   # rebuilds the frozen data generator 
 | Goal | Command | Time |
 |---|---|---|
 | Run every step on one MDP of Test 1 and compare each result with the committed record | `python -m scripts.examples.walkthrough all --out demo` | about 3 min |
-| Check that the evidence is unchanged | `python -m pytest tests/test_sealed_integrity.py` and `python -m scripts.analysis.verify_oeh` | seconds |
+| Check that the evidence is unchanged | `python -m pytest tests/test_sealed_integrity.py` | seconds |
 | Recompute the forecasts, registered analyses and result tables of all three tests | `python -m scripts.reproduce --out reproduce_out` | about 2 min, 8 workers |
 
 [GUIDE.md](GUIDE.md) explains each step: how the data are generated, what each block takes and returns, and how the
@@ -76,8 +76,21 @@ and tabular; the ablation, calibration and learner-level analyses are post hoc.
 | `scripts/examples/`, `scripts/reproduce/` | the walkthrough and the reproduction |
 | `docs/final/` | method, data and final tests in detail |
 
-Raw transitions are not committed (`datasets/` is local); the runners regenerate them. The development history
-(earlier candidates, failed tests, working notes) is in the Git history of this repository up to tag `v1.2`.
+Raw transitions are not committed (`datasets/` is local); the runners regenerate them. This tree keeps the final
+method and its evidence. The development history (earlier candidates, earlier sealed tests including the failed
+ones, working notes) is in the authors' development archive (available on request); [docs/final/HISTORY.md](docs/final/HISTORY.md)
+summarizes it. Some scripts under `scripts/`, `evaluation/`, `pilot/` and `code/` belong to earlier studies: they
+are sources of the frozen data-generation runtime (`config/restored_runtime_manifest.json`), which needs their exact
+bytes to regenerate the data.
+
+## Redacted names
+
+Before publication, personal names, the name of the private development repository and the mentions of the authors'
+own reports were replaced by `[author]`, `[supervisor]`, `[repository]` and `[document]` in 24 files whose SHA-256
+is recorded in a seal, a protocol hash, a manifest or the frozen-runtime manifest. The records are unchanged.
+[REDACTIONS.json](REDACTIONS.json) lists each file with its recorded and published SHA-256 and every replaced span;
+`scripts/redactions.py` lets the integrity checks accept exactly these published bytes. The original bytes are kept
+by the authors.
 
 ## Licence
 

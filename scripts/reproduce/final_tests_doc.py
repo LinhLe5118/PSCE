@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from scripts.redactions import recorded_sha256
 from scripts.reproduce.common import ART, ROOT, TESTS, load_json, sha256
 from scripts.reproduce.tables import registered_table
 
@@ -86,7 +87,7 @@ def build() -> str:
             lines.append(f"| {SOURCES[panel]} (`{panel}`) | {labels.mdp_id.nunique()} | {len(labels):,} | "
                          f"{_utc(seal['sealed_at_utc'])} | {_utc(run['completed_at_utc'])} |")
         lines += [f"| **Total** | **{total[0]}** | **{total[1]:,}** | | |", "",
-                  f"Protocol frozen {_utc(protocol['frozen_at_utc'])} (SHA-256 `{sha256(folder / 'protocol.json')[:12]}…`); "
+                  f"Protocol frozen {_utc(protocol['frozen_at_utc'])} (SHA-256 `{recorded_sha256(folder / 'protocol.json')[:12]}…`); "
                   f"registered analysis completed {_utc(result['completed_at_utc'])}.", ""]
         amendments = sorted(folder.glob("preoutcome_amendment_*.json")) + sorted((folder / "amendments").glob("*.json"))
         for path in amendments:

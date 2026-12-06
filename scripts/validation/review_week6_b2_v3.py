@@ -122,7 +122,7 @@ def review(*, fixture_draws: int = 2_000) -> dict[str, Any]:
     return {
         "schema_version": "week6-b2-independent-preflight-review-v3",
         "status": "GO",
-        "reviewer": "Việt Trần",
+        "reviewer": "[author]",
         "decision": (
             "B2 execution preflight gate passed. This does not itself authorize "
             "opening sealed evaluation; E1 still requires explicit authorization "

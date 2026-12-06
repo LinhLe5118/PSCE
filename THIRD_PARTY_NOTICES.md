@@ -36,7 +36,8 @@ replaced by their means and forest rewards are divided by their maximum.
 
 ## 2. Sources used only during development
 
-These sources served development studies that are not final tests. Their raw data and upstream code are not committed.
+These sources served development studies that are not final tests. The records of those studies are in the authors' development archive (available on request), where the paths below can be found. Their raw data and upstream code are
+not committed.
 
 | Source | Role | Version (evidence) | Licence (source) | Distributed here |
 |---|---|---|---|---|
@@ -44,7 +45,7 @@ These sources served development studies that are not final tests. Their raw dat
 | BRIDGE code (`github.com/cassidylaidlaw/effective-horizon`) | reference implementation of the effective horizon | not recorded | **not verified**: the repository has no licence file (checked through the GitHub API on 2026-11-30) | nothing |
 | TabularFM4Survival (Kim et al., 2026) | development survival comparator for BRIDGE | commit `b27d69c` (`benchmarks/bridge/THIRD_PARTY.md`) | MIT, verified at the version used | nothing; separate checkout |
 | Minari `D4RL/minigrid/fourrooms-random-v0` (Farama Foundation) | development component test, NO-GO (`artifacts/published_fourrooms_calibration_2026-10-04`) | dataset card of Minari 0.4.3; the SHA-256 of the local HDF5 file is pinned in the protocol | **not verified**: neither the dataset card nor the Hugging Face repository `farama-minari/D4RL` (checked through its API on 2026-11-30) states a licence | protocol, episode split and result; the HDF5 file is not committed |
-| Discrete BCQ (Fujimoto et al.), author code | development only: earlier routing study (`evaluation/e1_external.py`) | commit `4876f7e` (development record `docs/research/EXTERNAL_BASELINE_AUDIT_2026-09-19.md`, Git tag `v1.2`) | MIT, verified at the version used (`github.com/sfujim/BCQ/blob/4876f7e/LICENSE`) | the authors' adapter only; the author code is loaded from a local checkout that is not committed |
+| Discrete BCQ (Fujimoto et al.), author code | development only: earlier routing study (`evaluation/e1_external.py`) | commit `4876f7e` (development record `docs/research/EXTERNAL_BASELINE_AUDIT_2026-09-19.md`, authors' archive) | MIT, verified at the version used (`github.com/sfujim/BCQ/blob/4876f7e/LICENSE`) | the authors' adapter only; the author code is loaded from a local checkout that is not committed |
 | d3rlpy discrete CQL (Seno and Imai) | development only: earlier routing study | commit `38c34b6` (same record) | MIT, verified at the version used (`github.com/takuseno/d3rlpy/blob/38c34b6/LICENSE`) | the authors' adapter only; d3rlpy is not committed |
 | VI-LCB author repository (Li et al.) | development only: reference for the paper-spec port in `code/vi_lcb.py` | commit `37858d3` (same record) | **not verified**: the repository has no licence file at that commit (checked through the GitHub API on 2026-11-30) | nothing from that repository; `code/vi_lcb.py` states that it was written from the paper |
 

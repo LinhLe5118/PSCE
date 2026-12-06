@@ -9,8 +9,7 @@ vi mà bộ ước lượng dựa vào"). Vì vậy collector này không dùng 
 
 Collector này thu quỹ đạo TỰ NHIÊN từ phân bố trạng thái đầu của MDP dưới một
 chính sách hành vi cho trước — không exploring starts, không audit transition,
-không lọc/chèn/xoá/nhân bản transition sau khi thu. Lúc merge với nhánh Việt
-Nguyễn, file này bị thay bằng bộ sinh dữ liệu chính thức của họ
+không lọc/chèn/xoá/nhân bản transition sau khi thu. Lúc merge với nhánh [author], file này bị thay bằng bộ sinh dữ liệu chính thức của họ
 (``scripts/data/generate_offline_datasets.py`` bản mới, năm họ behavior policy).
 """
 

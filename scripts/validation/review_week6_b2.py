@@ -135,7 +135,7 @@ def review(run_cli_probes: bool = True) -> dict[str, Any]:
     return {
         "schema_version": "week6-b2-independent-preflight-review-v1",
         "status": "NO-GO",
-        "owner": "Việt Trần",
+        "owner": "[author]",
         "decision": "Do not open or materialize the sealed evaluation cohort.",
         "evaluation_manifest_buffers_or_outcomes_read": False,
         "package_integrity": {

@@ -1,6 +1,6 @@
 # Quyết định giao thức — 16/08/2026
 
-**Ghi chú bắt buộc đọc trước.** Mọi số đo định lượng nhắc tới trong tài liệu này (tỉ lệ occupancy do `|𝒜_K(s)|=1` chiếm, phân bố `N_emp` trên lưới, v.v.) được đo trên nhánh `feat/benchmark-dataset-v2`, nơi đã có benchmark 120+15+3 và năm họ behavior policy. Nhánh `linh` hiện tại **chưa tái lập được** các số đo này vì merge request của Việt Nguyễn chưa chạy, nên chỉ có 14 fixture deterministic trong `environments/tabular_environments.py`. Phải chạy lại toàn bộ số đo ở tài liệu này sau khi merge xong trước khi coi chúng là căn cứ thật cho quyết định cuối.
+**Ghi chú bắt buộc đọc trước.** Mọi số đo định lượng nhắc tới trong tài liệu này (tỉ lệ occupancy do `|𝒜_K(s)|=1` chiếm, phân bố `N_emp` trên lưới, v.v.) được đo trên nhánh `feat/benchmark-dataset-v2`, nơi đã có benchmark 120+15+3 và năm họ behavior policy. Nhánh `[author]` hiện tại **chưa tái lập được** các số đo này vì merge request của [author] chưa chạy, nên chỉ có 14 fixture deterministic trong `environments/tabular_environments.py`. Phải chạy lại toàn bộ số đo ở tài liệu này sau khi merge xong trước khi coi chúng là căn cứ thật cho quyết định cuối.
 
 Còn trong cửa sổ cho phép sửa định nghĩa (đóng băng 21/08, mục 3 PLAN_Final.md, quy tắc 1 mục 11). Sáu quyết định dưới đây đã áp vào `PLAN_Final.md` mục 3.2, Phụ lục A, mục 13, và đồng bộ vào `paper/sections/03_definitions.tex`.
 
@@ -50,7 +50,7 @@ Còn trong cửa sổ cho phép sửa định nghĩa (đóng băng 21/08, mục 
 
 ## D5 — 17/08/2026: Bayesian trajectory bootstrap và support theo trajectory độc lập
 
-**Phạm vi cho phép.** Linh cho phép sửa OEH để giải quyết lỗi computability
+**Phạm vi cho phép.** [author] cho phép sửa OEH để giải quyết lỗi computability
 trước phase sau, với điều kiện mọi thay đổi được ghi rõ. Thay đổi này không dùng
 evaluation split, true `P/R/Q*`, family label hay kết quả thuật toán downstream.
 
@@ -96,7 +96,7 @@ probe 1% trước full experiment.
 
 ## D6 — 17/08/2026: terminal occupancy, exact-reference parity và audit hằng số chết
 
-**Phạm vi review.** Sau khi Linh cho phép chỉnh OEH nhưng yêu cầu ghi rõ mọi
+**Phạm vi review.** Sau khi [author] cho phép chỉnh OEH nhưng yêu cầu ghi rõ mọi
 thay đổi, toàn bộ đường data-only, exact reference, config và paper được rà lại
 như một pre-merge audit. Không dùng evaluation split hoặc kết quả CFQI/IQL.
 
@@ -151,7 +151,7 @@ quyết định hiện tại.
 
 ## Việc bị chặn tới khi merge xong
 
-- Đo lại tỉ lệ occupancy do `|𝒜_K(s)|=1` chiếm ở `N₀` trên benchmark 120+15+3 thật (số liệu ~26% trích trong yêu cầu ban đầu là số đo trên `feat/benchmark-dataset-v2`, chưa tái lập trên nhánh `linh`).
+- Đo lại tỉ lệ occupancy do `|𝒜_K(s)|=1` chiếm ở `N₀` trên benchmark 120+15+3 thật (số liệu ~26% trích trong yêu cầu ban đầu là số đo trên `feat/benchmark-dataset-v2`, chưa tái lập trên nhánh `[author]`).
 - Đo phân bố `N_emp` trên lưới `𝒩` cho D4 — cần benchmark thật và năm họ behavior policy, cả hai đều chưa có trên nhánh này.
 - Phép đo dải `k†` ở mục 5.1 PLAN_Final.md — điều kiện cần của cả nghiên cứu, đòi 120 thể hiện `mdp_suite.py` chưa tồn tại trên nhánh này.
 
@@ -223,7 +223,7 @@ Không pilot nào, ở bất kỳ họ nào, vượt 31% ngưỡng `ε`. `lock_s
 
 - `exact_k_dagger_range_audit`: **ĐÓNG, kết luận âm.** Câu hỏi gate này đặt ra ("có dải `k†` biến thiên để kiểm định giả thuyết độ sâu không") nay đã có câu trả lời đầy đủ, có cơ chế giải thích (D7.1, D8.2), kiểm tra theo họ cấu trúc (D8.1) và theo kích thước (D8.2) — không phải "chưa biết", mà là "đã biết, và câu trả lời là không, ở quy mô/tham số hiện tại". Gỡ khỏi `pending_validations`.
 - `adaptive_pilot_weighted_bootstrap_review`: **ĐÓNG.** Bằng chứng đã đủ dày qua D5/D6 và audit 24/08 (check 1: agreement tuyệt đối 0.0 với independent linear solve trên 61 pilot; check 2: tỷ lệ 0.35 so với independent-inflation, tương quan 0.921; valid bootstrap fraction = 1.0 trên mọi lần chạy đã ghi nhận). `docs/week1/WEEK1_AUDIT.md` đã ghi nhận điều này "arguably satisfied", giờ chính thức đóng. Gỡ khỏi `pending_validations`.
-- `development_policy_quality_probe`, `coverage_threshold_group_review`: **giữ nguyên, hạ ưu tiên.** Đây là hai quyết định cần con người cụ thể duyệt (Linh review grid nhiệt độ; nhóm review ngưỡng coverage), không phải phép kiểm tự động hoá được. Theo hướng D8.4, nếu nhóm đồng ý dồn về đồ án, hai mục này không còn chặn đường nộp ICLR nữa nên không cần gấp — nhưng vẫn cần chốt trước khi dùng benchmark này làm số liệu chính thức cho đồ án.
+- `development_policy_quality_probe`, `coverage_threshold_group_review`: **giữ nguyên, hạ ưu tiên.** Đây là hai quyết định cần con người cụ thể duyệt ([author] review grid nhiệt độ; nhóm review ngưỡng coverage), không phải phép kiểm tự động hoá được. Theo hướng D8.4, nếu nhóm đồng ý dồn về đồ án, hai mục này không còn chặn đường nộp ICLR nữa nên không cần gấp — nhưng vẫn cần chốt trước khi dùng benchmark này làm số liệu chính thức cho đồ án.
 
 **Điều KHÔNG làm.** Không đổi `ε`, `n_min`, `K_max`, ngưỡng K1a hay bất kỳ hằng số Phụ lục A nào để "thử xem nếu ngưỡng khác thì có qua không". Nếu nhóm sau này muốn thử ngưỡng `ε` khác cho Giai đoạn B (không còn ràng buộc bởi lịch ICLR), đó phải là một protocol deviation mới, có lý do độc lập với mong muốn kết quả, và báo cáo song song với con số D8 ở trên — không thay thế nó.
 
@@ -231,7 +231,7 @@ Không pilot nào, ở bất kỳ họ nào, vượt 31% ngưỡng `ε`. `lock_s
 
 ## D9 — 24/08/2026: chạy thật `pilot/aggregate.py`, sửa lỗi crash, và bằng chứng thứ ba độc lập cho hướng D8.4
 
-**Phạm vi.** Thực hiện đúng gợi ý của GVHD ("các em nên ướm thử chạy được cơ bản trước mới quyết định") — chạy toàn bộ pipeline tổng hợp Tuần 2 thật lần đầu tiên trên 7 artifact thật đã có (trước đây `pilot/aggregate.py` chỉ được unit-test trên fixture giả). Không đổi hằng số Phụ lục A.
+**Phạm vi.** Thực hiện đúng gợi ý của [supervisor] ("các em nên ướm thử chạy được cơ bản trước mới quyết định") — chạy toàn bộ pipeline tổng hợp Tuần 2 thật lần đầu tiên trên 7 artifact thật đã có (trước đây `pilot/aggregate.py` chỉ được unit-test trên fixture giả). Không đổi hằng số Phụ lục A.
 
 **D9.1 — Lỗi crash thật, đã sửa.** `compare_k_dagger` (`evaluation/aggregation/comparisons.py`) raise `ValueError` ngay khi gặp một cặp OEH đã `selected` nhưng không có exact reference — đúng trường hợp "oracle không xác định vì thiếu ít nhất hai bộ dữ liệu oracle hợp lệ" đã biết từ D7/D8 (23/39 cặp). Đây là trạng thái dự kiến, thường gặp, không phải lỗi toàn vẹn dữ liệu. Sửa: ghi nhận `comparison_status="oracle_undefined"` thay vì crash. Test cũ `test_missing_exact_reference_raises` đổi thành `test_missing_exact_reference_is_recorded_as_undefined_not_raised`, thêm `test_present_exact_reference_marks_compared`. Chạy lại xác nhận đúng 62 = 39 `compared` + 23 `oracle_undefined`, khớp chính xác con số đếm tay ở D8. Toàn bộ suite: 186/186 pass.
 
@@ -244,7 +244,7 @@ Không pilot nào, ở bất kỳ họ nào, vượt 31% ngưỡng `ε`. `lock_s
 
 Hai số gần như bằng nhau. Kiểm sâu hơn: tách phần thật sự phụ thuộc dữ liệu pilot ra khỏi `n_req_hat` (chia cho `S·A`, còn lại chính là "mức lưới pilot được chọn" — `{2,5,10}`) và tương quan phần đó với `N_emp` cũng chia cho `S·A` — tương quan **sụp xuống** (`cfqi_tabular`: Spearman 0.206, Pearson **-0.169**, đổi dấu). Đây đúng phép kiểm `PLAN_Final.md` §6.1 đã đăng ký trước cho baseline chỉ-cấu-trúc: *"Nếu nó cạnh tranh được thì phần độ sâu không mang thông tin dữ liệu, và phải nói thẳng."* Kết quả: nó cạnh tranh được. Thêm nữa, `n_req_hat` không có giá trị ở 21% case `N_emp` hữu hạn (baseline chỉ-cấu-trúc thì luôn có).
 
-**D9.3 — Đây là bằng chứng độc lập thứ ba, cùng hướng D7/D8.** (1) Đường cong bằng chứng bão hoà (D7). (2) Hai họ được kỳ vọng có biên lớn nhất lại có biên nhỏ nhất (D8). (3) Số dự báo cuối cùng thống kê không phân biệt được với một baseline chỉ-cấu-trúc tầm thường. Ba phép kiểm độc lập, đo trên ba khía cạnh khác nhau của cùng pipeline, cùng chỉ về một kết luận — đây chính là loại bằng chứng khách quan GVHD nhắc tới ("cần... baseline để so sánh"), và câu trả lời hiện tại là khách quan âm tính.
+**D9.3 — Đây là bằng chứng độc lập thứ ba, cùng hướng D7/D8.** (1) Đường cong bằng chứng bão hoà (D7). (2) Hai họ được kỳ vọng có biên lớn nhất lại có biên nhỏ nhất (D8). (3) Số dự báo cuối cùng thống kê không phân biệt được với một baseline chỉ-cấu-trúc tầm thường. Ba phép kiểm độc lập, đo trên ba khía cạnh khác nhau của cùng pipeline, cùng chỉ về một kết luận — đây chính là loại bằng chứng khách quan [supervisor] nhắc tới ("cần... baseline để so sánh"), và câu trả lời hiện tại là khách quan âm tính.
 
 **D9.4 — Không đổi khuyến nghị D8.4, chỉ củng cố thêm bằng chứng.** Không có thay đổi hằng số nào dựa trên D9.1–D9.3. Cập nhật `artifacts/week2/WEEK2_DECISION_GATE.md` và `artifacts/week2/aggregation_2026-08-24/README.md` với chi tiết đầy đủ.
 

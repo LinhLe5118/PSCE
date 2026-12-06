@@ -1,6 +1,6 @@
 """H4 for panel 6: independent re-scoring on a second machine.
 
-Run from the root of a fresh clone of Devoted (the analyze step rewrites result.json
+Run from the root of a fresh clone of [repository] (the analyze step rewrites result.json
 and scored.csv.gz, so do not run it in the working repository):
 
     git clone --no-hardlinks <repo> h4_clone && cd h4_clone

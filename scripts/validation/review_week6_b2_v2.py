@@ -85,7 +85,7 @@ def review(*, draws: int = 2_000) -> dict[str, Any]:
                 "fixture_status": "fixture_contract_passed",
                 "actual_learner_fit_or_score": False,
             },
-            "owner": "Nguyễn Quốc Việt (D1/E1 implementation)",
+            "owner": "[author] (D1/E1 implementation)",
             "required_resolution": (
                 "Connect the frozen CFQI/IQL/BC and OEH-v4E analysis callback on "
                 "development data, then preserve the same stop/resume contract."
@@ -105,7 +105,7 @@ def review(*, draws: int = 2_000) -> dict[str, Any]:
                 "measured_seconds": first["runtime_memory"]["bootstrap_runtime_seconds"],
                 "runtime_represents_actual_refit": False,
             },
-            "owner": "Nguyễn Quốc Việt (D1/E1 implementation)",
+            "owner": "[author] (D1/E1 implementation)",
             "required_resolution": (
                 "Dry-run the complete refit callback on development evidence and record "
                 "runtime/memory plus failure/resume evidence for the real computation."
@@ -121,7 +121,7 @@ def review(*, draws: int = 2_000) -> dict[str, Any]:
                 "authoritative_manifest_pinned": pins_authoritative_t1,
                 "superseded_manifest_pinned": pins_superseded_t1,
             },
-            "owner": "Nguyễn Quốc Việt (D1/E1 implementation)",
+            "owner": "[author] (D1/E1 implementation)",
             "required_resolution": (
                 "Replace the superseded manifest pin with the r1 manifest (and its "
                 "detached integrity file if required), then regenerate preflight evidence."
@@ -139,7 +139,7 @@ def review(*, draws: int = 2_000) -> dict[str, Any]:
     return {
         "schema_version": "week6-b2-independent-preflight-review-v2",
         "status": "NO-GO",
-        "reviewer": "Việt Trần",
+        "reviewer": "[author]",
         "decision": "Do not open or materialize the sealed evaluation cohort.",
         "evaluation_manifest_buffers_or_outcomes_read": False,
         "review_scope": "T1/H1 integrity plus D1 fixture-only confirmatory preflight",
@@ -174,9 +174,9 @@ def review(*, draws: int = 2_000) -> dict[str, Any]:
         "blockers": blockers,
         "handover": {
             "quoc_viet": "Close the three remaining D1/E1 implementation blockers.",
-            "hung": "Review the real callback against the frozen H1 formula and fallback.",
+            "[author]": "Review the real callback against the frozen H1 formula and fallback.",
             "linh_p1": "May continue and finalize P1 using frozen/development evidence.",
-            "linh_e1": "Must not start until fixes land and Việt Trần issues B2 GO.",
+            "[author]_e1": "Must not start until fixes land and [author] issues B2 GO.",
         },
         "reviewer_interpretation": (
             "PR #40 materially improves the execution harness and closes the full seed-plan "

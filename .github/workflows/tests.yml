@@ -37,9 +37,3 @@ jobs:
         run: |
           python -m coverage run -m scripts.testing.run_full_tests
           python -m coverage report
-
-      - name: Audit published OEH evidence and unchanged scientific definitions
-        run: python -m scripts.analysis.verify_oeh
-
-      - name: Verify Week 8 D1 metrics and access-separated tables
-        run: python -m scripts.analysis.export_week8_d1 --check

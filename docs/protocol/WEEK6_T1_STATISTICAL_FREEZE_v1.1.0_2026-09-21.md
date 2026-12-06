@@ -236,7 +236,7 @@ lưu lần lỗi. Numerical/algorithm error không retry bằng cấu hình khá
 ## 7. Execution gate, stop rule và provenance
 
 T1 + H1 + D1 + B2 phải có checksum/evidence; B2 review độc lập không được tự
-nhận từ cùng người/agent tạo T1. Không còn yêu cầu thư GVHD. B2 chỉ kiểm metadata
+nhận từ cùng người/agent tạo T1. Không còn yêu cầu thư [supervisor]. B2 chỉ kiểm metadata
 niêm phong đã cung cấp và fixture/development, không đọc evaluation manifest.
 Lần đọc manifest/buffer/outcome đầu tiên được ghi là **evaluation opened** ở E1.
 Nếu bundle chưa được materialize, chỉ được sinh đúng recipe đã khóa ở E1;

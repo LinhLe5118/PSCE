@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from scripts.redactions import recorded_sha256
 from scripts.reproduce.common import ART, ROOT, TESTS, load_json, sha256, write_json
 
 SPEC = ROOT / "artifacts/week8/oeh_v2_development_2026-10-14/oeh_v2_spec.json"
@@ -12,13 +13,13 @@ def check() -> dict:
     report = {"oeh_spec_sha256": sha256(SPEC), "tests": {}}
     for test, t in TESTS.items():
         folder = ART / t["folder"]
-        protocol = sha256(folder / "protocol.json")
+        protocol = recorded_sha256(folder / "protocol.json")
         rows = {"protocol": protocol == (folder / "protocol.sha256").read_text(encoding="ascii").strip()}
         for panel in t["panels"]:
             target = folder / panel
             seal = load_json(target / "preoutcome_seal.json")
             run = load_json(target / "outcome_run.json")
-            files = {name: sha256(target / name) == digest for name, digest in seal["artifact_sha256"].items()}
+            files = {name: recorded_sha256(target / name) == digest for name, digest in seal["artifact_sha256"].items()}
             rows[panel] = {
                 "sealed files match": all(files.values()),
                 "seal written before any learner outcome": seal["learner_outcomes_observed"] == 0,

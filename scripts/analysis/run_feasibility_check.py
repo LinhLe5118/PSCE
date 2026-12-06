@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Can a difficulty statistic work on this dataset? Decide before paying for it.
 
-This is the practitioner-facing entry point of the thesis: the piece that makes
+This is the practitioner-facing entry point of the [document]: the piece that makes
 the pipeline difficulty-**aware** rather than merely difficulty-estimating. Given
 a pilot buffer, it reports whether a resolution-failure statistic of the judged
 admissibility class can be non-degenerate on that data at all, why not when it

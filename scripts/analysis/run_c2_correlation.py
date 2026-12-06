@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """C2 correlation runner -- ``n_req_hat`` vs ``N_emp`` against the ``S*A`` baseline.
 
-Owner: Linh (Workstream 4 -- Statistical Evaluation & Research Protocol).
+Owner: [author] (Workstream 4 -- Statistical Evaluation & Research Protocol).
 
 Two modes, and the difference between them is the point of the file:
 
@@ -18,7 +18,7 @@ real inputs
     -- the rule is fixed *before* a coefficient is seen -- enforced in code
     rather than trusted to discipline, because the person running this script
     is also the person who would be tempted to adjust the rule after seeing the
-    number. The registry entry is Workstream 2's (Nguyen Quoc Viet) to write.
+    number. The registry entry is Workstream 2's ([author]) to write.
 
 Usage::
 
@@ -139,7 +139,7 @@ def assert_rule_registered(requested: str, *, registry_path: Path = ARM_REGISTRY
             "Refusing to correlate real data: no n_emp_censored handling rule is recorded in\n"
             f"  {registry_path}\n"
             "EXPERIMENT_RULE.md rule 2 requires the rule to be fixed before any correlation\n"
-            "coefficient is looked at. Workstream 2 (Nguyen Quoc Viet) owns this entry. Add a\n"
+            "coefficient is looked at. Workstream 2 ([author]) owns this entry. Add a\n"
             "line of the form\n\n"
             "    censoring_rule: complete_case\n\n"
             "with the reasoning, then rerun. Admissible values:\n  - "

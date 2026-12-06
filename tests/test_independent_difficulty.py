@@ -11,8 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_new_validation_clis_start_in_fresh_process():
     for module in ("scripts.analysis.independent_difficulty",
-                   "scripts.analysis.run_unseen_validation",
-                   "scripts.analysis.prepare_unseen_validation"):
+                   "scripts.analysis.run_unseen_validation"):
         completed = subprocess.run([sys.executable, "-m", module, "--help"],
                                    cwd=ROOT, capture_output=True)
         assert completed.returncode == 0, completed.stderr.decode(errors="replace")

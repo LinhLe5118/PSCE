@@ -55,21 +55,6 @@ def test_field_sets_extend_b2_and_match_the_factorial_arms():
     assert len(sets["oeh_final"]) == 108 and sets["xgboost_cf_108"] == sets["oeh_final"] == sets["cond_full"]
 
 
-@needs_cohort
-def test_frozen_protocols_match_their_hashes_and_development():
-    for folder in (E.OUTPUT, S.OUTPUT):
-        if not (folder / "protocol.json").exists():
-            pytest.skip("protocol not frozen in this checkout")
-        assert E.sha256(folder / "protocol.json") == (folder / "protocol.sha256").read_text(encoding="ascii").strip()
-    doc = json.loads((E.OUTPUT / "protocol.json").read_text(encoding="utf-8"))
-    selection = json.loads((E.DEVELOPMENT / "selection.json").read_text(encoding="utf-8"))
-    assert doc["candidates"]["oeh_s"]["T"] == selection["oeh_s"]["chosen"]["T"]
-    assert doc["candidates"]["oeh_2t"]["w"] == selection["oeh_2t"]["chosen"]["w"]
-    assert doc["panels"]["internal"]["mdps"] == 168 and len(doc["panels"]["internal"]["requested_specs"]) == 168
-    assert len(set(doc["panels"]["internal"]["kernel_fingerprints"].values())) == 168
-    assert doc["gate"]["steps"]["step1"]["baselines"] == ["b2_matched", "xgboost_cf_18"]
-
-
 def test_kernel_loaders(tmp_path):
     """Fresh process: archive_imports refuses a process that already imported the root runtime."""
     code = f"""

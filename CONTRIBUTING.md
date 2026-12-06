@@ -16,8 +16,7 @@ review before they are merged.
 ## Evidence rules
 
 - Sealed files are never modified. `tests/test_sealed_integrity.py` checks every hash recorded in a seal or manifest.
-  Files whose bytes are recorded by hash (protocols, seals, archived sources under `artifacts/provenance/`, the
-  sources of the frozen runtime) keep their original text, including development identifiers and working notes.
+  Files whose bytes are recorded by hash (protocols, seals, the sources of the frozen runtime) keep their original text, including development identifiers and working notes.
 - Every experiment writes to a new dated folder under `artifacts/` with a `manifest.json` (SHA-256 of inputs, outputs
   and scripts).
 - A change to the method is a new candidate. It must be registered in a protocol frozen before the data of its test

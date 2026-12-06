@@ -13,9 +13,9 @@ The heads and the gate (Blocks 5 and 6) are in `scripts/analysis/oeh_final_forec
 `scripts/analysis/oeh_v2_forecast.py`; the entry point is `scripts/analysis/oeh_pipeline.py` (see the
 [GUIDE](../../GUIDE.md)).
 
-The other modules (`router.py`, `core.py`, `reference.py`, `selection.py`, `unseen.py`, `data.py`, `numerics.py`)
-belong to an earlier learner-routing study and are documented below; `evidence.py` verifies its archived evidence
-(`python -m scripts.analysis.verify_oeh`).
+The other modules (`router.py`, `core.py`, `reference.py`, `selection.py`, `unseen.py`, `numerics.py`) belong to an
+earlier learner-routing study, documented below; the final-test runners still import parts of them. The evidence of
+that study is in the authors' development archive (available on request).
 
 ## Earlier routing study
 
@@ -64,7 +64,7 @@ Each actual group must include all registered methods and exactly seeds 0–9.
 Success must equal `normalized_return >= 0.95`. Each panel needs all five outer
 folds, and all behaviors of an MDP must share its panel and fold. Feature vectors
 must be finite and dimensionally consistent; their coordinate definitions are
-the original [T1 feature contract](../../artifacts/provenance/sources/docs/protocol/WEEK6_T1_STATISTICAL_FREEZE_v1.1.0.json).
+the original [T1 feature contract](../../docs/protocol/WEEK6_T1_STATISTICAL_FREEZE_v1.1.0.json).
 The listed ridge grid is the complete original T1 grid, not a suggested sweep.
 The original E1 library appends the four external methods in sorted registry
 order. Group IDs are used for splits and joins, never as numerical features.
@@ -76,7 +76,7 @@ library. It does not provide an independently validated pretrained router for
 unseen tasks or an online, per-task deployment model. The feature extraction and
 seven policy-training runs were performed in original E1; this package consumes
 their existing outputs. Their configuration, implementations and availability
-are recorded in provenance and Git history.
+are kept by the authors.
 
 `score_routes` requires comparator decisions and complete matched outcomes.
 Scoring is separate from fitting. Query labels in an outer fold cannot affect

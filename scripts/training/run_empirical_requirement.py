@@ -333,7 +333,7 @@ def prepare_training_plan(dataset_dir: Path) -> dict[str, Any]:
     return {
         "status": "preflight_passed_not_trained",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
-        "owner": "Linh",
+        "owner": "[author]",
         "scope": "development reproduction; evaluation sealed",
         "dataset_manifest_sha256": sha256_file(manifest_path),
         "verified_buffers": buffers,

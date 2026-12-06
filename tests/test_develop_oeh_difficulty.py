@@ -16,8 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_cli_starts_in_fresh_process():
     for module in ("scripts.analysis.develop_oeh_difficulty", "scripts.analysis.develop_oeh_blend",
-                   "scripts.analysis.confirm_oeh_difficulty",
-                   "scripts.analysis.compare_oeh_difficulty_e1"):
+                   "scripts.analysis.confirm_oeh_difficulty"):
         result = subprocess.run([sys.executable, "-m", module, "--help"],
                                 cwd=ROOT, capture_output=True)
         assert result.returncode == 0, result.stderr.decode(errors="replace")

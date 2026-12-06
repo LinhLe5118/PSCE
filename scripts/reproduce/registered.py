@@ -8,12 +8,14 @@ committed file. The committed artifacts are only read.
 from __future__ import annotations
 
 import importlib
+import json
 import shutil
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from scripts.redactions import recorded_sha256, sha256_bytes, with_recorded_hashes
 from scripts.reproduce.common import ART, KEYS, P, TESTS, load_json, write_json
 
 TOLERANCE = 1e-9
@@ -79,6 +81,24 @@ def prepare_copy(test: str, forecasts: pd.DataFrame, target: Path) -> None:
         sealed.to_csv(path, index=False)
 
 
+def _redaction_aware_protocol(module):
+    """A runner's protocol() compares protocol.json with protocol.sha256. When protocol.json was published with
+    redacted names (REDACTIONS.json), compare its recorded original hash instead; returns the replaced function."""
+    path = module.OUTPUT / "protocol.json"
+    if not hasattr(module, "protocol") or recorded_sha256(path) == sha256_bytes(path.read_bytes()):
+        return None
+    replaced = module.protocol
+
+    def protocol():
+        current = module.OUTPUT / "protocol.json"
+        if recorded_sha256(current) != (module.OUTPUT / "protocol.sha256").read_text(encoding="ascii").strip():
+            raise RuntimeError("protocol changed after freeze")
+        return json.loads(current.read_text(encoding="utf-8"))
+
+    module.protocol = protocol
+    return replaced
+
+
 def run(out: Path, forecasts: pd.DataFrame, log) -> dict:
     report = {}
     for test, t in TESTS.items():
@@ -91,10 +111,16 @@ def run(out: Path, forecasts: pd.DataFrame, log) -> dict:
             module = importlib.import_module(t["runner"])
             original = module.OUTPUT
             module.OUTPUT = target
+            replaced = _redaction_aware_protocol(module)
             try:
                 module.analyze()
             finally:
                 module.OUTPUT = original
+                if replaced is not None:
+                    module.protocol = replaced
+            for name in OUTPUTS:  # a rerun names redacted inputs by their recorded hashes, as the committed outputs do
+                if name.endswith(".json") and (target / name).exists():
+                    with_recorded_hashes(target / name)
             done.write_text("analysis rerun on this copy\n", encoding="utf-8")
         else:
             log(f"  {test}: already done, skipped")
