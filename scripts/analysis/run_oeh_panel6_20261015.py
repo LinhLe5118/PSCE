@@ -290,7 +290,7 @@ def freeze() -> None:
     doc = {
         "schema": "oeh-panel6-v1", "namespace": NAMESPACE, "frozen_at_utc": E.now(),
         "status": "frozen_before_any_panel_data_or_learner_outcomes",
-        "approval": "checkpoint H1 approved by Linh on 2026-10-15 with every recommendation of the T8 draft",
+        "approval": "checkpoint H1 approved by [author] on 2026-10-15 with every recommendation of the T8 draft",
         "method": draft["method"], "oeh_spec": O.load_spec(), "oeh_spec_sha256": E.sha256(O.SPEC),
         "families": families, "kernel_source": draft["kernel_source"], "export_verify_steps": EXPORT_VERIFY_STEPS,
         "conversion": draft["conversion"], "selection": draft["selection"], "data": draft["data"],

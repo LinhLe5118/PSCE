@@ -1,6 +1,6 @@
 # Đối chiếu trên artifact E1 đã chạy
 
-Theo yêu cầu của Linh, đối chiếu chỉ tái dùng bộ E1 gốc gồm 120 base MDP,
+Theo yêu cầu của [author], đối chiếu chỉ tái dùng bộ E1 gốc gồm 120 base MDP,
 600 nhóm environment × behavior và mười training seed mỗi nhóm. Không tạo
 MDP, seed namespace, pilot hoặc training buffer mới; không gọi lại one-shot
 runner hoặc thay lock E1. Kiểm manifest theo input seal, các CSV theo execution

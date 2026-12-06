@@ -163,7 +163,7 @@ def main() -> None:
         "The current evidence supports CFQI as the strongest implemented tabular learner on this "
         "development benchmark. It does not support OEH as the primary predictor: simple coverage "
         "and visitation-entropy diagnostics match or outperform it. These are development results; "
-        "the sealed evaluation split must remain unopened until the protocol and manuscript are frozen.", "",
+        "the sealed evaluation split must remain unopened until the protocol and [document] are frozen.", "",
     ]
     (output / "REPORT.md").write_text("\n".join(lines), encoding="utf-8")
     manifest_inputs = {

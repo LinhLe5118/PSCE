@@ -447,7 +447,7 @@ def _build_report(args: argparse.Namespace, output_dir: Path) -> dict[str, Any]:
         "scope": {
             "week": 6,
             "task": "D1 Baseline Provenance & Unified Runner Preflight",
-            "owner": "Nguyễn Quốc Việt",
+            "owner": "[author]",
             "development_only": True,
             "evaluation_status": "sealed; not opened by this command",
         },

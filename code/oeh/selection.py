@@ -3,7 +3,7 @@
 Every registered learner is scored by the same rule: it is trained on the same
 simulated posterior datasets and evaluated in the draw's own MDP. The selected
 learner maximizes the posterior-predictive probability of reaching the
-protocol threshold at the decision budget (the thesis decision rule);
+protocol threshold at the decision budget (the [document] decision rule);
 expected normalized return breaks ties, then registry order. No weight,
 confidence level or switching margin enters the rule.
 """

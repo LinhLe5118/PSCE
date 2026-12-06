@@ -13,6 +13,5 @@ original machine; change them before a new run.
 archived IQL the documented fix of its expectile step (when rounding leaves no valid split because action values are
 tied), the same rule as `code/oeh/tabular.py`.
 
-The pipeline that ran the two development Colosseum panels (13 and 14 October 2026) is in the Git history of this
-repository at tag `v1.2`; the labels of the confirmatory panel are in
+The pipeline that ran the two development Colosseum panels (13 and 14 October 2026) is in the authors' development archive (available on request); the labels of the confirmatory panel are in
 [`artifacts/week8/colosseum_confirm_2026-10-14/`](../../artifacts/week8/colosseum_confirm_2026-10-14/).

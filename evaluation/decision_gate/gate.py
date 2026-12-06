@@ -123,7 +123,7 @@ def decide(inputs: DecisionGateInputs) -> Decision:
             [
                 f"K1a weak: median N_k/N_emp={k1a:.3f} in "
                 f"({T.k1a_median_ratio_max:.2f}, {T.weak_k1a_boundary:.2f}]; do not submit to ICLR, "
-                "Phase B becomes the thesis main line (PLAN_Final.md sec 10)."
+                "Phase B becomes the [document] main line (PLAN_Final.md sec 10)."
             ],
         )
 

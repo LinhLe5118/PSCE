@@ -54,7 +54,7 @@ def generate(output_dir: Path) -> list[Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     manifest = {
-        "owner": "Viet Tran — Benchmark & Oracle Validation",
+        "owner": "[author] — Benchmark & Oracle Validation",
         "estimator_seed": 20260903,
         "format": "adaptive_pilot.transitions_from_arrays",
         "design_reason": (

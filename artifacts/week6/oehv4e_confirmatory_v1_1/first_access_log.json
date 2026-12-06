@@ -8,7 +8,7 @@
     "training_prefixes": 36000
   },
   "data_only_index_sha256": "60e5603feaff054cd5a155fcaeb55f812df85eadbcdf39a0c5419647bc29bc07",
-  "dataset_dir": "D:\\\u0110\u1ed3 \u00e1n\\Devoted\\datasets\\week6_e1_oehv4e_confirmatory_v1_1",
+  "dataset_dir": "D:\\\u0110\u1ed3 \u00e1n\\[repository]\\datasets\\week6_e1_oehv4e_confirmatory_v1_1",
   "dynamics_audit_sha256": "cf1b7f7fe56e293c9848cf2d9d6743c99cd9ba3c51f5b91ff02f9b64bcca69db",
   "expected_manifest_sha256": "1b93d48cde5a5ab69a7d3a365e01583807df2876812ee338bd62227c260ec2de",
   "first_access_utc": "2026-09-26T14:11:03.796912+00:00",

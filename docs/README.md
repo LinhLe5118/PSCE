@@ -9,5 +9,5 @@
   Baseline + prefix/FQE and TabPFN comparators, written before they were run; their runs check these files by hash.
 
 Development notes that some code comments mention (for example `docs/DERIVATIONS.md`, `docs/design/`, `docs/week2/`)
-are in the Git history of this repository at tag `v1.2`. Evidence and run outputs are in
+are in the authors' development archive (available on request). Evidence and run outputs are in
 [`../artifacts/`](../artifacts/README.md).

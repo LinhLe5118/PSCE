@@ -2,8 +2,7 @@
 
 Every experiment wrote to its own dated folder, and sealed files are never changed (`tests/test_sealed_integrity.py`
 checks every hash recorded in a seal or manifest that resolves to a file of this repository). This repository keeps
-the folders of the final method and its evidence; the folders of earlier development steps are in the Git history at
-tag `v1.2` (see [docs/final/HISTORY.md](../docs/final/HISTORY.md)).
+the folders of the final method and its evidence; the folders of earlier development steps are in the authors' development archive (available on request) (see [docs/final/HISTORY.md](../docs/final/HISTORY.md)).
 
 ## Final tests (read by `python -m scripts.reproduce`)
 
@@ -39,7 +38,7 @@ others this tree keeps the labels and the protocol, seal and result records, whi
 | `week8/colosseum_confirm_2026-10-14` | 72 Colosseum MDPs with sampler seed 2027 |
 | `oeh_spibb_panel_2026-10-14` | 108 SPIBB MDPs |
 
-Their other files (pilot inputs, forecasts of the earlier forecaster, kernels) are in the Git history at tag `v1.2`.
+Their other files (pilot inputs, forecasts of the earlier forecaster, kernels) are in the authors' development archive (available on request).
 
 ## Design and checks of Test 3
 
@@ -72,7 +71,7 @@ The heads are fitted on 720 MDPs (10,800 cases, 7,560 of them stochastic) assemb
 
 These cohorts were opened during development; their labels train the heads and are never used to score the final
 tests. Each folder keeps the files the heads read and its protocol, seal and manifest records; files of these folders
-that the heads do not read are in the Git history at tag `v1.2`.
+that the heads do not read are in the authors' development archive (available on request).
 
 `provenance/runtime_inputs/requirements.txt` is a source of the frozen data-generation runtime
 (`config/restored_runtime_manifest.json`).

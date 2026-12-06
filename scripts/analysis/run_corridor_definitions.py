@@ -594,7 +594,7 @@ def run(config: OEHConfig, probe_csv: Path) -> tuple[list[dict[str, Any]], dict[
 
     report = {
         "round": "4c -- four definitions on the decoy corridor",
-        "owner": "Do Trong Hung (Workstream 3)",
+        "owner": "[author] (Workstream 3)",
         "registered_in": "artifacts/week2/ARM_REGISTRY.md, round 4c, 2026-09-06",
         "scope": (
             "Definition probe, not a benchmark result. The 120-MDP evaluation "

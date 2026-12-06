@@ -3,6 +3,7 @@ manifest under artifacts/ must match the tracked file (sealed files never change
 
 A seal entry is "resolvable" when its key names a tracked file relative to the seal's directory or to the
 repository root. Files stored through Git LFS are excluded, because a checkout without LFS holds pointers.
+A file published with redacted names is compared through its original hash (scripts/redactions.py).
 """
 from __future__ import annotations
 
@@ -11,6 +12,8 @@ import json
 import re
 import subprocess
 from pathlib import Path
+
+from scripts.redactions import recorded_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 HEX = re.compile(r"^[0-9a-f]{64}$")
@@ -61,10 +64,10 @@ def test_every_frozen_protocol_matches_its_recorded_hash():
     for rel in sorted(t for t in tracked if t.endswith("/protocol.sha256")):
         directory = ROOT / rel.rsplit("/", 1)[0]
         recorded = (ROOT / rel).read_text(encoding="ascii").strip()
-        assert hashlib.sha256((directory / "protocol.json").read_bytes()).hexdigest() == recorded, rel
+        assert recorded_sha256(directory / "protocol.json") == recorded, rel
         checked += 1
     # 3 final tests, the 8 meta-training cohorts with a frozen protocol, and the eighth cohort and SPIBB panel whose
-    # labels chose the final method; the other development panels are in the Git history at tag v1.2 (15 there).
+    # labels chose the final method; the other development panels are kept by the authors (15 protocols).
     assert checked >= 13
 
 
@@ -86,9 +89,9 @@ def test_every_resolvable_seal_and_manifest_entry_matches():
         if target in lfs:
             continue
         if target not in cache:
-            cache[target] = hashlib.sha256((ROOT / target).read_bytes()).hexdigest()
+            cache[target] = recorded_sha256(ROOT / target)
         verified += 1
         if cache[target] != digest:
             mismatches.append(f"{rel} [{key}] -> {target}")
-    assert verified >= 298, verified  # entries that resolve in this tree; tag v1.2 resolves more than 600
+    assert verified >= 298, verified  # entries that resolve in this tree; the full archive resolves more than 600
     assert not mismatches, "sealed files changed:\n" + "\n".join(mismatches)

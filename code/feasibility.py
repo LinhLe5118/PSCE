@@ -12,7 +12,7 @@ computable from a pilot buffer, before any estimator is trusted and before any
 training run is paid for.
 
 That turns a theorem into a decision procedure, and the decision procedure is
-what makes the pipeline difficulty-**aware** in the sense the thesis title
+what makes the pipeline difficulty-**aware** in the sense the [document] title
 claims: the system reports not only an estimate but whether an estimate of this
 kind is obtainable from the data at hand at all.
 

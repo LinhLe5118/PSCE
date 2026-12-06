@@ -6,6 +6,8 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 
+from scripts.redactions import recorded_sha256_of_bytes
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "config/restored_runtime_manifest.json"
 DEFAULT_OUTPUT = ROOT / "tmp/oeh_development_2026-09-30"
@@ -35,10 +37,10 @@ def restore_runtime(output: Path = DEFAULT_OUTPUT, *, check: bool = False) -> di
         target = _relative_path(output, record["destination"])
         content = source.read_bytes()
         digest = record["sha256"]
-        if hashlib.sha256(content).hexdigest() != digest:
+        if recorded_sha256_of_bytes(content) != digest:  # a source published with redacted names: its original hash
             raise ValueError(f"Restored source checksum mismatch: {record['source']}")
         if target.exists():
-            if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+            if not target.is_file() or recorded_sha256_of_bytes(target.read_bytes()) != digest:
                 raise ValueError(f"Existing runtime file differs; refusing to overwrite: {target}")
         elif check:
             raise FileNotFoundError(f"Frozen runtime file is missing: {target}")

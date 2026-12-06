@@ -15,7 +15,7 @@ The heads and the gate (Blocks 5 and 6) are in `scripts/analysis/oeh_final_forec
 
 The other modules (`router.py`, `core.py`, `reference.py`, `selection.py`, `unseen.py`, `numerics.py`) belong to an
 earlier learner-routing study, documented below; the final-test runners still import parts of them. The evidence of
-that study is in the Git history at tag `v1.2`.
+that study is in the authors' development archive (available on request).
 
 ## Earlier routing study
 
@@ -76,7 +76,7 @@ library. It does not provide an independently validated pretrained router for
 unseen tasks or an online, per-task deployment model. The feature extraction and
 seven policy-training runs were performed in original E1; this package consumes
 their existing outputs. Their configuration, implementations and availability
-are recorded in the Git history.
+are kept by the authors.
 
 `score_routes` requires comparator decisions and complete matched outcomes.
 Scoring is separate from fitting. Query labels in an outer fold cannot affect

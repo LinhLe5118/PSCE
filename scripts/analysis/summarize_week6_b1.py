@@ -206,7 +206,7 @@ def build_report() -> dict[str, Any]:
     return {
         "schema_version": "week6-b1-stochastic-dataset-analysis-v1",
         "status": "PASS_WITH_SCOPED_LIMITATIONS",
-        "owner": "Việt Trần",
+        "owner": "[author]",
         "scope": {
             "development_only": True, "new_development_dataset_created": False,
             "evaluation_manifest_buffers_or_outcomes_read": False,

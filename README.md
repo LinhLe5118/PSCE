@@ -78,10 +78,19 @@ and tabular; the ablation, calibration and learner-level analyses are post hoc.
 
 Raw transitions are not committed (`datasets/` is local); the runners regenerate them. This tree keeps the final
 method and its evidence. The development history (earlier candidates, earlier sealed tests including the failed
-ones, working notes) is in the Git history of this repository at tag `v1.2`; [docs/final/HISTORY.md](docs/final/HISTORY.md)
+ones, working notes) is in the authors' development archive (available on request); [docs/final/HISTORY.md](docs/final/HISTORY.md)
 summarizes it. Some scripts under `scripts/`, `evaluation/`, `pilot/` and `code/` belong to earlier studies: they
 are sources of the frozen data-generation runtime (`config/restored_runtime_manifest.json`), which needs their exact
 bytes to regenerate the data.
+
+## Redacted names
+
+Before publication, personal names, the name of the private development repository and the mentions of the authors'
+own reports were replaced by `[author]`, `[supervisor]`, `[repository]` and `[document]` in 24 files whose SHA-256
+is recorded in a seal, a protocol hash, a manifest or the frozen-runtime manifest. The records are unchanged.
+[REDACTIONS.json](REDACTIONS.json) lists each file with its recorded and published SHA-256 and every replaced span;
+`scripts/redactions.py` lets the integrity checks accept exactly these published bytes. The original bytes are kept
+by the authors.
 
 ## Licence
 

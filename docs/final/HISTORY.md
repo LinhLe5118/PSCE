@@ -2,8 +2,7 @@
 
 This page gives the route to the final method in order. This tree keeps the final method and its evidence; the
 evidence of every earlier step (sealed tests that failed, candidates that were not adopted) and the working notes
-(mostly in Vietnamese) are in the Git history of this repository at tag `v1.2`. Paths in the last column refer to that
-tag unless they name the final tests.
+(mostly in Vietnamese) are in the authors' development archive (available on request). Paths in the last column refer to that archive unless they name the final tests.
 
 | When (2026) | Step | Outcome | Evidence |
 |---|---|---|---|
