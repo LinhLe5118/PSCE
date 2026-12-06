@@ -66,7 +66,8 @@ python -m scripts.analysis.run_oeh_v2_sealed_test_20261014 prepare --panel inter
 
 `prepare` writes the raw transitions to `datasets/<namespace>/<source>/` (local, not committed) and, in
 `artifacts/<namespace>/<source>/`, `dataset_seal.json`, `pilot_features.csv`, `query_preoutcome.csv.gz` (pilot-only
-inputs), `predictions_preoutcome.csv` (all forecasts), `oeh_b_groups/` and `preoutcome_seal.json` (SHA-256 of all of
+inputs), `predictions_preoutcome.csv` (all forecasts), `oeh_b_groups/` (committed as `oeh_b_groups.zip`) and
+`preoutcome_seal.json` (SHA-256 of all of
 them, with `learner_outcomes_observed: 0`). The runners refuse to run again on a namespace that exists, so for the
 three final tests they always refuse; a new experiment needs a new protocol in a new namespace. External sources need
 their own checkouts: Colosseum at commit `981b344` (Python 3.9), the SPIBB code at commit `833f32b` in

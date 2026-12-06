@@ -1,4 +1,8 @@
-"""Reconstruct the frozen development runtime from checked-in source bytes."""
+"""Reconstruct the frozen development runtime from checked-in source bytes, and unpack the per-pilot checkpoints.
+
+The runtime manifest lists the published sources of the frozen runtime ("runtime_files") and, for completeness, the
+records of its development sources that no published step imports ("unpublished_runtime_files"; kept by the authors).
+"""
 from __future__ import annotations
 
 import argparse
@@ -6,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 
+from scripts.packed_artifacts import unpack
 from scripts.redactions import recorded_sha256_of_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,8 +28,9 @@ def _relative_path(root: Path, name: str) -> Path:
     return path
 
 
-def restore_runtime(output: Path = DEFAULT_OUTPUT, *, check: bool = False) -> dict:
-    """Verify every source first; create missing copies without overwriting files."""
+def restore_runtime(output: Path = DEFAULT_OUTPUT, *, check: bool = False, verify_checkpoints: bool = False) -> dict:
+    """Verify every source first; create missing copies without overwriting files. Then unpack the per-pilot
+    checkpoints (scripts/packed_artifacts.py), so every frozen runner finds them where they were sealed."""
     output = Path(output).resolve()
     if ROOT.resolve().is_relative_to(output):
         raise ValueError("Runtime output must not be the repository or its parent")
@@ -51,15 +57,16 @@ def restore_runtime(output: Path = DEFAULT_OUTPUT, *, check: bool = False) -> di
         with target.open("xb") as handle:
             handle.write(content)
     return {"source_commit": document["source_commit"], "output": str(output),
-            "verified_files": len(document["runtime_files"]), "created_files": len(pending)}
+            "verified_files": len(document["runtime_files"]), "created_files": len(pending),
+            "checkpoints": unpack(check=check, verify_bytes=verify_checkpoints)}
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--check", action="store_true", help="Verify an existing runtime without writing")
     args = parser.parse_args()
-    print(json.dumps(restore_runtime(args.output, check=args.check), indent=2))
+    print(json.dumps(restore_runtime(args.output, check=args.check, verify_checkpoints=True), indent=2))
 
 
 if __name__ == "__main__":

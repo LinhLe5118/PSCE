@@ -1,6 +1,6 @@
 """Step 3: rerun the registered analysis of each final test on a copy of its files.
 
-Each test folder is copied without its simulation checkpoints (``oeh_b_groups``). In the copy, the sealed rows of
+Each test folder is copied without its simulation checkpoints (``oeh_b_groups`` and its archive). In the copy, the sealed rows of
 OEH, the full head, the robust head and B2 are replaced by the forecasts regenerated in step 2, and the test's own
 ``analyze`` runs with its output folder pointed at the copy. Every number it writes is then compared with the
 committed file. The committed artifacts are only read.
@@ -68,7 +68,7 @@ def _diff_csv(a: Path, b: Path) -> float:
 
 def prepare_copy(test: str, forecasts: pd.DataFrame, target: Path) -> None:
     t = TESTS[test]
-    shutil.copytree(ART / t["folder"], target, ignore=shutil.ignore_patterns("oeh_b_groups"))
+    shutil.copytree(ART / t["folder"], target, ignore=shutil.ignore_patterns("oeh_b_groups", "oeh_b_groups.zip"))
     mine = forecasts[forecasts.test == test]
     for panel in t["panels"]:
         path = target / panel / "predictions_preoutcome.csv"

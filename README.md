@@ -38,7 +38,7 @@ Python 3.12, from the repository root:
 python -m venv .venv
 .venv\Scripts\activate                     # Linux or macOS: source .venv/bin/activate
 python -m pip install -r requirements-difficulty.txt -r requirements-test.txt
-python -m scripts.restore_frozen_runtime   # rebuilds the frozen data generator under tmp/
+python -m scripts.restore_frozen_runtime   # rebuilds the frozen data generator under tmp/, unpacks the checkpoints
 ```
 
 | Goal | Command | Time |
@@ -79,14 +79,17 @@ and tabular; the ablation, calibration and learner-level analyses are post hoc.
 Raw transitions are not committed (`datasets/` is local); the runners regenerate them. This tree keeps the final
 method and its evidence. The development history (earlier candidates, earlier sealed tests including the failed
 ones, working notes) is in the authors' development archive (available on request); [docs/final/HISTORY.md](docs/final/HISTORY.md)
-summarizes it. Some scripts under `scripts/`, `evaluation/`, `pilot/` and `code/` belong to earlier studies: they
-are sources of the frozen data-generation runtime (`config/restored_runtime_manifest.json`), which needs their exact
-bytes to regenerate the data.
+summarizes it. Development code that no step, check or test of this tree imports is not included; its records stay
+in `config/restored_runtime_manifest.json` (`unpublished_runtime_files`). A few remaining modules belong to earlier
+studies: the frozen data-generation runtime or a meta-training cohort needs their exact bytes. The per-pilot
+checkpoints (one JSON file per pilot, 7,470 files) are committed as one `.zip` per folder
+([scripts/packed_artifacts.py](scripts/packed_artifacts.py)); `python -m scripts.restore_frozen_runtime` unpacks
+them to their sealed paths, and the integrity tests check the archive members against the seals.
 
 ## Redacted names
 
 Before publication, personal names, the name of the private development repository and the mentions of the authors'
-own reports were replaced by `[author]`, `[supervisor]`, `[repository]` and `[document]` in 25 files whose SHA-256
+own reports were replaced by `[author]`, `[supervisor]`, `[repository]` and `[document]` in 11 files whose SHA-256
 is recorded in a seal, a protocol hash, a manifest or the frozen-runtime manifest. The records are unchanged.
 [REDACTIONS.json](REDACTIONS.json) lists each file with its recorded and published SHA-256 and every replaced span;
 `scripts/redactions.py` lets the integrity checks accept exactly these published bytes. The original bytes are kept

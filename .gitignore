@@ -86,3 +86,18 @@ scripts/analysis/posthoc_*/out/
 release/build/
 # Local audit reports (not part of the release)
 release/local/
+# Per-pilot checkpoints are tracked as <folder>.zip and unpacked here by scripts/packed_artifacts.py
+/artifacts/oeh_confirmatory_unseen_120_2026-10-04/oeh_b_groups/
+/artifacts/oeh_fifth_panel_2026-10-15/frozenlake/oeh_b_groups/
+/artifacts/oeh_fifth_panel_2026-10-15/gambler/oeh_b_groups/
+/artifacts/oeh_final_development_2026-10-01/groups/
+/artifacts/oeh_final_unseen_120_2026-10-02/oeh_b_groups/
+/artifacts/oeh_panel6_2026-10-15/labmaze/oeh_b_groups/
+/artifacts/oeh_panel6_2026-10-15/mdpp/oeh_b_groups/
+/artifacts/oeh_v2_sealed_test_2026-10-14/colosseum2029/oeh_b_groups/
+/artifacts/oeh_v2_sealed_test_2026-10-14/forest/oeh_b_groups/
+/artifacts/oeh_v2_sealed_test_2026-10-14/internal/oeh_b_groups/
+/artifacts/oeh_v2_sealed_test_2026-10-14/spibb2/oeh_b_groups/
+/artifacts/week8/oeh_v2_development_2026-10-14/prior_diagnosis/cohort8/
+/artifacts/week8/oeh_v2_development_2026-10-14/prior_diagnosis/colosseum2027/
+/artifacts/week8/oeh_v2_development_2026-10-14/prior_diagnosis/spibb/

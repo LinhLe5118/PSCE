@@ -15,8 +15,14 @@ the folders of the final method and its evidence; the folders of earlier develop
 Each test folder has the same layout: `protocol.json` and `protocol.sha256` (frozen before the data existed), one
 folder per source with `query_preoutcome.csv.gz` (pilot-only inputs), `predictions_preoutcome.csv` (all forecasts),
 `preoutcome_seal.json` (hashes written before any learner outcome), `outcomes.csv.gz` and `labels.csv` (opened
-afterwards), `outcome_run.json` (links the labels to the seal) and `oeh_b_groups/` (Block 2 checkpoints); at the top,
-`scored.csv.gz`, `summary.csv` and `result.json` from the registered analysis.
+afterwards), `outcome_run.json` (links the labels to the seal) and `oeh_b_groups.zip` (Block 2 checkpoints, one JSON
+file per pilot); at the top, `scored.csv.gz`, `summary.csv` and `result.json` from the registered analysis.
+
+Folders of per-pilot checkpoints are committed as one `<folder>.zip` each (14 archives, 7,470 files, listed in
+[`scripts/packed_artifacts.py`](../scripts/packed_artifacts.py)). The members keep their bytes;
+`python -m scripts.restore_frozen_runtime` unpacks them to `<folder>/`, and `tests/test_sealed_integrity.py`
+checks the members against every seal entry that names them and against the checkpoint digest of each pre-outcome
+seal.
 
 ## How the final method was fixed
 

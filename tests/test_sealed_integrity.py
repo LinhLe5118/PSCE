@@ -2,17 +2,21 @@
 manifest under artifacts/ must match the tracked file (sealed files never change).
 
 A seal entry is "resolvable" when its key names a tracked file relative to the seal's directory or to the
-repository root. Files stored through Git LFS are excluded, because a checkout without LFS holds pointers.
-A file published with redacted names is compared through its original hash (scripts/redactions.py).
+repository root. A file inside a per-pilot checkpoint archive (scripts/packed_artifacts.py) is compared through the
+archive member, not through the unpacked copy. Files stored through Git LFS are excluded, because a checkout without
+LFS holds pointers. A file published with redacted names is compared through its original hash
+(scripts/redactions.py).
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
 
+from scripts.packed_artifacts import PACKED, archive_of, members
 from scripts.redactions import recorded_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +30,11 @@ def _git(*args: str, stdin: str | None = None) -> str:
 
 def _tracked() -> set[str]:
     return set(_git("ls-files", "artifacts", "datasets").splitlines())
+
+
+def _packed() -> dict[str, str]:
+    """SHA-256 of every archive member, by repository path."""
+    return {path: hashlib.sha256(data).hexdigest() for folder in PACKED for path, data in members(folder)}
 
 
 def _lfs(paths: list[str]) -> set[str]:
@@ -45,17 +54,25 @@ def _entries(obj, path=()):
             yield from _entries(value, path + (str(i),))
 
 
-def _resolve(seal: Path, name: str, tracked: set[str]) -> str | None:
+def _resolve(seal: Path, name: str, tracked: set[str], packed: dict[str, str] | None = None) -> str | None:
+    packed = packed or {}
     for base in (seal.parent, ROOT):
         for candidate in (name, name.removesuffix("_sha256")):
             if "." not in candidate and "/" not in candidate and "\\" not in candidate:
                 continue
-            path = base / candidate.replace("\\", "/")
-            if path.is_file():
-                rel = path.resolve().relative_to(ROOT).as_posix()
-                if rel in tracked:
-                    return rel
+            path = Path(os.path.normpath(base / candidate.replace("\\", "/")))
+            try:
+                rel = path.relative_to(ROOT).as_posix()
+            except ValueError:
+                continue
+            if rel in packed or (rel in tracked and path.is_file()):
+                return rel
     return None
+
+
+def _seals(tracked: set[str]) -> list[str]:
+    return sorted(t for t in tracked if t.startswith("artifacts/") and t.endswith(".json")
+                  and ("seal" in t.rsplit("/", 1)[1] or "manifest" in t.rsplit("/", 1)[1]))
 
 
 def test_every_frozen_protocol_matches_its_recorded_hash():
@@ -72,26 +89,51 @@ def test_every_frozen_protocol_matches_its_recorded_hash():
 
 
 def test_every_resolvable_seal_and_manifest_entry_matches():
-    tracked = _tracked()
-    seals = sorted(t for t in tracked if t.startswith("artifacts/") and t.endswith(".json")
-                   and ("seal" in t.rsplit("/", 1)[1] or "manifest" in t.rsplit("/", 1)[1]) and "/oeh_b_groups/" not in t)
+    tracked, packed = _tracked(), _packed()
     references: list[tuple[str, str, str, str]] = []
-    for rel in seals:
+    for rel in _seals(tracked):
         seal = ROOT / rel
         doc = json.loads(seal.read_text(encoding="utf-8"))
         for keys, digest in _entries(doc):
-            target = _resolve(seal, keys[-1], tracked)
+            target = _resolve(seal, keys[-1], tracked, packed)
             if target is not None:
                 references.append((rel, "/".join(keys), target, digest))
-    lfs = _lfs(sorted({r[2] for r in references}))
+    lfs = _lfs(sorted({r[2] for r in references if r[2] not in packed}))
     mismatches, verified, cache = [], 0, {}
     for rel, key, target, digest in references:
         if target in lfs:
             continue
         if target not in cache:
-            cache[target] = recorded_sha256(ROOT / target)
+            cache[target] = packed[target] if target in packed else recorded_sha256(ROOT / target)
         verified += 1
         if cache[target] != digest:
             mismatches.append(f"{rel} [{key}] -> {target}")
     assert verified >= 298, verified  # entries that resolve in this tree; the full archive resolves more than 600
     assert not mismatches, "sealed files changed:\n" + "\n".join(mismatches)
+
+
+def test_checkpoint_archives_give_the_digests_sealed_before_the_outcomes():
+    """Each pre-outcome seal of a final test records the number of per-pilot checkpoints and the SHA-256 over their
+    SHA-256 values in file-name order; the archive members must give both."""
+    tracked = _tracked()
+    checked = 0
+    for rel in _seals(tracked):
+        if not rel.endswith("/preoutcome_seal.json"):
+            continue
+        folder = rel.rsplit("/", 1)[0] + "/oeh_b_groups"
+        seal = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        if "oeh_b_groups_sha256" not in seal or folder not in PACKED:
+            continue  # development sets whose checkpoints the authors keep
+        digests = [hashlib.sha256(data).hexdigest() for _, data in sorted(members(folder))]
+        assert len(digests) == seal["oeh_b_groups"], rel
+        assert hashlib.sha256("".join(digests).encode()).hexdigest() == seal["oeh_b_groups_sha256"], rel
+        checked += 1
+    assert checked == 8  # Test 1: four sources, Test 2: two, Test 3: two
+
+
+def test_every_archive_is_tracked_and_replaces_its_folder():
+    tracked = set(_git("ls-files").splitlines())
+    for folder in PACKED:
+        assert archive_of(folder).relative_to(ROOT).as_posix() in tracked, folder
+        assert not any(t.startswith(folder + "/") for t in tracked), folder
+    assert {t for t in tracked if t.endswith(".zip")} == {archive_of(f).relative_to(ROOT).as_posix() for f in PACKED}

@@ -4,6 +4,7 @@
 *.jpeg binary
 *.gif binary
 *.pdf binary
+*.zip binary
 # Preserve the bytes used by recorded experiment/provenance SHA-256 hashes.
 artifacts/week5/** -text whitespace=cr-at-eol
 artifacts/week7/** -text whitespace=cr-at-eol
