@@ -1,0 +1,204 @@
+{
+ "note": "Files whose SHA-256 is recorded in this repository and whose published bytes differ from the recorded ones only at the listed spans, where a name was replaced by a neutral token. Offsets and lengths refer to the original bytes, which the authors keep. See scripts/redactions.py.",
+ "tokens": [
+  "[author]",
+  "[supervisor]",
+  "[repository]",
+  "[document]"
+ ],
+ "files": [
+  {
+   "path": "artifacts/oeh_panel6_2026-10-15/protocol.json",
+   "original_sha256": "49c270716da6fffeac05147a39b47dfcc0dfcfe63557b36b65b03794e43031f5",
+   "original_size": 110239,
+   "redacted_sha256": "c1c37a88ad87c1e2c8f798ec60990c2204e60255b82c5b4d244936ec6dd1e23c",
+   "spans": [
+    {
+     "offset": 237,
+     "length": 4,
+     "replacement": "[author]"
+    }
+   ]
+  },
+  {
+   "path": "code/oeh/selection.py",
+   "original_sha256": "f49f9e8111839b91f91e41786e48eb6057a2c7098a9a9631252a80f63ed69422",
+   "original_size": 1920,
+   "redacted_sha256": "de9bcb44d312b1b89f971d04e79affadef291f4737a7f2097ac4d3888b517578",
+   "spans": [
+    {
+     "offset": 349,
+     "length": 6,
+     "replacement": "[document]"
+    }
+   ]
+  },
+  {
+   "path": "docs/protocol/E1_REUSE_COMPARISON.md",
+   "original_sha256": "9379f495b05fe056e19dd0856243066ef688f6faf839262dc9a4f2ac525b75e1",
+   "original_size": 4613,
+   "redacted_sha256": "da96ec02f0f21b275c3b537f4c9071734289801f090e06701d67261753e6db71",
+   "spans": [
+    {
+     "offset": 70,
+     "length": 4,
+     "replacement": "[author]"
+    }
+   ]
+  },
+  {
+   "path": "docs/protocol/PROTOCOL_DECISIONS_2026-08-16.md",
+   "original_sha256": "d7c0a4254c1d329b8dd198c57b3855f421892c022a6f9851b09b5bdb14c66a1f",
+   "original_size": 32794,
+   "redacted_sha256": "8916096da31d627e6ecf82aa287efff90769ec6f259754697de35a1840703837",
+   "spans": [
+    {
+     "offset": 373,
+     "length": 4,
+     "replacement": "[author]"
+    },
+    {
+     "offset": 465,
+     "length": 15,
+     "replacement": "[author]"
+    },
+    {
+     "offset": 7276,
+     "length": 4,
+     "replacement": "[author]"
+    },
+    {
+     "offset": 10312,
+     "length": 4,
+     "replacement": "[author]"
+    },
+    {
+     "offset": 14342,
+     "length": 4,
+     "replacement": "[author]"
+    },
+    {
+     "offset": 27606,
+     "length": 4,
+     "replacement": "[author]"
+    },
+    {
+     "offset": 28668,
+     "length": 4,
+     "replacement": "[supervisor]"
+    },
+    {
+     "offset": 31681,
+     "length": 4,
+     "replacement": "[supervisor]"
+    }
+   ]
+  },
+  {
+   "path": "docs/protocol/WEEK6_H1_FORMULA_v1.0.0.json",
+   "original_sha256": "87e341a8db4fdbcfc2cb484880998e288af3e32344d28fcea1eb7d396a6594a7",
+   "original_size": 3271,
+   "redacted_sha256": "74db4a10f99999913efb790ca4909f08a3a261d81670b04fe7a47a221ecc3fd7",
+   "spans": [
+    {
+     "offset": 60,
+     "length": 13,
+     "replacement": "[author]"
+    }
+   ]
+  },
+  {
+   "path": "docs/protocol/WEEK6_H1_FREEZE_v1.0.0.sha256.json",
+   "original_sha256": "c1c7fe12b307061e78b2ab44ebb1a63f5884eea03211c227f8f29e1d4b6f2616",
+   "original_size": 4053,
+   "redacted_sha256": "1c0ebdc2179cabcafe77d3c6d74ffd4ed552a65aa26c2cb1e110012cf69427ec",
+   "spans": [
+    {
+     "offset": 68,
+     "length": 13,
+     "replacement": "[author]"
+    },
+    {
+     "offset": 2058,
+     "length": 6,
+     "replacement": "[document]"
+    },
+    {
+     "offset": 2185,
+     "length": 6,
+     "replacement": "[document]"
+    },
+    {
+     "offset": 2309,
+     "length": 6,
+     "replacement": "[document]"
+    }
+   ]
+  },
+  {
+   "path": "docs/protocol/WEEK6_T1_STATISTICAL_FREEZE_v1.0.0_2026-09-21.md",
+   "original_sha256": "5e39e431e8ec9a1e4e37aa71f024f96a185a18c18bddc91f935b1374a03911bc",
+   "original_size": 16043,
+   "redacted_sha256": "72504e343ff258b9adbe2b9ad8c331af5474a0007728c6db731eaddd48c5a6ca",
+   "spans": [
+    {
+     "offset": 12822,
+     "length": 4,
+     "replacement": "[supervisor]"
+    }
+   ]
+  },
+  {
+   "path": "docs/protocol/WEEK6_T1_STATISTICAL_FREEZE_v1.1.0_2026-09-21.md",
+   "original_sha256": "18ce4d8d642ce31f7630d42032aa8a4d0a99a49e30bcef799c2d19a4ec64a14b",
+   "original_size": 19865,
+   "redacted_sha256": "a7cb29beeae1be9cf2f9db7d634427e8256c2e54ef14462d78651776c2c50361",
+   "spans": [
+    {
+     "offset": 16615,
+     "length": 4,
+     "replacement": "[supervisor]"
+    }
+   ]
+  },
+  {
+   "path": "scripts/analysis/run_oeh_panel6_20261015.py",
+   "original_sha256": "89851189623efa42a2db42f811a72fd9fd9147c57aeef5b0e229bd7248e920cc",
+   "original_size": 37755,
+   "redacted_sha256": "66ca754d120324aecdc253cd8fc1b19741689e940506a2143065510a1a8e9936",
+   "spans": [
+    {
+     "offset": 16121,
+     "length": 4,
+     "replacement": "[author]"
+    }
+   ]
+  },
+  {
+   "path": "scripts/training/run_empirical_requirement.py",
+   "original_sha256": "2f869d03376b4ebcc7cbe6c499780eefce20db3b87e374181a283d3cb391c985",
+   "original_size": 31095,
+   "redacted_sha256": "e16b11b6ff035825556b12cede1078c8520dfe511c3edd90f95f642cad58f2c7",
+   "spans": [
+    {
+     "offset": 10859,
+     "length": 4,
+     "replacement": "[author]"
+    }
+   ]
+  },
+  {
+   "path": "scripts/training/run_week6_e1.py",
+   "original_sha256": "c0ba9c33d5d035a6900b11ef4dcb3e8b3b22e16583cd3d5ef64dbdffe4465a30",
+   "original_size": 31749,
+   "redacted_sha256": "9d85d5477257aab507a3ddf558f192323220eb99614a8cf584fc2c91cc90ac04",
+   "spans": [
+    {
+     "offset": 1956,
+     "length": 6,
+     "replacement": "[author]"
+    }
+   ]
+  }
+ ]
+}
