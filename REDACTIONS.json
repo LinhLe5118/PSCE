@@ -328,6 +328,19 @@
    ]
   },
   {
+   "path": "scripts/training/run_week6_e1.py",
+   "original_sha256": "c0ba9c33d5d035a6900b11ef4dcb3e8b3b22e16583cd3d5ef64dbdffe4465a30",
+   "original_size": 31749,
+   "redacted_sha256": "9d85d5477257aab507a3ddf558f192323220eb99614a8cf584fc2c91cc90ac04",
+   "spans": [
+    {
+     "offset": 1956,
+     "length": 6,
+     "replacement": "[author]"
+    }
+   ]
+  },
+  {
    "path": "scripts/validation/review_week6_b2.py",
    "original_sha256": "c7ae529a106e14f877c5ac162578c9cba05390f792921b908eafe1b149cc19bf",
    "original_size": 10637,
@@ -344,7 +357,7 @@
    "path": "scripts/validation/review_week6_b2_v2.py",
    "original_sha256": "1074ef721b792a92292843a16b71c4b6d6fbea22001f99c17e254a7da779e009",
    "original_size": 9149,
-   "redacted_sha256": "1f0b53936b06bb4a9c56cd1f7553d44f3022d022aa37957aa4cf48c78a17d113",
+   "redacted_sha256": "8df8e42bbcfe2db82074692621a635c47a8f51d55bbb5ce44bbc2cdfbdf01ce2",
    "spans": [
     {
      "offset": 3270,
@@ -367,7 +380,22 @@
      "replacement": "[author]"
     },
     {
+     "offset": 7596,
+     "length": 4,
+     "replacement": "[author]"
+    },
+    {
+     "offset": 7601,
+     "length": 4,
+     "replacement": "[author]"
+    },
+    {
      "offset": 7681,
+     "length": 4,
+     "replacement": "[author]"
+    },
+    {
+     "offset": 7773,
      "length": 4,
      "replacement": "[author]"
     },
@@ -387,11 +415,21 @@
    "path": "scripts/validation/review_week6_b2_v3.py",
    "original_sha256": "ed3e2cda3026d9d7de9f51efa157c76f78915ec76c337a9a726efe34e12b7f52",
    "original_size": 8613,
-   "redacted_sha256": "49b847c594e94b7f7fcba67c4e6e53b67e27e6efcb7572410748816cadfd123d",
+   "redacted_sha256": "6cd7fce5ccb51a76990afe17365fd85389a38b6509146f707a93717616b5051e",
    "spans": [
     {
      "offset": 4953,
      "length": 13,
+     "replacement": "[author]"
+    },
+    {
+     "offset": 7635,
+     "length": 4,
+     "replacement": "[author]"
+    },
+    {
+     "offset": 7678,
+     "length": 4,
      "replacement": "[author]"
     }
    ]

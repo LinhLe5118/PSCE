@@ -174,8 +174,8 @@ def review(*, fixture_draws: int = 2_000) -> dict[str, Any]:
             "Retain raw outputs, logs, runtime, failures, and all negative results without retuning.",
         ],
         "handover": {
-            "linh_p1": "May finalize P1.",
-            "linh_e1": "May start only after explicit E1 authorization and the first-access checks above.",
+            "[author]_p1": "May finalize P1.",
+            "[author]_e1": "May start only after explicit E1 authorization and the first-access checks above.",
         },
     }
 

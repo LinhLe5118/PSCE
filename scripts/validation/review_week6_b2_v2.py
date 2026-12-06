@@ -173,9 +173,9 @@ def review(*, draws: int = 2_000) -> dict[str, Any]:
         ],
         "blockers": blockers,
         "handover": {
-            "quoc_viet": "Close the three remaining D1/E1 implementation blockers.",
+            "[author]_[author]": "Close the three remaining D1/E1 implementation blockers.",
             "[author]": "Review the real callback against the frozen H1 formula and fallback.",
-            "linh_p1": "May continue and finalize P1 using frozen/development evidence.",
+            "[author]_p1": "May continue and finalize P1 using frozen/development evidence.",
             "[author]_e1": "Must not start until fixes land and [author] issues B2 GO.",
         },
         "reviewer_interpretation": (

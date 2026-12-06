@@ -86,7 +86,7 @@ bytes to regenerate the data.
 ## Redacted names
 
 Before publication, personal names, the name of the private development repository and the mentions of the authors'
-own reports were replaced by `[author]`, `[supervisor]`, `[repository]` and `[document]` in 24 files whose SHA-256
+own reports were replaced by `[author]`, `[supervisor]`, `[repository]` and `[document]` in 25 files whose SHA-256
 is recorded in a seal, a protocol hash, a manifest or the frozen-runtime manifest. The records are unchanged.
 [REDACTIONS.json](REDACTIONS.json) lists each file with its recorded and published SHA-256 and every replaced span;
 `scripts/redactions.py` lets the integrity checks accept exactly these published bytes. The original bytes are kept

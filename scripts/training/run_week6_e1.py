@@ -48,7 +48,7 @@ from scripts.validation.verify_week6_t1_freeze import verify as verify_t1  # noq
 
 
 T1_MANIFEST = "docs/protocol/WEEK6_T1_FREEZE_v1.1.0-r1.sha256.json"
-B2_DIR = ROOT / "artifacts/week6/viettq_b2_final_review_2026-09-25"
+B2_DIR = ROOT / "artifacts/week6/[author]_b2_final_review_2026-09-25"
 B2_REPORT = "b2_final_independent_preflight_review_v3.json"
 IMPLEMENTATION_FILES = (
     "evaluation/e1_access.py", "evaluation/e1_pipeline.py", "evaluation/e1_external.py",
