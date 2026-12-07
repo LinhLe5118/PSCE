@@ -55,23 +55,40 @@ python -m scripts.examples.walkthrough data --out demo        # 9 s; --mdp picks
 | Buffer columns | `state`, `action`, `reward`, `next_state`, `done`, `terminal`, `truncated`, `trajectory_id`, `timestep`; open with `numpy.load` |
 | Check | the 50 training buffers are byte-identical to those whose SHA-256 is recorded in `internal/outcomes.csv.gz` of Test 1 |
 
-**Generate a whole test.** Each final-test runner has four phases: `freeze` (write and hash the protocol), `prepare`
-(generate the data, compute the pilot-only inputs and the forecasts, seal them), `evaluate` (train the learners, write
-the labels) and `analyze` (registered analysis).
+**Generate a whole source of a final test.** Each final-test runner has four phases: `freeze` (write and hash the
+protocol), `prepare` (generate the data, compute the pilot-only inputs and the forecasts, seal them), `evaluate` (train
+the learners, write the labels) and `analyze` (registered analysis). A runner refuses to write into a namespace that
+exists, so it never overwrites a final test. `scripts.reproduce.data` imports the runner unchanged, points its output
+folders at `--out` and compares each result with the seals:
 
 ```shell
-python -m scripts.analysis.run_oeh_v2_sealed_test_20261014 freeze
-python -m scripts.analysis.run_oeh_v2_sealed_test_20261014 prepare --panel internal [--workers 10]
+python -m pip install -r requirements-data.txt      # adds pymdptoolbox (forest MDPs)
+python -m scripts.reproduce.data internal --out regenerate_out --steps data,prepare,labels --workers 8
 ```
 
-`prepare` writes the raw transitions to `datasets/<namespace>/<source>/` (local, not committed) and, in
-`artifacts/<namespace>/<source>/`, `dataset_seal.json`, `pilot_features.csv`, `query_preoutcome.csv.gz` (pilot-only
-inputs), `predictions_preoutcome.csv` (all forecasts), `oeh_b_groups/` (committed as `oeh_b_groups.zip`) and
-`preoutcome_seal.json` (SHA-256 of all of
-them, with `learner_outcomes_observed: 0`). The runners refuse to run again on a namespace that exists, so for the
-three final tests they always refuse; a new experiment needs a new protocol in a new namespace. External sources need
-their own checkouts: Colosseum at commit `981b344` (Python 3.9), the SPIBB code at commit `833f32b` in
-`tmp/external_spibb`, mdp-playground 1.0.0 and labmaze 1.0.6 for Test 3, gymnasium 1.0.0 for Test 2.
+| Step | What runs | Compared with |
+|---|---|---|
+| `data` | the runner's data generation: MDP kernels, pilots, training streams | `dataset_seal.json`: SHA-256 of every kernel; `data_only_index.json` and `manifest.json`, which list the SHA-256 of every buffer |
+| `prepare` | the runner's `prepare`: Blocks 1-6 and the registered comparators | `preoutcome_seal.json`: every pilot-only input, the forecasts, the digest of the Block 2 checkpoints |
+| `labels` | the runner's learner jobs on the first `--label-mdps` MDPs (default 2; `0` runs all, days of CPU) | the rows of `outcomes.csv.gz` and `labels.csv` of those MDPs |
+
+Sources: `internal`, `forest`, `spibb2`, `colosseum2029` (Test 1), `frozenlake`, `gambler` (Test 2), `mdpp`, `labmaze`
+(Test 3). With 3 workers per source, `data` takes TIME_DATA and `prepare` TIME_PREPARE per source; `labels` takes
+TIME_LABELS for two MDPs. Four sources need external code:
+
+| Source | Needs | Setup |
+|---|---|---|
+| `forest` | pymdptoolbox 4.0b3 | `pip install -r requirements-data.txt` |
+| `spibb2` | the SPIBB code at commit `833f32b` | `git clone https://github.com/RomainLaroche/SPIBB tmp/external_spibb`, then `git -C tmp/external_spibb checkout 833f32b` |
+| `colosseum2029` | Colosseum at commit `981b344`, Python 3.9 | in a Python 3.9 environment: `pip install -r requirements-colosseum.txt`, then `pip install --no-deps -e <Colosseum checkout>`; pass `--colosseum-python` and `--colosseum-src` |
+| `mdpp`, `labmaze` | mdp-playground 1.0.0, labmaze 1.0.6 | in a second Python 3.12 environment: `pip install -r requirements-mdpp-labmaze.txt`; pass `--panel6-python` |
+
+The requirement files hold the exact packages of the environments that produced the sealed data. Two choices of the
+original runs read files that are not published, so they are taken from the record: the Colosseum kernels are
+rebuilt from their recorded sampler draws (`colosseum_candidates.json`), and a Test 3 candidate whose kernel equals
+one of an earlier panel is skipped as `selection.csv` records. Everything else is recomputed. Files written on Linux
+or macOS differ from the sealed ones (written on Windows) only in their line endings; the command reports them as
+the same content.
 
 ## Part 2. The blocks, one step each
 
@@ -257,5 +274,6 @@ The meaning of each of the 108 inputs is in `artifacts/week8/m1_matched_ablation
 | replay one MDP of Test 1, from data to score | yes (`walkthrough`) |
 | verify every seal, refit the heads, regenerate every sealed forecast, rerun the registered analyses | yes (`scripts.reproduce`) |
 | forecast a new pilot | yes (`oeh_pipeline`) |
-| regenerate a whole generator test and its labels | yes, with a new protocol and namespace; `input_runtime_seconds.json` and `outcome_run.json` of each source record how long the original runs took |
-| regenerate the external MDPs | needs the external checkouts listed in Part 1 |
+| regenerate the data, the pilot-only inputs and the forecasts of any source of the three tests | yes (`scripts.reproduce.data`); four sources need the external code listed in Part 1 |
+| regenerate the labels | yes, per MDP (`scripts.reproduce.data --steps labels`); all MDPs of a source take days of CPU, as `outcome_run.json` of each source records |
+| run a new experiment | with a new protocol in a new namespace (`freeze`, `prepare`, `evaluate`, `analyze` of a runner) |

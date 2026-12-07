@@ -41,11 +41,29 @@ python -m pip install -r requirements-difficulty.txt -r requirements-test.txt
 python -m scripts.restore_frozen_runtime   # rebuilds the frozen data generator under tmp/, unpacks the checkpoints
 ```
 
-| Goal | Command | Time |
+**Result tables.** Checks every seal, refits the heads on the meta-training MDPs, regenerates every sealed forecast of
+the three tests from their pilot-only inputs, reruns the registered analyses and rebuilds the result tables; every
+number is compared with the committed record (about 2 min with 8 workers):
+
+```shell
+python -m scripts.reproduce --out reproduce_out
+```
+
+**Data.** Regenerates one source of a final test with the code that produced it: the MDPs and the logged data, Blocks
+1-6 and the forecasts, and the labels of two MDPs, each compared with the seals (TIME_SOURCE per source):
+
+```shell
+python -m pip install -r requirements-data.txt
+python -m scripts.reproduce.data internal --out regenerate_out --steps data,prepare,labels
+```
+
+The sources are `internal`, `forest`, `spibb2`, `colosseum2029` (Test 1), `frozenlake`, `gambler` (Test 2), `mdpp` and
+`labmaze` (Test 3); four of them need external code ([GUIDE.md, Part 1](GUIDE.md#part-1-generate-the-data)).
+
+| Also | Command | Time |
 |---|---|---|
-| Run every step on one MDP of Test 1 and compare each result with the committed record | `python -m scripts.examples.walkthrough all --out demo` | about 3 min |
+| Every step on one MDP of Test 1, printed block by block and compared with the record | `python -m scripts.examples.walkthrough all --out demo` | about 3 min |
 | Check that the evidence is unchanged | `python -m pytest tests/test_sealed_integrity.py` | seconds |
-| Recompute the forecasts, registered analyses and result tables of all three tests | `python -m scripts.reproduce --out reproduce_out` | about 2 min, 8 workers |
 
 [GUIDE.md](GUIDE.md) explains each step: how the data are generated, what each block takes and returns, and how the
 results are evaluated. The pins (numpy 2.5.1, pandas 2.3.3, scipy 1.18.0, scikit-learn 1.9.1, xgboost 3.3.0) matter:

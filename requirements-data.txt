@@ -1,3 +1,4 @@
 # Restored CPU data generation and tabular learning; original scientific pins.
 -r requirements.txt
 scipy==1.18.0
+pymdptoolbox==4.0b3  # forest management MDPs of Test 1 (mdptoolbox.example.forest)
