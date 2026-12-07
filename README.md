@@ -50,7 +50,7 @@ python -m scripts.reproduce --out reproduce_out
 ```
 
 **Data.** Regenerates one source of a final test with the code that produced it: the MDPs and the logged data, Blocks
-1-6 and the forecasts, and the labels of two MDPs, each compared with the seals (TIME_SOURCE per source):
+1-6 and the forecasts, and the labels of two MDPs, each compared with the seals (1 to 4 hours per source):
 
 ```shell
 python -m pip install -r requirements-data.txt

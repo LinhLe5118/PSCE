@@ -73,8 +73,9 @@ python -m scripts.reproduce.data internal --out regenerate_out --steps data,prep
 | `labels` | the runner's learner jobs on the first `--label-mdps` MDPs (default 2; `0` runs all, days of CPU) | the rows of `outcomes.csv.gz` and `labels.csv` of those MDPs |
 
 Sources: `internal`, `forest`, `spibb2`, `colosseum2029` (Test 1), `frozenlake`, `gambler` (Test 2), `mdpp`, `labmaze`
-(Test 3). With 3 workers per source, `data` takes TIME_DATA and `prepare` TIME_PREPARE per source; `labels` takes
-TIME_LABELS for two MDPs. Four sources need external code:
+(Test 3). On a 20-thread laptop running all eight sources at once with 3 workers each, `data` took 5 to 35 minutes
+per source, `prepare` 1 to 4 hours (most of it Block 2) and `labels` 1 to 3 minutes for two MDPs. Four sources need
+external code:
 
 | Source | Needs | Setup |
 |---|---|---|
