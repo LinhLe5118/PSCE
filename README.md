@@ -82,6 +82,15 @@ The second command takes about 2 minutes with 8 workers and writes the result ta
 
 `scripts.reproduce` compares the new forecasts with the stored ones at a tolerance of 1e-9. On another machine the forecasts may differ by about 1e-7. The command then stops at step 2 and lists the differences in `2_forecast_check.json`, and the walkthrough marks them as `DIFFERENT`. Differences of this size do not change the reported results ([GUIDE.md](GUIDE.md#part-3-evaluate-the-results)).
 
+To regenerate the data of a final test, one source at a time:
+
+```shell
+python -m pip install -r requirements-data.txt
+python -m scripts.reproduce.data internal --out regenerate_out --steps data,prepare,labels
+```
+
+This reruns the code of the test: the MDPs and logged data, Blocks 1-6 and the forecasts, then the labels of the first two MDPs. Each step is compared with the stored records at the same tolerance. One source takes 1 to 4 hours, mostly in Block 2. The sources are `internal`, `forest`, `spibb2`, `colosseum2029` (Test 1), `frozenlake`, `gambler` (Test 2), `mdpp` and `labmaze` (Test 3); four of them need external code ([GUIDE.md, Part 1](GUIDE.md#part-1-generate-the-data)).
+
 ## Results
 
 The protocol of each test was fixed before its data were generated, and the forecasts were stored before any learner was trained on them.

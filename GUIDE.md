@@ -3,7 +3,7 @@
 This guide has three parts: how the data are generated, what each block of PSCE takes and returns, and how the
 forecasts are evaluated. Each step names its command, its input, its output and what the output means.
 
-Every command runs from the repository root, in the environment of the [README](README.md#quick-start). The
+Every command runs from the repository root, in the environment of the [README](README.md#installation). The
 `walkthrough` commands replay one MDP of Test 1 (`v2t_bottleneck_004`: a bottleneck MDP with 20 states, 4 actions and
 5 behavior policies, so 15 cases) with the code that produced Test 1. Each step writes into `--out`, prints its input
 and output, and ends with a `check:` line that compares its result with the committed record of Test 1. The times
@@ -55,23 +55,36 @@ python -m scripts.examples.walkthrough data --out demo        # 9 s; --mdp picks
 | Buffer columns | `state`, `action`, `reward`, `next_state`, `done`, `terminal`, `truncated`, `trajectory_id`, `timestep`; open with `numpy.load` |
 | Check | the 50 training buffers are byte-identical to those whose SHA-256 is recorded in `internal/outcomes.csv.gz` of Test 1 |
 
-**Generate a whole test.** Each final-test runner has four phases: `freeze` (write and hash the protocol), `prepare`
-(generate the data, compute the pilot-only inputs and the forecasts, seal them), `evaluate` (train the learners, write
-the labels) and `analyze` (registered analysis).
+**Generate a whole source of a final test.** Each final-test runner has four phases: `freeze` (write and hash the
+protocol), `prepare` (generate the data, compute the pilot-only inputs and the forecasts, seal them), `evaluate` (train
+the learners, write the labels) and `analyze` (registered analysis). A runner refuses to write into a namespace that
+exists. `scripts.reproduce.data` runs the same runner with its output folders under `--out` and compares each step
+with the stored records:
 
 ```shell
-python -m scripts.analysis.run_oeh_v2_sealed_test_20261014 freeze
-python -m scripts.analysis.run_oeh_v2_sealed_test_20261014 prepare --panel internal [--workers 10]
+python -m pip install -r requirements-data.txt
+python -m scripts.reproduce.data internal --out regenerate_out --steps data,prepare,labels --workers 8
 ```
 
-`prepare` writes the raw transitions to `datasets/<namespace>/<source>/` (local, not committed) and, in
-`artifacts/<namespace>/<source>/`, `dataset_seal.json`, `pilot_features.csv`, `query_preoutcome.csv.gz` (pilot-only
-inputs), `predictions_preoutcome.csv` (all forecasts), `oeh_b_groups/` (committed as `oeh_b_groups.zip`) and
-`preoutcome_seal.json` (SHA-256 of all of
-them, with `learner_outcomes_observed: 0`). The runners refuse to run again on a namespace that exists, so for the
-three final tests they always refuse; a new experiment needs a new protocol in a new namespace. External sources need
-their own checkouts: Colosseum at commit `981b344` (Python 3.9), the SPIBB code at commit `833f32b` in
-`tmp/external_spibb`, mdp-playground 1.0.0 and labmaze 1.0.6 for Test 3, gymnasium 1.0.0 for Test 2.
+| Step | Output | Compared with |
+|---|---|---|
+| `data` | MDP kernels, pilots, training streams | `dataset_seal.json`, `manifest.json`, `data_only_index.json` |
+| `prepare` | Blocks 1-6, comparison methods, forecasts | `preoutcome_seal.json` |
+| `labels` | learner results on the first `--label-mdps` MDPs (default 2; `0` runs all, which takes days) | `outcomes.csv.gz`, `labels.csv` |
+
+With all eight sources running at once on a 20-thread laptop (3 workers each), `data` took 5 to 35 minutes per
+source, `prepare` 1 to 3.5 hours and `labels` 1 to 3 minutes. Four sources need external code:
+
+| Source | Setup |
+|---|---|
+| `forest` | pymdptoolbox 4.0b3, in `requirements-data.txt` |
+| `spibb2` | `git clone https://github.com/RomainLaroche/SPIBB tmp/external_spibb`, then `git -C tmp/external_spibb checkout 833f32b` |
+| `colosseum2029` | a Python 3.9 environment: `pip install -r requirements-colosseum.txt`, then `pip install --no-deps -e <Colosseum checkout at 981b344>`; pass `--colosseum-python` and `--colosseum-src` |
+| `mdpp`, `labmaze` | a second Python 3.12 environment: `pip install -r requirements-mdpp-labmaze.txt`; pass `--panel6-python` |
+
+The requirement files pin the packages that produced the stored data. The Colosseum kernels are rebuilt from the
+sampler draws in `colosseum_candidates.json`, and Test 3 skips the candidates that `selection.csv` marks as copies of
+an earlier panel. Line endings (Windows or Linux/macOS) are ignored in the comparison.
 
 ## Part 2. The blocks, one step each
 
@@ -257,5 +270,6 @@ The meaning of each of the 108 inputs is in `artifacts/week8/m1_matched_ablation
 | replay one MDP of Test 1, from data to score | yes (`walkthrough`) |
 | verify every seal, refit the heads, regenerate every sealed forecast, rerun the registered analyses | yes (`scripts.reproduce`) |
 | forecast a new pilot | yes (`oeh_pipeline`) |
-| regenerate a whole generator test and its labels | yes, with a new protocol and namespace; `input_runtime_seconds.json` and `outcome_run.json` of each source record how long the original runs took |
-| regenerate the external MDPs | needs the external checkouts listed in Part 1 |
+| regenerate the data, the pilot-only inputs and the forecasts of any source of the three tests | yes (`scripts.reproduce.data`); four sources need the external code listed in Part 1 |
+| regenerate the labels | yes, per MDP (`scripts.reproduce.data --steps labels`); all MDPs of a source take days of CPU, as `outcome_run.json` of each source records |
+| run a new experiment | with a new protocol in a new namespace (`freeze`, `prepare`, `evaluate`, `analyze` of a runner) |

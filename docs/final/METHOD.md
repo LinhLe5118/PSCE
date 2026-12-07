@@ -106,4 +106,4 @@ Q-iteration but updates and acts only among logged actions. IQL weights logged a
 
 The single entry point is [`scripts/analysis/oeh_pipeline.py`](../../scripts/analysis/oeh_pipeline.py): `pilot_inputs`
 computes Blocks 1–4, `fit_heads` Block 5 and `final_law` Block 6. Where each block lives is listed in the
-[root README](../../README.md#the-method) and the [GUIDE](../../GUIDE.md#part-2-the-blocks-one-step-each).
+[root README](../../README.md#method) and the [GUIDE](../../GUIDE.md#part-2-the-blocks-one-step-each).
