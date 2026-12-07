@@ -3,7 +3,7 @@
 This guide has three parts: how the data are generated, what each block of PSCE takes and returns, and how the
 forecasts are evaluated. Each step names its command, its input, its output and what the output means.
 
-Every command runs from the repository root, in the environment of the [README](README.md#quick-start). The
+Every command runs from the repository root, in the environment of the [README](README.md#installation). The
 `walkthrough` commands replay one MDP of Test 1 (`v2t_bottleneck_004`: a bottleneck MDP with 20 states, 4 actions and
 5 behavior policies, so 15 cases) with the code that produced Test 1. Each step writes into `--out`, prints its input
 and output, and ends with a `check:` line that compares its result with the committed record of Test 1. The times
@@ -58,38 +58,33 @@ python -m scripts.examples.walkthrough data --out demo        # 9 s; --mdp picks
 **Generate a whole source of a final test.** Each final-test runner has four phases: `freeze` (write and hash the
 protocol), `prepare` (generate the data, compute the pilot-only inputs and the forecasts, seal them), `evaluate` (train
 the learners, write the labels) and `analyze` (registered analysis). A runner refuses to write into a namespace that
-exists, so it never overwrites a final test. `scripts.reproduce.data` imports the runner unchanged, points its output
-folders at `--out` and compares each result with the seals:
+exists. `scripts.reproduce.data` runs the same runner with its output folders under `--out` and compares each step
+with the stored records:
 
 ```shell
-python -m pip install -r requirements-data.txt      # adds pymdptoolbox (forest MDPs)
+python -m pip install -r requirements-data.txt
 python -m scripts.reproduce.data internal --out regenerate_out --steps data,prepare,labels --workers 8
 ```
 
-| Step | What runs | Compared with |
+| Step | Output | Compared with |
 |---|---|---|
-| `data` | the runner's data generation: MDP kernels, pilots, training streams | `dataset_seal.json`: SHA-256 of every kernel; `data_only_index.json` and `manifest.json`, which list the SHA-256 of every buffer |
-| `prepare` | the runner's `prepare`: Blocks 1-6 and the registered comparators | `preoutcome_seal.json`: every pilot-only input, the forecasts, the digest of the Block 2 checkpoints |
-| `labels` | the runner's learner jobs on the first `--label-mdps` MDPs (default 2; `0` runs all, days of CPU) | the rows of `outcomes.csv.gz` and `labels.csv` of those MDPs |
+| `data` | MDP kernels, pilots, training streams | `dataset_seal.json`, `manifest.json`, `data_only_index.json` |
+| `prepare` | Blocks 1-6, comparison methods, forecasts | `preoutcome_seal.json` |
+| `labels` | learner results on the first `--label-mdps` MDPs (default 2; `0` runs all, which takes days) | `outcomes.csv.gz`, `labels.csv` |
 
-Sources: `internal`, `forest`, `spibb2`, `colosseum2029` (Test 1), `frozenlake`, `gambler` (Test 2), `mdpp`, `labmaze`
-(Test 3). On a 20-thread laptop running all eight sources at once with 3 workers each, `data` took 5 to 35 minutes
-per source, `prepare` 1 to 4 hours (most of it Block 2) and `labels` 1 to 3 minutes for two MDPs. Four sources need
-external code:
+With all eight sources running at once on a 20-thread laptop (3 workers each), `data` took 5 to 35 minutes per
+source, `prepare` 1 to 3.5 hours and `labels` 1 to 3 minutes. Four sources need external code:
 
-| Source | Needs | Setup |
-|---|---|---|
-| `forest` | pymdptoolbox 4.0b3 | `pip install -r requirements-data.txt` |
-| `spibb2` | the SPIBB code at commit `833f32b` | `git clone https://github.com/RomainLaroche/SPIBB tmp/external_spibb`, then `git -C tmp/external_spibb checkout 833f32b` |
-| `colosseum2029` | Colosseum at commit `981b344`, Python 3.9 | in a Python 3.9 environment: `pip install -r requirements-colosseum.txt`, then `pip install --no-deps -e <Colosseum checkout>`; pass `--colosseum-python` and `--colosseum-src` |
-| `mdpp`, `labmaze` | mdp-playground 1.0.0, labmaze 1.0.6 | in a second Python 3.12 environment: `pip install -r requirements-mdpp-labmaze.txt`; pass `--panel6-python` |
+| Source | Setup |
+|---|---|
+| `forest` | pymdptoolbox 4.0b3, in `requirements-data.txt` |
+| `spibb2` | `git clone https://github.com/RomainLaroche/SPIBB tmp/external_spibb`, then `git -C tmp/external_spibb checkout 833f32b` |
+| `colosseum2029` | a Python 3.9 environment: `pip install -r requirements-colosseum.txt`, then `pip install --no-deps -e <Colosseum checkout at 981b344>`; pass `--colosseum-python` and `--colosseum-src` |
+| `mdpp`, `labmaze` | a second Python 3.12 environment: `pip install -r requirements-mdpp-labmaze.txt`; pass `--panel6-python` |
 
-The requirement files hold the exact packages of the environments that produced the sealed data. Two choices of the
-original runs read files that are not published, so they are taken from the record: the Colosseum kernels are
-rebuilt from their recorded sampler draws (`colosseum_candidates.json`), and a Test 3 candidate whose kernel equals
-one of an earlier panel is skipped as `selection.csv` records. Everything else is recomputed. Files written on Linux
-or macOS differ from the sealed ones (written on Windows) only in their line endings; the command reports them as
-the same content.
+The requirement files pin the packages that produced the stored data. The Colosseum kernels are rebuilt from the
+sampler draws in `colosseum_candidates.json`, and Test 3 skips the candidates that `selection.csv` marks as copies of
+an earlier panel. Line endings (Windows or Linux/macOS) are ignored in the comparison.
 
 ## Part 2. The blocks, one step each
 

@@ -1,31 +1,15 @@
-"""Regenerate the data of a final test with the code that produced it, and compare every result with the seals.
+"""Regenerate the data of a final test and compare it with the seals.
 
     python -m scripts.reproduce.data <source> --out regenerate_out [--steps data,prepare,labels] [--label-mdps 2]
 
-Sources: ``internal``, ``forest``, ``spibb2``, ``colosseum2029`` (Test 1); ``frozenlake``, ``gambler`` (Test 2);
-``mdpp``, ``labmaze`` (Test 3). The runner of each test is imported unchanged; only its two output folders are moved
-under ``--out``, so nothing is written under ``artifacts/`` or ``datasets/``. Steps, in order:
+The runner of the test is imported unchanged; its output folders are moved under ``--out``.
 
-``data``     the MDPs (kernels) and the logged data: pilots x2, x5, x10 and ten training streams x1 ... x200 per
-             behavior policy. Compared with ``dataset_seal.json``: the SHA-256 of every kernel, the instance and
-             buffer counts, ``data_only_index.json`` and ``manifest.json`` (both list the SHA-256 of every buffer).
-``prepare``  Blocks 1-6 and the registered comparators on the regenerated data, as the runner's ``prepare`` phase.
-             Compared with ``preoutcome_seal.json``: every file it records (pilot statistics, lookahead budget,
-             learning curve, pilot-only inputs, forecasts) and the digest of the per-pilot checkpoints of Block 2.
-``labels``   BC, CFQI and IQL trained on the regenerated streams of the first ``--label-mdps`` MDPs (ten seeds per
-             budget) and the 8-of-10 rule, as the runner's ``evaluate`` phase. Compared with the rows of
-             ``outcomes.csv.gz`` and ``labels.csv`` of those MDPs. ``--label-mdps 0`` runs every MDP (days of CPU).
+data      kernels, pilots and training streams; compared with dataset_seal.json
+prepare   Blocks 1-6 and the comparison methods; compared with preoutcome_seal.json
+labels    learners on the first --label-mdps MDPs; compared with outcomes.csv.gz and labels.csv
 
-A file written on another operating system can differ from the sealed bytes only in its line endings (the sealed
-files were written on Windows) or, for ``.gz`` files, in the write time stored in the gzip header; such files are
-reported as the same content. ``manifest.json`` also records the machine that generated it (platform, Python, git
-commit); it is compared after setting that block to the values of the original machine.
-
-External code needed by some sources (see GUIDE.md, "Generate the data"):
-  forest         pymdptoolbox 4.0b3
-  spibb2         the SPIBB code at commit 833f32b in tmp/external_spibb
-  colosseum2029  a Python 3.9 environment with Colosseum at commit 981b344 (--colosseum-python, --colosseum-src)
-  mdpp, labmaze  a Python environment with mdp-playground 1.0.0 and labmaze 1.0.6 (--panel6-python)
+Line endings, gzip write times, run times and the machine block of manifest.json are ignored; numbers are
+compared at a tolerance of 1e-9. External code for some sources: GUIDE.md, Part 1.
 """
 from __future__ import annotations
 
