@@ -38,6 +38,9 @@ def test_compare_file_ignores_only_run_times_and_float_noise(tmp_path):
     sealed.write_text(json.dumps({"p": [0.25], "runtime_seconds": 8.3, "xgboost_cf_18": {"a": 0.2}}))
     new.write_text(json.dumps({"p": [0.25], "runtime_seconds": 15.6, "xgboost_cf_18": {"a": 0.4}}))
     assert D.compare_file(new, _digest(sealed.read_bytes()), sealed) == (True, "same except the recorded run times")
+    sealed.write_text(json.dumps({"p": [0.25], "xgboost_cf_18": {"a": 0.2}, "xgboost_cf_108": {"a": 3.1}}))
+    new.write_text(json.dumps({"p": [0.25], "xgboost_cf_18": {"a": 0.4}, "xgboost_cf_108": {"a": 2.3}}))
+    assert D.compare_file(new, _digest(sealed.read_bytes()), sealed)[0]
     new.write_text(json.dumps({"p": [0.26], "runtime_seconds": 8.3, "xgboost_cf_18": {"a": 0.2}}))
     assert not D.compare_file(new, _digest(sealed.read_bytes()), sealed)[0]
     sealed, new = tmp_path / "sealed.csv", tmp_path / "new.csv"

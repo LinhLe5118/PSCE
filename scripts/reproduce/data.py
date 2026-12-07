@@ -46,8 +46,8 @@ ORIGINAL_MACHINE = {"git_commit": None, "git_worktree_dirty": None, "python_vers
 ORIGINAL_CHECKOUT = {"Test 3": {"git_commit": "bf1ba9c5d19969434ea14fd8ee176b659d929942", "git_worktree_dirty": True}}
 KEYS = ["mdp_id", "policy_family", "algorithm"]
 # Fields that hold wall-clock times, left out of the comparisons: the run time of each Block 2 checkpoint, and the
-# XGBoost-CF entry of forecast_tuning_preoutcome.json (its fit time per learner).
-TIMES = ("runtime_seconds", "xgboost_cf_18")
+# XGBoost-CF entries of forecast_tuning_preoutcome.json (fit time per learner; Test 3 also has xgboost_cf_108).
+TIMES = ("runtime_seconds", "xgboost_cf_18", "xgboost_cf_108")
 TOLERANCE = 1e-9  # largest numeric difference counted as the same value (order of floating-point sums)
 
 
